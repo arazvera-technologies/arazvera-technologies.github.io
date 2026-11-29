@@ -61,7 +61,7 @@ const artworkQuadrants = Object.freeze({
 });
 let products=[],selected=new Map(),detailId="";
 const CART_KEY="arazvera.cart.v1", FOCUS_KEY="arazvera.focus.v1", ACCOUNT_HINT="arazvera.accountHint.v1";
-const ACCOUNT_URL=PRICE_API_BASE+"/customer-preview/";
+const ACCOUNT_URL="https://arazvera-customer.onrender.com/account/";
 function readStorage(store,key){try{return window[store].getItem(key)||""}catch{return ""}}
 function writeStorage(store,key,value){try{window[store].setItem(key,value)}catch{}}
 function savedIds(){try{const ids=JSON.parse(readStorage("localStorage",CART_KEY)||"[]");return Array.isArray(ids)?ids.filter(id=>typeof id==="string").slice(0,44):[]}catch{return []}}
@@ -82,7 +82,7 @@ function accountNavigation(){
  const returned=readStorage("sessionStorage",ACCOUNT_HINT)==="1";
  $("signIn").hidden=returned;$("signUp").hidden=returned;$("myAccount").hidden=!returned;
  // A local navigation hint is NOT an authentication credential. The account server rechecks the session.
- $("signIn").href=accountHref();$("signUp").href=accountHref("store","up");$("myAccount").href=ACCOUNT_URL;
+ $("signIn").href=accountHref();$("signUp").href=accountHref("store");$("myAccount").href=ACCOUNT_URL;
  return hint==="1";
 }
 function continueCart(){if(selected.size)location.assign(accountHref("checkout","",[...selected.values()]))}
