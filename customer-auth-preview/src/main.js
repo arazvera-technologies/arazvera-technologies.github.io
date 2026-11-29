@@ -7,13 +7,13 @@ function accountJourney(){
  const clean=ids=>[...new Set(ids.filter(x=>typeof x==="string"&&/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(x)))].slice(0,44);
  let ids=clean(q.getAll("sku"));
  if(target==="checkout"){try{if(ids.length)sessionStorage.setItem(key,JSON.stringify(ids));else{const saved=JSON.parse(sessionStorage.getItem(key)||"[]");ids=clean(Array.isArray(saved)?saved:[])}}catch{}}
- const callback=base+(target?"?return="+target:"");
+ const cb=new URL(base);if(target)cb.searchParams.set("return",target);const focus=q.get("focus");if(focus&&/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(focus))cb.searchParams.set("focus",focus);const callback=cb.href;
  const get=id=>document.getElementById(id);
  function onVerified(){
   if(target==="store"){const dest=new URL(store);dest.searchParams.set("account","1");const focus=q.get("focus")||q.get("sku");if(focus)dest.searchParams.set("focus",focus);location.assign(dest.href);return true}
   get("profile-store").href=store+"?account=1";
   const root=get("checkout-items");root.replaceChildren();
-  get("checkout-panel").hidden=!(target==="checkout"&&ids.length);
+  get("checkout-panel").hidden=!(target==="checkout"&&ids.length);get("checkout-nav").hidden=get("checkout-panel").hidden;
   if(target==="checkout"&&ids.length){
    for(const sku of ids){const li=document.createElement("li");li.textContent=sku;root.append(li)}
    const link=new URL("../freelance.html","https://arazvera-technologies.github.io/buyer-lab/store-demo/");for(const sku of ids)link.searchParams.append("sku",sku);link.hash="brief";get("checkout-freelance").href=link.href;
@@ -95,7 +95,7 @@ function requireCode(email, purpose = 'email-verification') {
 async function run(fn) {
   if (busy) return;
   busy = true;
-  const buttons = [...document.querySelectorAll('button')];
+  const buttons = [...document.querySelectorAll('button:not(:disabled)')].filter(b=>!['cart-estimate','refreshRates'].includes(b.id));
   buttons.forEach(b => b.disabled = true);
   try { await fn(); } catch { message('Unable to complete the request. Please try again.'); }
   finally { busy = false; buttons.forEach(b => b.disabled = false); }

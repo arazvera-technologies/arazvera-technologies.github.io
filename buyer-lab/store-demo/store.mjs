@@ -188,11 +188,11 @@ function toggle(id){
 }
 function drawQuoteList(){
  $("cartCount").textContent=String(selected.size);
- const root=$("cartItems");
- root.replaceChildren();
+ const root=$("cartItems"), alternatives=$("cartAlternatives");
+ root.replaceChildren();alternatives.replaceChildren();
  $("continueCart").disabled=!selected.size;
  if(!selected.size){
-  root.append(el("p","micro","Your quote list is empty. Add a foundation from the catalogue to prepare a written enquiry."));
+  root.append(el("p","micro","Your cart is empty. Add a product from the catalogue."));
   return;
  }
  for(const product of selected.values()){
@@ -204,8 +204,8 @@ function drawQuoteList(){
   remove.type="button";remove.addEventListener("click",()=>toggle(product.id));
   line.append(left,remove);root.append(line);
  }
- root.append(quoteLink([...selected.values()],"Request a quote for selected items ↗"));
- const custom=el("a","secondary full","Freelance request / propose USD budget");custom.href=freelanceHref([...selected.values()]);root.append(custom);
+ alternatives.append(el("p","micro","Optional: request a written quotation or custom engineering work."),quoteLink([...selected.values()],"Request a quote for selected items ↗"));
+ const custom=el("a","secondary full","Freelance request / propose USD budget");custom.href=freelanceHref([...selected.values()]);alternatives.append(custom);
 }
 function openQuoteList(){
  $("veil").hidden=false;
@@ -247,6 +247,7 @@ $("level").addEventListener("change",draw);
 $("sort").addEventListener("change",draw);
 $("hideDetail").addEventListener("click",()=>$("detail").close());
 $("dAdd").addEventListener("click",()=>{toggle(detailId);$("detail").close();});
+$("dCheckout").addEventListener("click",()=>{if(!detailId)return;if(!selected.has(detailId))toggle(detailId);$("detail").close();openQuoteList();});
 window.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&$("drawer").classList.contains("open"))closeQuoteList();
 });
