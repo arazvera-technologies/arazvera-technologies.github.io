@@ -61,6 +61,31 @@ const artworkQuadrants = Object.freeze({
  "ARAZVERA-L2-BACKEND-HARDENING-001":"br"
 });
 let products=[],selected=new Map(),detailId="";
+const CART_KEY="arazvera.cart.v1", FOCUS_KEY="arazvera.focus.v1", ACCOUNT_HINT="arazvera.accountHint.v1";
+const ACCOUNT_URL=PRICE_API_BASE+"/customer-preview/";
+function readStorage(store,key){try{return window[store].getItem(key)||""}catch{return ""}}
+function writeStorage(store,key,value){try{window[store].setItem(key,value)}catch{}}
+function savedIds(){try{const ids=JSON.parse(readStorage("localStorage",CART_KEY)||"[]");return Array.isArray(ids)?ids.filter(id=>typeof id==="string").slice(0,44):[]}catch{return []}}
+function rememberCart(){writeStorage("localStorage",CART_KEY,JSON.stringify([...selected.keys()]))}
+function rememberFocus(id){writeStorage("sessionStorage",FOCUS_KEY,id)}
+function accountHref(destination="store",mode="",items=[]){
+ const url=new URL(ACCOUNT_URL);url.searchParams.set("return",destination);
+ if(mode)url.searchParams.set("mode",mode);
+ for(const product of items)url.searchParams.append("sku",product.id);
+ return url.href;
+}
+function freelanceHref(items){const url=new URL("../freelance.html",location.href);for(const product of items)url.searchParams.append("sku",product.id);url.hash="brief";return url.href}
+function accountNavigation(){
+ const url=new URL(location.href), hint=url.searchParams.get("account");
+ if(hint==="1"||hint==="0"){writeStorage("sessionStorage",ACCOUNT_HINT,hint);url.searchParams.delete("account");history.replaceState(null,"",url.href)}
+ const returned=readStorage("sessionStorage",ACCOUNT_HINT)==="1";
+ $("signIn").hidden=returned;$("signUp").hidden=returned;$("myAccount").hidden=!returned;
+ // A local navigation hint is NOT an authentication credential. The account server rechecks the session.
+ $("signIn").href=accountHref();$("signUp").href=accountHref("store","up");$("myAccount").href=ACCOUNT_URL;
+ return hint==="1";
+}
+function continueCart(){if(selected.size)location.assign(accountHref("checkout","",[...selected.values()]))}
+const returnedFromAccount=accountNavigation();
 function el(tag,cls,txt){
  const node=document.createElement(tag);
  if(cls)node.className=cls;
@@ -184,7 +209,7 @@ function draw(){
  const grid=$("grid");
  grid.replaceChildren();
  for(const product of visible){
-  const item=el("article","item");
+  const item=el("article","item");item.id=product.id;
   const top=el("div","itemTop");
   top.append(el("span","tag",product.level==="BUNDLE"?"BUNDLE":product.level));
   top.append(el("span","featured",featuredIds.includes(product.id)?"FEATURED LAB":"SCOPE REVIEW REQUIRED"));
@@ -207,7 +232,7 @@ function draw(){
   const quote=el("div","price");
   quote.append(el("strong","","Quote required"));
   quote.append(el("small","","Final USD price confirmed in writing"));
-  const add=el("button","buy"+(selected.has(product.id)?" active":""),selected.has(product.id)?"Added ✓":"+ Add to quote list");
+  const add=el("button","buy"+(selected.has(product.id)?" active":""),selected.has(product.id)?"In cart ✓":"+ Add to cart");
   add.type="button";add.addEventListener("click",()=>toggle(product.id));
   bottom.append(quote,add);item.append(bottom);
   const more=el("button","detailLink","View scope & evidence ↗");
@@ -215,7 +240,10 @@ function draw(){
   const proof=el("a","detailLink","Open related public proof ↗");
   proof.href="../product-demo.html?sku="+encodeURIComponent(product.id);
   proof.title="Related synthetic checks; not the private product";
-  item.append(more,proof,quoteLink([product],"Request written quote ↗"));
+  const buyNow=el("button","detailLink","Continue to purchase preview ↗");
+  buyNow.type="button";buyNow.addEventListener("click",()=>{if(!selected.has(product.id))toggle(product.id);rememberFocus(product.id);openQuoteList()});
+  const custom=el("a","detailLink","Request customization / propose price ↗");custom.href=freelanceHref([product]);
+  item.append(buyNow,more,proof,custom,quoteLink([product],"Request written quote ↗"));
   grid.append(item);
  }
 }
@@ -225,12 +253,13 @@ function toggle(id){
   const product=products.find(item=>item.id===id);
   if(product)selected.set(id,product);
  }
- draw();drawQuoteList();
+ rememberFocus(id);rememberCart();draw();drawQuoteList();
 }
 function drawQuoteList(){
  $("cartCount").textContent=String(selected.size);
  const root=$("cartItems");
  root.replaceChildren();
+ $("continueCart").disabled=!selected.size;
  if(!selected.size){
   root.append(el("p","micro","Your quote list is empty. Add a foundation from the catalogue to prepare a written enquiry."));
   return;
@@ -245,6 +274,7 @@ function drawQuoteList(){
   line.append(left,remove);root.append(line);
  }
  root.append(quoteLink([...selected.values()],"Request a quote for selected items ↗"));
+ const custom=el("a","secondary full","Freelance request / propose USD budget");custom.href=freelanceHref([...selected.values()]);root.append(custom);
 }
 function openQuoteList(){
  $("veil").hidden=false;
@@ -262,7 +292,7 @@ function closeQuoteList(){
 function details(id){
  const product=products.find(item=>item.id===id);
  if(!product)return;
- detailId=id;
+ detailId=id;rememberFocus(id);
  $("dLevel").textContent=product.level;
  $("dTitle").textContent=product.title;
  $("dId").textContent=product.id;
@@ -281,7 +311,8 @@ $("calculateQuote").addEventListener("click",calculatePriceQuote);
 $("openCart").addEventListener("click",openQuoteList);
 $("closeCart").addEventListener("click",closeQuoteList);
 $("veil").addEventListener("click",closeQuoteList);
-$("clear").addEventListener("click",()=>{selected.clear();drawQuoteList();draw();});
+$("clear").addEventListener("click",()=>{selected.clear();rememberCart();drawQuoteList();draw();});
+$("continueCart").addEventListener("click",continueCart);
 $("query").addEventListener("input",draw);
 $("level").addEventListener("change",draw);
 $("sort").addEventListener("change",draw);
@@ -299,7 +330,9 @@ loadPricePreview();
   if(!Array.isArray(data.products))throw new Error("Invalid public catalogue");
   products=data.products.filter(clean);
   if(products.length!==44)throw new Error("Expected 44 public metadata entries; got "+products.length);
-  draw();drawQuoteList();
+  const saved=new Set(savedIds());for(const product of products)if(saved.has(product.id))selected.set(product.id,product);
+  rememberCart();draw();drawQuoteList();
+  if(returnedFromAccount){const focus=readStorage("sessionStorage",FOCUS_KEY);const item=document.getElementById(focus);if(item&&typeof item.scrollIntoView==="function")item.scrollIntoView({block:"center"});}
  }catch(error){
   setState("Catalogue temporarily unavailable. Please contact contact.arazvera@gmail.com.");
   $("count").textContent="0";
