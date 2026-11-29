@@ -17,3 +17,28 @@
 .headerPilot:hover{background:var(--gold2)}
 @media(max-width:920px){.headerPilot{display:inline-flex}}
 @media(max-width:620px){.nav{gap:8px}.headerPilot{font-size:10px;padding:7px 8px;min-height:36px}.cartButton{padding:8px 8px;font-size:10px}.cartButton b{height:20px;min-width:20px;margin-left:4px}}
+
+/* Public USD-to-crypto reference calculator; quote-only, never a checkout. */
+.ratePreview{padding:76px 0 84px;border-bottom:1px solid #303943}
+.rateHead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.rateHead h2{font-size:clamp(28px,3.3vw,42px);line-height:1.15;letter-spacing:-.04em;margin:0 0 12px}
+.rateHead p:not(.eyebrow){color:var(--muted);max-width:680px}
+.rateGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rateTile{display:flex;flex-direction:column;gap:8px;padding:17px;background:#151d26;border:1px solid #38434a;border-radius:5px;min-width:0}
+.rateTile small{font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:800}
+.rateTile strong{font-size:clamp(16px,2vw,22px);overflow-wrap:anywhere}
+.rateTile span{font-size:10px;color:var(--muted)}
+.rateCalculator{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:18px;margin-top:18px;padding:20px;background:#141b23;border:1px solid #38434a;border-radius:6px}
+.rateForm{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;align-content:center}
+.rateForm label{font-size:11px;color:#c3ccd2}
+.rateForm input,.rateForm select{width:100%;height:45px;padding:0 12px;color:var(--text);background:#0d141b;border:1px solid #46515b;border-radius:4px}
+.rateForm button{grid-column:1/-1;justify-self:start;margin-top:4px}
+.rateForm button:disabled,.rateHead button:disabled{opacity:.55;cursor:wait}
+.quoteResult{display:flex;flex-direction:column;justify-content:center;min-height:145px;padding:18px 22px;background:linear-gradient(145deg,#202a32,#121920);border:1px solid #625238;border-radius:5px}
+.quoteResult small{font-size:10px;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.quoteResult strong{font-size:clamp(23px,3vw,34px);overflow-wrap:anywhere;margin:8px 0}
+.quoteResult p,.rateMeta{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+.rateMeta{margin-top:14px}
+.rateDisclaimer{font-size:11px;line-height:1.7;color:#d0b98f;margin:10px 0 0;max-width:1000px}
+@media(max-width:920px){.rateGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.ratePreview{padding:55px 0}.rateHead{align-items:start;flex-direction:column}.rateGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rateCalculator{grid-template-columns:1fr;padding:14px}.rateForm{grid-template-columns:1fr}.rateForm button{grid-column:auto}.quoteResult{min-height:125px}}
