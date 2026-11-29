@@ -82,7 +82,7 @@ function accountNavigation(){
  const returned=readStorage("sessionStorage",ACCOUNT_HINT)==="1";
  $("signIn").hidden=returned;$("signUp").hidden=returned;$("myAccount").hidden=!returned;
  // A local navigation hint is NOT an authentication credential. The account server rechecks the session.
- $("signIn").href=accountHref();$("signUp").href=accountHref("store","up");$("myAccount").href=ACCOUNT_URL;
+ $("signIn").href=accountHref();$("signUp").href=accountHref("store","up");$("myAccount").href=accountHref("account");
  return hint==="1";
 }
 function continueCart(){if(selected.size)location.assign(accountHref("checkout","",[...selected.values()]))}
