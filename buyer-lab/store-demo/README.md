@@ -1,17 +1,27 @@
-# ARAZVERA Storefront Sandbox (Buyer Lab)
+# ARAZVERA public engineering catalogue
 
 URL: https://arazvera-technologies.github.io/buyer-lab/store-demo/
 
-Public demonstration only — NOT an operational store.
+Current mode: public catalogue and account sign-in handoff. This is **not yet an operational paid store**.
 
 ## What works
-- Loads **exactly 44** original source-bank SKU names and public proof metadata from the existing \`../catalog.json\`.
-- Search, level filter, featured sorting, product details, demo bag, simulated card approval and downloadable text-only demonstration receipt.
-- No card entry, wallets, API calls to a processor, cookies, submitted customer data, server-side orders, license issue, or private source downloads.
-- The L2/L3/L4/BUNDLE demo prices are intentionally arbitrary placeholders ($299/$1,299/$2,999/$1,999). NOT genuine offers or quotes.
-- No files, hashes or repository paths for the private isolated-delivery repositories are embedded anywhere.
+- Loads exactly 44 public-safe catalogue entries and related public evidence metadata.
+- Search, level filters, featured sorting, product details and local product artwork.
+- Visitors can browse without an account or login.
+- The guest cart stores selected SKUs in the browser and hands validated SKU/title values to the ARAZVERA customer account.
+- Checkout selection leads to Google/email account sign-in. After sign-in, the selected products are shown in the profile for review. The account step does not create an order or request payment.
+- Product-specific quote and customization enquiries remain available separately.
 
-## Safety / go-live gate
-No live transaction or private ZIP access until product IP/OSS rights and applicable compliance are reviewed, a permitted payment service has approved the real seller, license and acceptance terms are agreed, settlement/chargeback handling is implemented, and the delivery gate is independently tested. Do NOT turn a simulated checkout approval into a commercial release authorization.
+## Not active
+- No real product prices or sale offers are published.
+- No online card or crypto payment, no live FX conversion on the public catalogue, and no wallet funding.
+- No production order creation or automatic private source download.
+- The public freelance form prepares an email draft; it does not create a server-side ticket.
+- The 44 catalogue entries are public metadata only. They are not automatically sale-cleared, production-approved or licensed for resale.
 
-This demo is hosted on existing GitHub Pages as a noncommercial user-interface prototype. Real e-commerce must be deployed on a platform which permits commerce; do not run actual paid checkout on GitHub Pages. Keep corporate homepage and existing Buyer Lab unaffected.
+## Release gates
+Before enabling a paid order: verify source ownership and third-party licence obligations for each SKU; approve a written commercial licence and scope; set a real USD price; confirm the seller and payment provider are permitted to transact; independently verify exact settlement and reversals; store approved release archives privately with verified hashes; issue customer-specific entitlements only after confirmed payment; test the complete checkout and delivery path; and provide an operator workflow for support requests.
+
+Do not turn a demo, quote, local test, or account sign-in into a payment or production-release authorization. Never publish private source archives, credentials, wallet keys, or internal repository paths.
+
+This site is hosted on GitHub Pages as a public catalogue and documentation frontend. Keep paid checkout and private delivery on an appropriately approved backend platform.
