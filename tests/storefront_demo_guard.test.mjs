@@ -32,13 +32,13 @@ test('public catalogue is indexable, canonical and quote-led',()=>{
  assert.match(html,/Final USD pricing is provided after scope review/);
  assert.doesNotMatch(html,/currency-preview|Indicative crypto conversion|id="rateGrid"/i);
  assert.match(html,/Do not send funds before receiving and accepting a written proposal/);
- assert.doesNotMatch(html,/noindex|id="pay"/i);assert.match(html,/Test checkout only/);
+ assert.doesNotMatch(html,/noindex|id="pay"|Test checkout only/i);assert.match(html,/Continue to checkout — sign in \/ create account/);assert.match(html,/Online payment is not active yet/);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);
  assert.doesNotMatch(html,/<iframe\b/i);
  assert.match(html,/href="\.\.\/supplier-preflight\/pilot\//);
 });
 
-test('cart preserves selected items and only initiates a test account preview',()=>{
+test('cart preserves selected items and hands off to account review without payment',()=>{
  assert.match(js,/mailto:contact\.arazvera@gmail\.com/);
  assert.match(js,/Request a quote for selected items/);
  assert.match(js,/not an order or payment/);
