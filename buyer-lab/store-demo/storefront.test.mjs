@@ -89,7 +89,7 @@ test('detail modal uses safe text and includes a written quote link',async()=>{
  const id=product.id;product.title='<img src=x onerror=alert(1)>';
  const{document:d,dom}=await session(hostile);
  assert.equal(d.querySelector('.item img[onerror]'),null);
- d.querySelector('.item button.detailLink').click();
+ [...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('View scope')).click();
  assert.equal(d.getElementById('detail').open,true);
  assert.equal(d.getElementById('dTitle').textContent,product.title);
  assert.equal(d.getElementById('dId').textContent,id);
@@ -117,3 +117,5 @@ test('all 44 product artworks remain present and local',async()=>{
 });
 
 test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.ok(d.querySelector('#cartItems a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
+
+test('purchase preview opens the cart with selected SKU and retains existing quote flow',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Continue to purchase preview'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartItems .quoteLink'));dom.window.close()});
