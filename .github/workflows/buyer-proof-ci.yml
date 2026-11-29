@@ -67,7 +67,7 @@ jobs:
       - name: Execute public synthetic engine regression tests
         run: node --test tests/buyer_proof_engine.test.mjs tests/buyer_matcher.test.mjs tests/buyer_evidence_ledger.test.mjs
       - name: Guard demo storefront public-only checkout boundaries
-        run: node --test tests/storefront_demo_guard.test.mjs
+        run: node --test tests/storefront_demo_guard.test.mjs tests/wallet_simulation.test.mjs
       - name: Rebuild deterministic scenario outputs
         run: node tools/build_buyer_proof_samples.mjs
       - name: Detect sample-result regression
