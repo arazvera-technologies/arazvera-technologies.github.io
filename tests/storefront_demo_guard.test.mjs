@@ -53,13 +53,19 @@ test('private source and seller credentials stay out of public catalogue',()=>{
  assert.doesNotMatch(text,/https:\/\/github\.com\/arazvera-technologies\/av-delivery-/);
 });
 
-test('account links are explicitly test-only and freelance remains open to guests',()=>{
- assert.match(home,/Sign in \(test\)/);assert.match(html,/Test accounts/);assert.doesNotMatch(freelance,/customer-preview/i);
+test('account links target the active email-code portal and freelance remains open to guests',()=>{
+ assert.match(home,/href="https:\/\/arazvera-customer\.onrender\.com\/account\/?return=store">Sign in<\/a>/);
+ assert.match(home,/href="https:\/\/arazvera-customer\.onrender\.com\/account\/?return=store">Create account<\/a>/);
+ assert.match(html,/Email-code sign-in/);
+ assert.match(html,/https:\/\/arazvera-customer\.onrender\.com\/account\//);
+ assert.doesNotMatch(home+html+js,/customer-preview/i);
+ assert.doesNotMatch(freelance,/customer-preview/i);
+ assert.match(js,/const ACCOUNT_URL="https:\/\/arazvera-customer\.onrender\.com\/account\//);
  assert.match(buyer,/Engineering catalogue &amp; quotes/);
  assert.match(buyer,/supplier-preflight\/pilot/);
  assert.match(freelance,/No customer account is required to enquire/);
  assert.match(sitemap,/buyer-lab\/store-demo\//);
  assert.match(sitemap,/buyer-lab\/freelance\.html/);
-});
+});;
 
 test("checkout buttons remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Continue to checkout/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});
