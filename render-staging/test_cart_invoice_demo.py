@@ -18,6 +18,17 @@ class CartInvoiceTests(unittest.TestCase):
         self.assertEqual(q["estimated_amount"],"1614.141415")
         self.assertFalse(q["payment_enabled"])
         self.assertFalse(q["transfer_requested"])
+    @patch("cart_invoice_demo.rates_snapshot",return_value={"rates":{"USDT":{"usd":"1","last_updated_at":1000,"source":"test"}}})
+    def test_cart_quote_api_read_only(self,m):
+        import json
+        result=[]
+        body=b"".join(application({"PATH_INFO":"/api/demo/cart-quote","QUERY_STRING":urlencode(self.items),"REQUEST_METHOD":"GET"},lambda status,headers:result.append(status)))
+        self.assertEqual(result[0],"200 OK")
+        q=json.loads(body)
+        self.assertEqual(q["usd"],"1598.00")
+        self.assertFalse(q["payment_enabled"])
+        self.assertFalse(q["transfer_requested"])
+        self.assertNotIn("wallet_address",q)
     def test_reject_tampering(self):
         for items in [self.items+[("usd","1")],self.items+[self.items[0]],self.items[:-1]+[("network","Bitcoin")],self.items[1:]+[("sku","FAKE")]]:
             with self.subTest(items=items),self.assertRaises(ValueError):

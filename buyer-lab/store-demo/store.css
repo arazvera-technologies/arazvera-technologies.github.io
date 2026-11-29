@@ -42,3 +42,5 @@
 .rateDisclaimer{font-size:11px;line-height:1.7;color:#d0b98f;margin:10px 0 0;max-width:1000px}
 @media(max-width:920px){.rateGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.ratePreview{padding:55px 0}.rateHead{align-items:start;flex-direction:column}.rateGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rateCalculator{grid-template-columns:1fr;padding:14px}.rateForm{grid-template-columns:1fr}.rateForm button{grid-column:auto}.quoteResult{min-height:125px}}
+
+.accountActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--gold)}.accountActions a{border:1px solid #5d533d;padding:6px 9px;border-radius:5px;white-space:nowrap}.accountActions span{font-size:9px;color:var(--muted)}.item{scroll-margin-top:125px}@media(max-width:620px){.nav{flex-wrap:wrap;gap:8px;padding-block:8px}.accountActions{order:2}.cartButton{order:3}.accountActions span{display:none}.item{scroll-margin-top:150px}}

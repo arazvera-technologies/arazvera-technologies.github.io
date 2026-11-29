@@ -31,13 +31,13 @@ test('public catalogue is indexable, canonical and quote-led',()=>{
  assert.match(html,/Request written quote/);
  assert.match(html,/Final USD pricing is provided after scope review/);
  assert.match(html,/Do not send funds before receiving and accepting a written proposal/);
- assert.doesNotMatch(html,/noindex|customer-preview|Simulate demo purchase|id="pay"/i);
+ assert.doesNotMatch(html,/noindex|id="pay"/i);assert.match(html,/Test checkout only/);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);
  assert.doesNotMatch(html,/<iframe\b/i);
  assert.match(html,/href="\.\.\/supplier-preflight\/pilot\//);
 });
 
-test('quote list only prepares an email enquiry and cannot create an order or payment',()=>{
+test('cart preserves selected items and only initiates a test account preview',()=>{
  assert.match(js,/mailto:contact\.arazvera@gmail\.com/);
  assert.match(js,/Request a quote for selected items/);
  assert.match(js,/not an order or payment/);
@@ -52,8 +52,8 @@ test('private source and seller credentials stay out of public catalogue',()=>{
  assert.doesNotMatch(text,/https:\/\/github\.com\/arazvera-technologies\/av-delivery-/);
 });
 
-test('public home and freelance pages do not promote test customer accounts',()=>{
- assert.doesNotMatch(home+html+freelance,/customer-preview/i);
+test('account links are explicitly test-only and freelance remains open to guests',()=>{
+ assert.match(home,/Sign in \(test\)/);assert.match(html,/Test accounts/);assert.doesNotMatch(freelance,/customer-preview/i);
  assert.match(buyer,/Engineering catalogue &amp; quotes/);
  assert.match(buyer,/supplier-preflight\/pilot/);
  assert.match(freelance,/No customer account is required to enquire/);

@@ -13,9 +13,9 @@ const catalog=JSON.parse(fs.readFileSync(path.join(here,'../catalog.json'),'utf8
 const official=catalog.products.filter(p=>p.bank==='historical-44');
 const PRICE_API_BASE='https://arazvera-store.onrender.com';
 
-async function session(data=catalog){
+async function session(data=catalog,saved=[]){
  const dom=new JSDOM(html,{url:'https://arazvera-technologies.github.io/buyer-lab/store-demo/',runScripts:'outside-only',pretendToBeVisual:true});
- const w=dom.window,calls=[];
+ const w=dom.window,calls=[];w.localStorage.setItem("arazvera.cart.v1",JSON.stringify(saved));
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
  w.HTMLDialogElement.prototype.close=function(){this.open=false};
  w.fetch=async url=>{
@@ -41,7 +41,7 @@ test('44 unique public metadata items remain separate from sale-cleared products
  for(const text of [html,code,css])assert.doesNotMatch(text,/av-delivery-l2-|arazvera-source-bank-private-44|RELEASE_MANIFEST_PRIVATE|Trezor|walletAddress|privateKey|BEGIN PRIVATE KEY/i);
  assert.match(html,/NO ONLINE CHECKOUT/);
  assert.match(html,/name="robots" content="index,follow/);
- assert.doesNotMatch(html,/customer-preview|Simulate demo purchase|id="pay"/i);
+ assert.match(html,/Sign in/);assert.match(html,/Sign up/);assert.match(html,/Test checkout only/);assert.doesNotMatch(html,/id="pay"/i);
 });
 
 test('catalogue renders 44 cards and filters by level and search',async()=>{
@@ -89,7 +89,7 @@ test('detail modal uses safe text and includes a written quote link',async()=>{
  const id=product.id;product.title='<img src=x onerror=alert(1)>';
  const{document:d,dom}=await session(hostile);
  assert.equal(d.querySelector('.item img[onerror]'),null);
- d.querySelector('.item button.detailLink').click();
+ [...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('View scope')).click();
  assert.equal(d.getElementById('detail').open,true);
  assert.equal(d.getElementById('dTitle').textContent,product.title);
  assert.equal(d.getElementById('dId').textContent,id);
@@ -115,3 +115,7 @@ test('all 44 product artworks remain present and local',async()=>{
  for(const img of images){assert.ok(img.alt);assert.ok(img.getAttribute('src').startsWith('images/'));assert.ok(fs.existsSync(path.join(here,img.getAttribute('src'))))}
  dom.window.close();
 });
+
+test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.ok(d.querySelector('#cartItems a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
+
+test('purchase preview opens the cart with selected SKU and retains existing quote flow',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Continue to purchase preview'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartItems .quoteLink'));dom.window.close()});

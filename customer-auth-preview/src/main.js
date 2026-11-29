@@ -1,5 +1,34 @@
 import { createAuthClient } from '@neon/auth';
 
+
+function accountJourney(){
+ const q=new URLSearchParams(location.search), base="https://arazvera-store.onrender.com/customer-preview/", store="https://arazvera-technologies.github.io/buyer-lab/store-demo/", key="arazvera.checkout.v1";
+ const destination=q.get("return"), target=destination==="checkout"?"checkout":destination==="home"||destination==="store"?"store":"";
+ const clean=ids=>[...new Set(ids.filter(x=>typeof x==="string"&&/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(x)))].slice(0,44);
+ let ids=clean(q.getAll("sku"));
+ if(target==="checkout"){try{if(ids.length)sessionStorage.setItem(key,JSON.stringify(ids));else{const saved=JSON.parse(sessionStorage.getItem(key)||"[]");ids=clean(Array.isArray(saved)?saved:[])}}catch{}}
+ const callback=base+(target?"?return="+target:"");
+ const get=id=>document.getElementById(id);
+ function onVerified(){
+  if(target==="store"){location.replace(store+"?account=1");return true}
+  get("profile-store").href=store+"?account=1";
+  const root=get("checkout-items");root.replaceChildren();
+  get("checkout-panel").hidden=!(target==="checkout"&&ids.length);
+  if(target==="checkout"&&ids.length){
+   for(const sku of ids){const li=document.createElement("li");li.textContent=sku;root.append(li)}
+   const link=new URL("../freelance.html","https://arazvera-technologies.github.io/buyer-lab/store-demo/");for(const sku of ids)link.searchParams.append("sku",sku);link.hash="brief";get("checkout-freelance").href=link.href;
+  }
+  return false;
+ }
+ function onSignOut(){try{sessionStorage.removeItem(key)}catch{}location.replace(store+"?account=0")}
+ get("cart-estimate").addEventListener("click",async()=>{
+  const out=get("cart-estimate-result"), button=get("cart-estimate");button.disabled=true;out.textContent="Checking demonstration estimate…";
+  try{const option=get("cart-network").value.split("|"),p=new URLSearchParams();for(const sku of ids)p.append("sku",sku);p.set("asset",option[0]);p.set("network",option[1]);const r=await fetch("/api/demo/cart-quote?"+p,{cache:"no-store"}),v=await r.json();if(!r.ok||v.payment_enabled!==false||v.transfer_requested!==false)throw Error("Unavailable");out.textContent="Fictional total: $"+v.usd+" USD ≈ "+v.estimated_amount+" "+v.asset+" ("+v.network+"). Simulation only — do not send funds."}
+  catch{out.textContent="Estimate unavailable. No payment was requested."}finally{button.disabled=false}
+ });
+ return {callback,onVerified,onSignOut};
+}
+
 const base = import.meta.env.VITE_NEON_AUTH_URL;
 const $ = id => document.getElementById(id);
 const show = (id, yes) => { $(id).hidden = !yes; };
@@ -16,7 +45,8 @@ const query = new URLSearchParams(location.search);
 const destinations = Object.freeze({home:'https://arazvera-technologies.github.io/',store:'https://arazvera-technologies.github.io/buyer-lab/store-demo/'});
 const returnKey = ['home','store'].includes(query.get('return')) ? query.get('return') : '';
 const returnURL = returnKey ? destinations[returnKey] : '';
-const callbackURL = 'https://arazvera-store.onrender.com/customer-preview/' + (returnKey ? '?return='+returnKey : '');
+const journey = accountJourney();
+const callbackURL = journey.callback;
 
 function select(next) {
   mode = next;
@@ -48,7 +78,7 @@ async function refresh() {
   const {data,error} = await auth.getSession();
   if (error) return false;
   const valid=profile(data?.user);
-  if (valid && returnURL) { location.replace(returnURL); return true; }
+  if (valid && journey.onVerified()) return true;
   if (valid) await listRequests();
   return valid;
 }
@@ -122,7 +152,7 @@ $('resend').addEventListener('click',()=>run(async()=>{
 $('signout').addEventListener('click',()=>run(async()=>{
   const {error}=await auth.signOut();
   if(error){message('Sign-out failed. Try again.');return;}
-  profile(null);select('otp');message('Signed out.');
+  profile(null);journey.onSignOut();
 }));
 select(query.get('mode')==='up'?'up':'otp');
 run(async()=>{if(await refresh())message('Test session restored.');});
