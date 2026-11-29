@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { buildCheckoutUrl } from './checkout-routing.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const html=fs.readFileSync(path.join(here,'index.html'),'utf8');
@@ -36,7 +37,22 @@ test('44 unique public metadata items remain separate from sale-cleared products
  for(const text of [html,code,css])assert.doesNotMatch(text,/av-delivery-l2-|arazvera-source-bank-private-44|RELEASE_MANIFEST_PRIVATE|Trezor|walletAddress|privateKey|BEGIN PRIVATE KEY/i);
  assert.match(html,/NO ONLINE CHECKOUT/);
  assert.match(html,/name="robots" content="index,follow/);
- assert.match(html,/Sign in/);assert.match(html,/Sign up/);assert.match(html,/Test checkout only/);assert.doesNotMatch(html,/id="pay"/i);
+ assert.match(html,/Sign in/);assert.match(html,/Sign up/);assert.match(html,/Your cart is preserved through sign-in/);assert.doesNotMatch(html,/id="pay"/i);
+});
+
+
+test('checkout sends the guest to account sign-in and preserves selected products',()=>{
+ const sku1='ARAZVERA-L2-AI-EVALUATION-001';
+ const sku2='ARAZVERA-L2-DATA-RECONCILIATION-LAB-001';
+ const url=new URL(buildCheckoutUrl('https://arazvera-customer.onrender.com/account/',[
+  {id:sku1,title:'AI Evaluation'},
+  {id:sku2,title:'Data Reconciliation Lab'},
+  {id:'FAKE-SKU',title:'Untrusted item'}
+ ],sku2));
+ assert.equal(url.searchParams.get('return'),'checkout');
+ assert.deepEqual(url.searchParams.getAll('sku'),[sku1,sku2]);
+ assert.deepEqual(url.searchParams.getAll('title'),['AI Evaluation','Data Reconciliation Lab']);
+ assert.equal(url.searchParams.get('focus'),sku2);
 });
 
 test('catalogue renders 44 cards and filters by level and search',async()=>{
