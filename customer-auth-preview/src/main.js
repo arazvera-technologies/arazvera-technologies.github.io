@@ -10,7 +10,7 @@ function accountJourney(){
  const callback=base+(target?"?return="+target:"");
  const get=id=>document.getElementById(id);
  function onVerified(){
-  if(target==="store"){location.replace(store+"?account=1");return true}
+  if(target==="store"){const dest=new URL(store);dest.searchParams.set("account","1");const focus=q.get("focus")||q.get("sku");if(focus)dest.searchParams.set("focus",focus);location.assign(dest.href);return true}
   get("profile-store").href=store+"?account=1";
   const root=get("checkout-items");root.replaceChildren();
   get("checkout-panel").hidden=!(target==="checkout"&&ids.length);
@@ -23,7 +23,7 @@ function accountJourney(){
  function onSignOut(){try{sessionStorage.removeItem(key)}catch{}location.replace(store+"?account=0")}
  get("cart-estimate").addEventListener("click",async()=>{
   const out=get("cart-estimate-result"), button=get("cart-estimate");button.disabled=true;out.textContent="Checking demonstration estimate…";
-  try{const option=get("cart-network").value.split("|"),p=new URLSearchParams();for(const sku of ids)p.append("sku",sku);p.set("asset",option[0]);p.set("network",option[1]);const r=await fetch("/api/demo/cart-quote?"+p,{cache:"no-store"}),v=await r.json();if(!r.ok||v.payment_enabled!==false||v.transfer_requested!==false)throw Error("Unavailable");out.textContent="Fictional total: $"+v.usd+" USD ≈ "+v.estimated_amount+" "+v.asset+" ("+v.network+"). Simulation only — do not send funds."}
+  try{const option=get("cart-network").value.split("|"),p=new URLSearchParams();for(const sku of ids)p.append("sku",sku);p.set("asset",option[0]);p.set("network",option[1]);const r=await fetch("/api/demo/cart-quote?"+p,{cache:"no-store"}),v=await r.json();if(!r.ok||v.payment_enabled!==false||v.transfer_requested!==false)throw Error("Unavailable");get("quote-usd").value=v.usd;get("quote-asset").value=v.asset;get("estimatedAmount").textContent=v.estimated_amount+" "+v.asset;get("quote-result").textContent="Test-only cart estimate: $"+v.usd+" USD · "+v.network+" · no payment requested.";out.textContent="Test-only cart total: $"+v.usd+" USD ≈ "+v.estimated_amount+" "+v.asset+" ("+v.network+"). No payment requested."}
   catch{out.textContent="Estimate unavailable. No payment was requested."}finally{button.disabled=false}
  });
  return {callback,onVerified,onSignOut};
@@ -196,6 +196,9 @@ $('quote-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
   const response=await fetch('/api/demo/crypto-quote?'+params,{cache:'no-store'});
   if(!response.ok)throw new Error('Rate unavailable');const q=await response.json();
   if(q.payment_enabled!==false||q.transfer_requested!==false)throw new Error('Unexpected quote');
-  out.textContent='$'+q.usd+' USD ≈ '+q.estimated_amount+' '+q.asset+' · '+q.source+' · Estimate only — do not send funds.';
+  $('estimatedAmount').textContent=q.estimated_amount+' '+q.asset;out.textContent='
+  }catch{out.textContent='A fresh rate is unavailable. Try again later. No payment was requested.';}
+});});
++q.usd+' USD ≈ '+q.estimated_amount+' '+q.asset+' · '+$('quote-network').value+' · '+q.source+' · Estimate only — do not send funds.';
   }catch{out.textContent='A fresh rate is unavailable. Try again later. No payment was requested.';}
 });});

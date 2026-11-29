@@ -30,6 +30,7 @@ test('public catalogue is indexable, canonical and quote-led',()=>{
  assert.match(html,/NO ONLINE CHECKOUT/);
  assert.match(html,/Request written quote/);
  assert.match(html,/Final USD pricing is provided after scope review/);
+ assert.doesNotMatch(html,/currency-preview|Indicative crypto conversion|id="rateGrid"/i);
  assert.match(html,/Do not send funds before receiving and accepting a written proposal/);
  assert.doesNotMatch(html,/noindex|id="pay"/i);assert.match(html,/Test checkout only/);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);
