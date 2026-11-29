@@ -196,8 +196,7 @@ $('quote-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
   const response=await fetch('/api/demo/crypto-quote?'+params,{cache:'no-store'});
   if(!response.ok)throw new Error('Rate unavailable');const q=await response.json();
   if(q.payment_enabled!==false||q.transfer_requested!==false)throw new Error('Unexpected quote');
-  $('estimatedAmount').textContent=q.estimated_amount+' '+q.asset;out.textContent='
-  }catch{out.textContent='A fresh rate is unavailable. Try again later. No payment was requested.';}
+  $('estimatedAmount').textContent=q.estimated_amount+' '+q.asset;out.textContent='$'+q.usd+' USD ≈ '+q.estimated_amount+' '+q.asset+' · '+$('quote-network').value+' · '+q.source+' · Estimate only — do not send funds.';}catch{out.textContent='A fresh rate is unavailable. Try again later. No payment was requested.';}
 });});
 +q.usd+' USD ≈ '+q.estimated_amount+' '+q.asset+' · '+$('quote-network').value+' · '+q.source+' · Estimate only — do not send funds.';
   }catch{out.textContent='A fresh rate is unavailable. Try again later. No payment was requested.';}
