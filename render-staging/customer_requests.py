@@ -10,8 +10,8 @@ import psycopg
 from psycopg.rows import dict_row
 
 ORIGIN = "https://arazvera-store.onrender.com"
-AUTH_BASE = "https://ep-orange-art-bcq396ri.neonauth.c-16.us-east-1.aws.neon.tech/neondb/auth"
-ISSUER = "https://ep-orange-art-bcq396ri.neonauth.c-16.us-east-1.aws.neon.tech"
+AUTH_BASE = "https://ep-muddy-fog-bcxxhz76.neonauth.c-16.us-east-1.aws.neon.tech/neondb/auth"
+ISSUER = "https://ep-muddy-fog-bcxxhz76.neonauth.c-16.us-east-1.aws.neon.tech"
 MAX_BODY = 12000
 LIMIT = 10
 
