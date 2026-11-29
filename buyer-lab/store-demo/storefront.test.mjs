@@ -66,7 +66,7 @@ test('quote list selects products and opens a product-specific email enquiry',as
  d.querySelector('.buy').click();assert.equal(d.getElementById('cartCount').textContent,'1');
  click(d,'openCart');assert.equal(d.getElementById('drawer').getAttribute('aria-hidden'),'false');
  assert.equal(d.querySelectorAll('#cartItems .cartLine').length,1);
- const link=d.querySelector('#cartItems .quoteLink');assert.ok(link);
+ const link=d.querySelector('#cartAlternatives .quoteLink');assert.ok(link);
  assert.match(link.getAttribute('href'),/^mailto:contact\.arazvera@gmail\.com/);
  const sku=d.querySelector('#cartItems .cartLine small').textContent.split(' · ')[1];
  assert.ok(decodeURIComponent(link.getAttribute('href')).includes(sku));
@@ -109,6 +109,8 @@ test('all 44 product artworks remain present and local',async()=>{
  dom.window.close();
 });
 
-test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.ok(d.querySelector('#cartItems a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
+test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.ok(d.querySelector('#cartAlternatives a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
 
-test('purchase preview opens the cart with selected SKU and retains existing quote flow',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Continue to purchase preview'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartItems .quoteLink'));dom.window.close()});
+test('purchase preview opens the cart with selected SKU and retains existing quote flow',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Continue to purchase preview'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartAlternatives .quoteLink'));dom.window.close()});
+
+test("checkout and optional freelance links are separated",async()=>{const{document:d,dom}=await session();d.querySelector(".buy").click();assert.equal(d.querySelector("#cartItems a[href*=freelance]"),null);assert.ok(d.querySelector("#cartAlternatives a[href*=freelance]"));assert.match(d.getElementById("continueCart").textContent,/checkout/);dom.window.close()});

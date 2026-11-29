@@ -61,3 +61,5 @@ test('account links are explicitly test-only and freelance remains open to guest
  assert.match(sitemap,/buyer-lab\/store-demo\//);
  assert.match(sitemap,/buyer-lab\/freelance\.html/);
 });
+
+test("checkout buttons remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Continue to checkout/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});

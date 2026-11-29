@@ -123,12 +123,13 @@
     const skus = [...new Set(params.getAll("sku").filter(sku =>
       /^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(sku)
     ))].slice(0, 44);
-    if (!panel || panel.hidden || !button || !skus.length) return;
+    if (!panel || panel.hidden || !button || !$("checkout-items")?.children.length) return;
     cartAutoStarted = true;
     syncCartNetwork();
     window.setTimeout(() => {
       if (button.isConnected && !button.disabled) button.click();
-    }, 350);
+      panel.scrollIntoView?.({block:"start"});
+    }, 0);
   }
 
   function activateProfile() {
