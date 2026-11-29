@@ -17,6 +17,13 @@ def application(environ, start_response):
     path = environ.get('PATH_INFO', '/')
     method = environ.get('REQUEST_METHOD', 'GET')
     headers = [('Cache-Control', 'no-store'), ('X-Content-Type-Options', 'nosniff'), ('Referrer-Policy', 'no-referrer')]
+    if path in ('/api/demo/crypto-rates', '/api/demo/crypto-quote') and method in ('GET', 'HEAD'):
+        allowed_origins = {item.strip() for item in os.getenv(
+            'PUBLIC_PRICE_PREVIEW_ORIGINS', 'https://arazvera-technologies.github.io'
+        ).split(',') if item.strip()}
+        origin = environ.get('HTTP_ORIGIN', '')
+        if origin and origin in allowed_origins:
+            headers.extend([('Access-Control-Allow-Origin', origin), ('Vary', 'Origin')])
     if path in ('/demo/cart-invoice','/demo/cart-confirm'):
         headers = [(k,v) for k,v in headers if k != 'Referrer-Policy'] + [('Referrer-Policy','same-origin'), ('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")]
     if path == '/api/demo/customer/requests':

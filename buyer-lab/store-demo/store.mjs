@@ -1,4 +1,6 @@
 const $ = id => document.getElementById(id);
+const PRICE_API_BASE = "https://arazvera-store.onrender.com";
+const PRICE_ASSETS = ["BTC","ETH","USDT","USDC","TRX"];
 const featuredIds = [
  "ARAZVERA-L2-DATA-RECONCILIATION-LAB-001",
  "ARAZVERA-L2-RESILIENT-WEBHOOK-PIPELINE-001",
@@ -92,6 +94,77 @@ function quoteLink(items,label){
  return link;
 }
 function setState(message){$("message").textContent=message;}
+
+function formatUsdRate(value){
+ const number=Number(value);
+ return Number.isFinite(number)?new Intl.NumberFormat("en-US",{maximumFractionDigits:8}).format(number):String(value);
+}
+function displayRateTimestamp(timestamp){
+ const date=new Date(Number(timestamp)*1000);
+ return Number.isFinite(date.getTime())?date.toLocaleString():"timestamp unavailable";
+}
+function renderPriceRates(snapshot){
+ const root=$("rateGrid");
+ root.replaceChildren();
+ const entries=Object.entries(snapshot.rates||{}).filter(([asset,rate])=>
+  PRICE_ASSETS.includes(asset)&&rate&&typeof rate.usd==="string"&&Number(rate.usd)>0
+ );
+ if(!entries.length)throw new Error("No fresh market rates are available");
+ for(const [asset,rate] of entries){
+  const tile=el("article","rateTile");
+  tile.append(el("small","",asset+" / USD"));
+  tile.append(el("strong","","$"+formatUsdRate(rate.usd)));
+  tile.append(el("span","","per 1 "+asset));
+  root.append(tile);
+ }
+ const select=$("priceAsset");
+ for(const option of select.options)option.disabled=!entries.some(([asset])=>asset===option.value);
+ if(select.selectedOptions.length&&select.selectedOptions[0].disabled){
+  select.value=entries.some(([asset])=>asset==="USDT")?"USDT":entries[0][0];
+ }
+ const newest=Math.max(...entries.map(([,rate])=>Number(rate.last_updated_at)||0));
+ $("rateMeta").textContent="Source: "+(snapshot.source||"public market data")+" · Latest update: "+displayRateTimestamp(newest)+" · Fresh rates only.";
+}
+async function calculatePriceQuote(){
+ const button=$("calculateQuote");
+ const status=$("quoteStatus");
+ button.disabled=true;
+ status.textContent="Calculating from the latest available reference rate…";
+ try{
+  const params=new URLSearchParams({usd:$("priceUsd").value.trim(),asset:$("priceAsset").value});
+  const response=await fetch(PRICE_API_BASE+"/api/demo/crypto-quote?"+params.toString(),{cache:"no-store"});
+  const quote=await response.json();
+  if(!response.ok)throw new Error(quote.error||"Fresh rate unavailable");
+  if(quote.payment_enabled!==false||quote.transfer_requested!==false)throw new Error("Quote-only mode is unavailable.");
+  $("estimatedAmount").textContent=quote.estimated_amount+" "+quote.asset;
+  status.textContent="Indicative only · 1 "+quote.asset+" = $"+formatUsdRate(quote.rate_usd)+" USD · "+(quote.source||"market feed")+" · updated "+displayRateTimestamp(quote.last_updated_at);
+ }catch(error){
+  $("estimatedAmount").textContent="—";
+  status.textContent="Estimate unavailable: "+(error.message||"try again later")+". No stale rate is shown.";
+ }finally{
+  button.disabled=false;
+ }
+}
+async function loadPricePreview(){
+ const refresh=$("refreshRates");
+ refresh.disabled=true;
+ $("rateMeta").textContent="Refreshing public market rates…";
+ try{
+  const response=await fetch(PRICE_API_BASE+"/api/demo/crypto-rates",{cache:"no-store"});
+  const snapshot=await response.json();
+  if(!response.ok)throw new Error("Fresh market rates unavailable");
+  if(snapshot.payment_enabled!==false||snapshot.mode!=="informational")throw new Error("Public quote-only mode is unavailable.");
+  renderPriceRates(snapshot);
+  await calculatePriceQuote();
+ }catch(error){
+  $("rateGrid").replaceChildren(el("p","micro","Fresh market rates are temporarily unavailable."));
+  $("estimatedAmount").textContent="—";
+  $("quoteStatus").textContent="No estimate can be shown until a fresh rate is available.";
+  $("rateMeta").textContent="Rate service unavailable · "+(error.message||"try again later");
+ }finally{
+  refresh.disabled=false;
+ }
+}
 function draw(){
  const term=$("query").value.toLowerCase().trim();
  const level=$("level").value;
@@ -203,6 +276,8 @@ function details(id){
  $("dAdd").textContent=selected.has(id)?"Remove from quote list":"Add to quote list";
  $("detail").showModal();
 }
+$("refreshRates").addEventListener("click",loadPricePreview);
+$("calculateQuote").addEventListener("click",calculatePriceQuote);
 $("openCart").addEventListener("click",openQuoteList);
 $("closeCart").addEventListener("click",closeQuoteList);
 $("veil").addEventListener("click",closeQuoteList);
@@ -215,6 +290,7 @@ $("dAdd").addEventListener("click",()=>{toggle(detailId);$("detail").close();});
 window.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&$("drawer").classList.contains("open"))closeQuoteList();
 });
+loadPricePreview();
 (async()=>{
  try{
   const response=await fetch("../catalog.json",{cache:"no-store"});

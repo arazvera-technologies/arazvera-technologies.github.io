@@ -11,13 +11,23 @@ const code=fs.readFileSync(path.join(here,'store.mjs'),'utf8');
 const css=fs.readFileSync(path.join(here,'store.css'),'utf8');
 const catalog=JSON.parse(fs.readFileSync(path.join(here,'../catalog.json'),'utf8'));
 const official=catalog.products.filter(p=>p.bank==='historical-44');
+const PRICE_API_BASE='https://arazvera-store.onrender.com';
 
 async function session(data=catalog){
  const dom=new JSDOM(html,{url:'https://arazvera-technologies.github.io/buyer-lab/store-demo/',runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,calls=[];
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
  w.HTMLDialogElement.prototype.close=function(){this.open=false};
- w.fetch=async url=>{calls.push(url);if(url!=='../catalog.json')throw new Error('Unexpected fetch: '+url);return{ok:true,json:async()=>data}};
+ w.fetch=async url=>{
+  calls.push(url);
+  if(url==='../catalog.json')return{ok:true,json:async()=>data};
+  if(url===PRICE_API_BASE+'/api/demo/crypto-rates')return{ok:true,json:async()=>({mode:'informational',source:'Test feed',payment_enabled:false,rates:{BTC:{usd:'30000',last_updated_at:1900000000,source:'Kraken'},USDT:{usd:'1',last_updated_at:1900000000,source:'CoinGecko'},ETH:{usd:'2000',last_updated_at:1900000000,source:'Kraken'}}})};
+  if(String(url).startsWith(PRICE_API_BASE+'/api/demo/crypto-quote?')){
+   const params=new URL(url).searchParams,asset=params.get('asset');
+   return{ok:true,json:async()=>({mode:'demo_only',asset,estimated_amount:asset==='BTC'?'0.00333334':'100.000000',rate_usd:asset==='BTC'?'30000':'1',last_updated_at:1900000000,source:'Test feed',payment_enabled:false,transfer_requested:false})};
+  }
+  throw new Error('Unexpected fetch: '+url);
+ };
  w.eval(code);
  await new Promise(resolve=>setTimeout(resolve,20));
  return{dom,document:w.document,calls};
@@ -36,7 +46,8 @@ test('44 unique public metadata items remain separate from sale-cleared products
 
 test('catalogue renders 44 cards and filters by level and search',async()=>{
  const{document:d,calls,dom}=await session();
- assert.deepEqual(calls,['../catalog.json']);
+ assert.ok(calls.includes('../catalog.json'));
+ assert.ok(calls.includes(PRICE_API_BASE+'/api/demo/crypto-rates'));
  assert.equal(d.getElementById('grid').children.length,44);
  assert.equal(d.getElementById('count').textContent,'44');
  const counts={L2:25,L3:8,L4:6,BUNDLE:5};
@@ -44,6 +55,16 @@ test('catalogue renders 44 cards and filters by level and search',async()=>{
  const s=d.getElementById('level');s.value='all';s.dispatchEvent(new dom.window.Event('change'));
  const q=d.getElementById('query');q.value='reconciliation';q.dispatchEvent(new dom.window.Event('input'));assert.ok(d.getElementById('grid').children.length>0&&d.getElementById('grid').children.length<44);
  q.value='not-a-real-sku';q.dispatchEvent(new dom.window.Event('input'));assert.equal(d.getElementById('grid').children.length,0);
+ dom.window.close();
+});
+
+test('public FX preview shows indicative estimates without enabling checkout',async()=>{
+ const{document:d,calls,dom}=await session();
+ assert.equal(d.getElementById('rateGrid').children.length,3);
+ assert.equal(d.getElementById('estimatedAmount').textContent,'100.000000 USDT');
+ assert.match(d.getElementById('quoteStatus').textContent,/Indicative only/);
+ assert.ok(calls.some(url=>String(url).startsWith(PRICE_API_BASE+'/api/demo/crypto-quote?')));
+ assert.equal(d.getElementById('pay'),null);
  dom.window.close();
 });
 
