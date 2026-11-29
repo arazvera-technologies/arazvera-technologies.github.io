@@ -1,3 +1,5 @@
+import { buildCheckoutUrl } from "./checkout-routing.mjs";
+
 const $ = id => document.getElementById(id);
 const PRICE_API_BASE = "https://arazvera-store.onrender.com";
 const featuredIds = [
@@ -67,11 +69,10 @@ function writeStorage(store,key,value){try{window[store].setItem(key,value)}catc
 function savedIds(){try{const ids=JSON.parse(readStorage("localStorage",CART_KEY)||"[]");return Array.isArray(ids)?ids.filter(id=>typeof id==="string").slice(0,44):[]}catch{return []}}
 function rememberCart(){writeStorage("localStorage",CART_KEY,JSON.stringify([...selected.keys()]))}
 function rememberFocus(id){writeStorage("sessionStorage",FOCUS_KEY,id)}
-function accountHref(destination="store",mode="",items=[]){
+function accountHref(destination="store",mode=""){
  const url=new URL(ACCOUNT_URL);url.searchParams.set("return",destination);
  if(mode)url.searchParams.set("mode",mode);
  const focus=readStorage("sessionStorage",FOCUS_KEY);if(focus&&destination==="store")url.searchParams.set("focus",focus);
- for(const product of items)url.searchParams.append("sku",product.id);
  return url.href;
 }
 function freelanceHref(items){const url=new URL("../freelance.html",location.href);for(const product of items)url.searchParams.append("sku",product.id);url.hash="brief";return url.href}
@@ -85,7 +86,7 @@ function accountNavigation(){
  $("signIn").href=accountHref();$("signUp").href=accountHref("store","up");$("myAccount").href=accountHref("account");
  return hint==="1";
 }
-function continueCart(){if(selected.size)location.assign(accountHref("checkout","",[...selected.values()]))}
+function continueCart(){if(selected.size)location.assign(buildCheckoutUrl(ACCOUNT_URL,[...selected.values()],readStorage("sessionStorage",FOCUS_KEY)))}
 const returnedFromAccount=accountNavigation();
 function el(tag,cls,txt){
  const node=document.createElement(tag);
@@ -171,7 +172,7 @@ function draw(){
   const proof=el("a","detailLink","Open related public proof ↗");
   proof.href="../product-demo.html?sku="+encodeURIComponent(product.id);
   proof.title="Related synthetic checks; not the private product";
-  const buyNow=el("button","detailLink","Continue to purchase preview ↗");
+  const buyNow=el("button","detailLink","Add to cart & review ↗");
   buyNow.type="button";buyNow.addEventListener("click",()=>{if(!selected.has(product.id))toggle(product.id);rememberFocus(product.id);openQuoteList()});
   const custom=el("a","detailLink","Request customization / propose price ↗");custom.href=freelanceHref([product]);
   item.append(buyNow,more,proof,custom,quoteLink([product],"Request written quote ↗"));
@@ -234,7 +235,7 @@ function details(id){
  $("dProof").hidden=!safe;
  if(safe)$("dProof").href=url;
  $("dQuote").href=quoteHref([product]);
- $("dAdd").textContent=selected.has(id)?"Remove from quote list":"Add to quote list";
+ $("dAdd").textContent=selected.has(id)?"Remove from cart":"Add to cart";
  $("detail").showModal();
 }
 $("openCart").addEventListener("click",openQuoteList);
