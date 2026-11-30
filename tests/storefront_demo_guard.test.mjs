@@ -12,6 +12,7 @@ const css=read('buyer-lab/store-demo/store.css');
 const buyer=read('buyer-lab/index.html');
 const home=read('index.html');
 const freelance=read('buyer-lab/freelance.html');
+const info=read('buyer-lab/info.html');
 const sitemap=read('sitemap.xml');
 const catalog=JSON.parse(read('buyer-lab/catalog.json'));
 
@@ -66,6 +67,15 @@ test('account links target the active email-code portal and freelance remains op
  assert.match(freelance,/No customer account is required to enquire/);
  assert.match(sitemap,/buyer-lab\/store-demo\//);
  assert.match(sitemap,/buyer-lab\/freelance\.html/);
+});
+
+test('freelance page offers both guest email enquiry and tracked account requests',()=>{
+ const tracked='https://arazvera-customer.onrender.com/account/?return=account#support';
+ assert.ok(freelance.includes(tracked));
+ assert.ok(info.includes(tracked));
+ assert.match(freelance,/this form prepares an email draft/i);
+ assert.match(freelance,/It is saved to your account and can be followed through the support desk/);
+ assert.match(info,/Freelance project request/);
 });
 
 test("checkout buttons remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Continue to checkout/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});
