@@ -67,7 +67,7 @@ test('Approved company brand is also the social share preview without changing t
 
 
 test('Proof Plus declares the existing company favicon to avoid broken default favicon lookups',()=>{
- assert.match(html,/<link rel="icon" type="image\/png" href="\.\.\/\.\.\/assets\/logo\.png">/);
+ assert.match(html,/<link rel="icon" type="image\/png" href="\.\.\/\.\.\/assets\/favicon-64\.png">/);
 });
 
 
