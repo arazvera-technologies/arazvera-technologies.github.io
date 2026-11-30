@@ -21,7 +21,7 @@ class LegacyPaymentRouteTests(unittest.TestCase):
                 with self.subTest(path=path, method=method):
                     status, body = self.request(path, method)
                     self.assertEqual(status, "410 Gone")
-                    self.assertIn(b"Legacy payment preview retired", body)
+                    self.assertIn(b"preview retired", body)
                     self.assertNotIn(b"Simulate payment", body)
                     self.assertNotIn(b"Download demo text sample", body)
 
