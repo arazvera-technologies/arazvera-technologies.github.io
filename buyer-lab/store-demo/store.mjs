@@ -69,7 +69,7 @@ function writeStorage(store,key,value){try{window[store].setItem(key,value)}catc
 function savedIds(){try{const ids=JSON.parse(readStorage("localStorage",CART_KEY)||"[]");return Array.isArray(ids)?ids.filter(id=>typeof id==="string").slice(0,44):[]}catch{return []}}
 function rememberCart(){writeStorage("localStorage",CART_KEY,JSON.stringify([...selected.keys()]))}
 function rememberFocus(id){writeStorage("sessionStorage",FOCUS_KEY,id)}
-function accountHref(destination="store",mode=""){
+function accountHref(destination="account",mode=""){
  const url=new URL(ACCOUNT_URL);url.searchParams.set("return",destination);
  if(mode)url.searchParams.set("mode",mode);
  const focus=readStorage("sessionStorage",FOCUS_KEY);if(focus&&destination==="store")url.searchParams.set("focus",focus);
@@ -83,7 +83,7 @@ function accountNavigation(){
  const returned=readStorage("sessionStorage",ACCOUNT_HINT)==="1";
  $("signIn").hidden=returned;$("signUp").hidden=returned;$("myAccount").hidden=!returned;
  // A local navigation hint is NOT an authentication credential. The account server rechecks the session.
- $("signIn").href=accountHref();$("signUp").href=accountHref("store","up");$("myAccount").href=accountHref("account");
+ $("signIn").href=accountHref("account");$("signUp").href=accountHref("account","up");$("myAccount").href=accountHref("account");
  return hint==="1";
 }
 function continueCart(){if(selected.size)location.assign(buildCheckoutUrl(ACCOUNT_URL,[...selected.values()],readStorage("sessionStorage",FOCUS_KEY)))}

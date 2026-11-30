@@ -14,8 +14,8 @@ const catalog=JSON.parse(fs.readFileSync(path.join(here,'../catalog.json'),'utf8
 const official=catalog.products.filter(p=>p.bank==='historical-44');
 const PRICE_API_BASE='https://arazvera-store.onrender.com';
 
-async function session(data=catalog,saved=[]){
- const dom=new JSDOM(html,{url:'https://arazvera-technologies.github.io/buyer-lab/store-demo/',runScripts:'outside-only',pretendToBeVisual:true});
+async function session(data=catalog,saved=[],url='https://arazvera-technologies.github.io/buyer-lab/store-demo/'){
+ const dom=new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,calls=[];w.localStorage.setItem("arazvera.cart.v1",JSON.stringify(saved));
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
  w.HTMLDialogElement.prototype.close=function(){this.open=false};
@@ -24,7 +24,8 @@ async function session(data=catalog,saved=[]){
   if(url==='../catalog.json')return{ok:true,json:async()=>data};
   throw new Error('Unexpected fetch: '+url);
  };
- w.eval(code);
+ w.buildCheckoutUrl=buildCheckoutUrl;
+ w.eval(code.replace('import { buildCheckoutUrl } from "./checkout-routing.mjs";',''));
  await new Promise(resolve=>setTimeout(resolve,20));
  return{dom,document:w.document,calls};
 }
@@ -125,8 +126,32 @@ test('all 44 product artworks remain present and local',async()=>{
  dom.window.close();
 });
 
-test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.match(d.getElementById("myAccount").href,/return=account/);assert.ok(d.querySelector('#cartAlternatives a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
+test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=account/);assert.match(d.getElementById("signUp").href,/return=account/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.match(d.getElementById("myAccount").href,/return=account/);assert.ok(d.querySelector('#cartAlternatives a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
 
 test('product action adds the selected SKU to the cart for account checkout',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Add to cart & review'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartAlternatives .quoteLink'));dom.window.close()});
 
 test("checkout and optional freelance links are separated",async()=>{const{document:d,dom}=await session();d.querySelector(".buy").click();assert.equal(d.querySelector("#cartItems a[href*=freelance]"),null);assert.ok(d.querySelector("#cartAlternatives a[href*=freelance]"));assert.match(d.getElementById("continueCart").textContent,/checkout/);dom.window.close()});
+
+test('returning customer sees My account and it opens the profile instead of looping to the catalogue',async()=>{
+ const{document:d,dom}=await session(catalog,[],'https://arazvera-technologies.github.io/buyer-lab/store-demo/?account=1');
+ assert.equal(d.getElementById('signIn').hidden,true);
+ assert.equal(d.getElementById('signUp').hidden,true);
+ assert.equal(d.getElementById('myAccount').hidden,false);
+ const target=new URL(d.getElementById('myAccount').href);
+ assert.equal(target.origin,'https://arazvera-customer.onrender.com');
+ assert.equal(target.pathname,'/account/');
+ assert.equal(target.searchParams.get('return'),'account');
+ dom.window.close();
+});
+
+test('fresh sign-in and sign-up both stay on the customer profile after verification',async()=>{
+ const{document:d,dom}=await session();
+ for(const id of ['signIn','signUp']){
+  const target=new URL(d.getElementById(id).href);
+  assert.equal(target.origin,'https://arazvera-customer.onrender.com');
+  assert.equal(target.pathname,'/account/');
+  assert.equal(target.searchParams.get('return'),'account');
+ }
+ assert.equal(new URL(d.getElementById('signUp').href).searchParams.get('mode'),'up');
+ dom.window.close();
+});
