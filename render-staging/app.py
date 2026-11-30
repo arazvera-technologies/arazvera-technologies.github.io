@@ -8,10 +8,10 @@ from db_probe import startup_database_status
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 from oauth_demo import oauth, enabled as google_demo_enabled
 from customer_requests import handle as customer_requests
-from cart_invoice_demo import invoice_page, confirm_page, sample_download, quote_cart
 
 HOME = b'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARAZVERA Store Staging</title><body style="background:#101820;color:#eee;font:18px system-ui;max-width:700px;margin:40px auto;padding:20px"><h1>ARAZVERA TECHNOLOGIES</h1><h2>Explore our products and services</h2><p>No account or payment is required to browse.</p><p><a style="color:#8ce3ef;font-weight:bold" href="https://arazvera-technologies.github.io/buyer-lab/store-demo/">Browse products and public demos</a></p><p><a style="color:#8ce3ef" href="https://arazvera-technologies.github.io/">About ARAZVERA</a></p><p>Public catalog and services are open to visitors. Customer accounts and request tracking are test-only; live purchases and private downloads are disabled.</p><p><a style="color:#8ce3ef" href="https://arazvera-technologies.github.io/buyer-lab/">Browse public demos</a></p><p><a style="color:#8ce3ef" href="https://arazvera-technologies.github.io/buyer-lab/freelance.html">Freelance enquiry via email</a></p></body></html>'''
 HEALTH = b'{"status":"ok","mode":"staging","accounts":false,"tickets":false,"payment":false,"private_download":false}'
+LEGACY_PAYMENT_ROUTES = frozenset({'/demo/cart-invoice', '/demo/cart-confirm', '/demo/cart-download', '/api/demo/cart-quote'})
 
 def application(environ, start_response):
     path = environ.get('PATH_INFO', '/')
@@ -24,12 +24,10 @@ def application(environ, start_response):
         origin = environ.get('HTTP_ORIGIN', '')
         if origin and origin in allowed_origins:
             headers.extend([('Access-Control-Allow-Origin', origin), ('Vary', 'Origin')])
-    if path in ('/demo/cart-invoice','/demo/cart-confirm'):
-        headers = [(k,v) for k,v in headers if k != 'Referrer-Policy'] + [('Referrer-Policy','same-origin'), ('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")]
-    if path == '/api/demo/customer/requests':
+    if path in LEGACY_PAYMENT_ROUTES:
+        status, content, kind = '410 Gone', b'Legacy payment preview retired. Browse the public catalogue; no online payment is active.', 'text/plain; charset=utf-8'
+    elif path == '/api/demo/customer/requests':
         status, content, kind = customer_requests(environ)
-    elif path == '/demo/cart-confirm' and method == 'POST':
-        status, content, kind = confirm_page(environ)
     elif method not in ('GET', 'HEAD'):
         status, content, kind = '405 Method Not Allowed', b'Method not allowed', 'text/plain'
         headers.append(('Allow', 'GET, HEAD'))
@@ -54,22 +52,6 @@ def application(environ, start_response):
                 headers += [('X-Robots-Tag','noindex, nofollow'), ('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://ep-muddy-fog-bcxxhz76.neonauth.c-16.us-east-1.aws.neon.tech; frame-src https://ep-muddy-fog-bcxxhz76.neonauth.c-16.us-east-1.aws.neon.tech; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")]
             else:
                 status, content, kind = '404 Not Found', b'Preview not built', 'text/plain'
-    elif path == '/demo/cart-download':
-        status, content, kind = sample_download(environ.get('QUERY_STRING',''))
-        if status == '200 OK':
-            headers.append(('Content-Disposition','attachment; filename="ARAZVERA_DEMO_SAMPLE.txt"'))
-    elif path == '/api/demo/cart-quote':
-        kind = 'application/json; charset=utf-8'
-        try:
-            result = quote_cart(environ.get('QUERY_STRING',''))
-            status = '200 OK'
-        except ValueError:
-            result, status = {'error':'Invalid demo cart','payment_enabled':False}, '400 Bad Request'
-        except LookupError:
-            result, status = {'error':'Fresh rate unavailable','payment_enabled':False}, '503 Service Unavailable'
-        content = json.dumps(result).encode('utf-8')
-    elif path == '/demo/cart-invoice':
-        status, content, kind = invoice_page(environ.get('QUERY_STRING',''))
     elif path == '/db-healthz':
         code, content = startup_database_status()
         status, kind = ('200 OK' if code == 200 else '503 Service Unavailable'), 'application/json'
@@ -108,7 +90,7 @@ def application(environ, start_response):
 
 class PrivateQueryHandler(WSGIRequestHandler):
     def log_request(self, code='-', size='-'):
-        if self.path.startswith(('/api/auth/google','/demo/cart-download')):
+        if self.path.startswith('/api/auth/google'):
             self.log_message('Redacted demo request %s', code)
         else:
             super().log_request(code, size)
