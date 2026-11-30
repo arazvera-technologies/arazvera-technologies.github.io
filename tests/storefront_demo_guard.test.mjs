@@ -76,6 +76,8 @@ test('freelance page offers both guest email enquiry and tracked account request
  assert.match(freelance,/this form prepares an email draft/i);
  assert.match(freelance,/It is saved to your account and can be followed through the support desk/);
  assert.match(info,/Freelance project request/);
+ assert.match(info,/Support tickets and freelance project requests can be submitted from the signed-in profile and tracked in the support desk/);
+ assert.doesNotMatch(info,/customer ticket submission.*disabled/i);
 });
 
 test("checkout buttons remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Continue to checkout/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});
