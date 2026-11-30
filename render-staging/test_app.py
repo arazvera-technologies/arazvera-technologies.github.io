@@ -22,6 +22,7 @@ class StagingTests(unittest.TestCase):
         self.assertIn(b'No account or payment is required to browse',body)
         self.assertIn(b'https://arazvera-technologies.github.io/buyer-lab/store-demo/',body)
         self.assertIn(b'https://arazvera-technologies.github.io/buyer-lab/freelance.html',body)
+        self.assertIn(b'https://arazvera-customer.onrender.com/account/',body)
 
     def test_public_price_api_cors_allows_only_configured_origin(self):
         with patch.dict(os.environ, {'PUBLIC_PRICE_PREVIEW_ORIGINS': 'https://arazvera-technologies.github.io'}):
@@ -42,6 +43,22 @@ class StagingTests(unittest.TestCase):
                     'HTTP_ORIGIN':'https://example.invalid'},
                     lambda status, headers: response.append((status, headers)))
                 self.assertNotIn('Access-Control-Allow-Origin', dict(response[0][1]))
+
+    def test_legacy_payment_and_customer_preview_routes_are_retired(self):
+        paths = (
+            '/demo/cart-invoice', '/demo/cart-confirm', '/demo/cart-download',
+            '/api/demo/cart-quote', '/api/demo/customer/requests',
+            '/api/auth/google', '/api/auth/google/callback',
+            '/google-demo-success', '/customer-preview', '/customer-preview/',
+            '/customer-preview/assets/index.js',
+        )
+        for path in paths:
+            for method in ('GET', 'POST'):
+                with self.subTest(path=path, method=method):
+                    status, body = self.request(path, method)
+                    self.assertEqual(status, '410 Gone')
+                    self.assertIn(b'preview retired', body)
+                    self.assertNotIn(b'Simulate payment', body)
 
     def test_post_blocked(self):
         self.assertEqual(self.request('/api/tickets','POST')[0],'405 Method Not Allowed')
