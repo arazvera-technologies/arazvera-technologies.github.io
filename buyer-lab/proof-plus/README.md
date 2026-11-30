@@ -28,6 +28,6 @@ The earlier **858 test executions across 44 selected source suites** are from a 
 
 ## Engage with a defined scope
 
-A customer specifies interfaces and sanitized fixtures, then receives a written scope, missing-integration disclosure, acceptance checks and only the licensed deliverables agreed in contract. Iranian residence, commercial source licensing and lawful settlement eligibility are assessed before an engagement. There are no claimed paid-production customer references.
+A customer specifies interfaces and sanitized fixtures, then receives a written scope, missing-integration disclosure, acceptance checks and only the licensed deliverables agreed in contract. Provider and client eligibility, commercial source licensing and lawful settlement requirements are assessed before an engagement. There are no claimed paid-production customer references.
 
 **Contact:** contact.arazvera@gmail.com · Written-first remote engineering inquiries.

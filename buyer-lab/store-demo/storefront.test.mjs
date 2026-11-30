@@ -38,7 +38,7 @@ test('44 unique public metadata items remain separate from sale-cleared products
  for(const text of [html,code,css])assert.doesNotMatch(text,/av-delivery-l2-|arazvera-source-bank-private-44|RELEASE_MANIFEST_PRIVATE|Trezor|walletAddress|privateKey|BEGIN PRIVATE KEY/i);
  assert.match(html,/NO ONLINE CHECKOUT/);
  assert.match(html,/name="robots" content="index,follow/);
- assert.match(html,/Sign in/);assert.match(html,/Sign up/);assert.match(html,/Your cart is preserved through sign-in/);assert.doesNotMatch(html,/id="pay"/i);
+ assert.match(html,/Sign in/);assert.match(html,/Sign up/);assert.match(html,/Your cart is preserved through sign-in/);assert.match(html,/tracked purchase enquiry/);assert.ok(html.includes('Indicative crypto/USD rates and estimates'));assert.match(html,/no order is created/);assert.doesNotMatch(html,/id="pay"/i);
 });
 
 

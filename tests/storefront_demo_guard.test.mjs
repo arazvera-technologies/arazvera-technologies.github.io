@@ -33,7 +33,7 @@ test('public catalogue is indexable, canonical and quote-led',()=>{
  assert.match(html,/Final USD pricing is provided after scope review/);
  assert.doesNotMatch(html,/currency-preview|Indicative crypto conversion|id="rateGrid"/i);
  assert.match(html,/Do not send funds before receiving and accepting a written proposal/);
- assert.doesNotMatch(html,/noindex|id="pay"|Test checkout only/i);assert.match(html,/Continue to checkout — sign in \/ create account/);assert.match(html,/Online payment is not active yet/);
+ assert.doesNotMatch(html,/noindex|id="pay"|Test checkout only/i);assert.match(html,/Continue to checkout — sign in \/ create account/);assert.match(html,/Online payment is not active yet/);assert.match(html,/tracked purchase enquiry/);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);
  assert.doesNotMatch(html,/<iframe\b/i);
  assert.match(html,/href="\.\.\/supplier-preflight\/pilot\//);
@@ -69,6 +69,12 @@ test('account links target the active email-code portal and freelance remains op
  assert.match(sitemap,/buyer-lab\/freelance\.html/);
 });
 
+test('public client-facing pages keep provider location private while preserving eligibility safeguards',()=>{
+ const publicCopy=home+buyer+read("lab/index.html")+read("buyer-lab/proof-plus/README.md");
+ assert.doesNotMatch(publicCopy,/Iran|Tabriz|Iranian/i);
+ assert.match(publicCopy,/applicable sanctions and export rules/);
+ assert.match(publicCopy,/lawful settlement requirements/);
+});
 test('freelance page offers both guest email enquiry and tracked account requests',()=>{
  const tracked='https://arazvera-customer.onrender.com/account/?return=account#support';
  assert.ok(freelance.includes(tracked));
@@ -76,7 +82,7 @@ test('freelance page offers both guest email enquiry and tracked account request
  assert.match(freelance,/this form prepares an email draft/i);
  assert.match(freelance,/It is saved to your account and can be followed through the support desk/);
  assert.match(info,/Freelance project request/);
- assert.match(info,/Support tickets and freelance project requests can be submitted from the signed-in profile and tracked in the support desk/);
+ assert.match(info,/Support tickets, product purchase enquiries and freelance project requests can be submitted from the signed-in profile and tracked in the support desk/);assert.match(info,/tracked product purchase enquiry/);assert.ok(info.includes('Indicative live crypto/USD rates are available in the customer profile'));
  assert.doesNotMatch(info,/customer ticket submission.*disabled/i);
 });
 

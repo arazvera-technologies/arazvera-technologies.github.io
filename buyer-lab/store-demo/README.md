@@ -9,9 +9,10 @@ Current mode: public catalogue and account sign-in handoff. This is **not yet an
 - Search, level filters, featured sorting, product details and local product artwork.
 - Visitors can browse without an account or login.
 - The guest cart stores selected SKUs in the browser and hands validated SKU/title values to the ARAZVERA customer account.
+- After sign-in, the selected cart is saved against the verified customer account, restored on later profile visits and can be cleared by the customer.
 - Header Sign in, Sign up and My account links open the customer profile route. Successful sign-in stays on the account page so the profile and administrator tools can be used immediately; use Browse products to return to the catalogue.
-- Checkout selection leads to Google/email account sign-in. After sign-in, the selected products are shown in the profile for review. The account step does not create an order or request payment.
-- Product-specific quote and customization enquiries remain available separately.
+- Checkout selection leads to Google/email account sign-in. After sign-in, the selected products are shown in the profile, where the customer can submit a tracked product purchase enquiry. This is a request for review, not an order or payment.
+- Product-specific quote and customization enquiries remain available separately. Signed-in product purchase enquiries are saved to the customer support desk with a reference and status.
 
 ## Not active
 - No real product prices or sale offers are published.
