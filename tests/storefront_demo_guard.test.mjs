@@ -33,7 +33,7 @@ test('public catalogue is indexable, canonical and quote-led',()=>{
  assert.match(html,/Final USD pricing is provided after scope review/);
  assert.doesNotMatch(html,/currency-preview|Indicative crypto conversion|id="rateGrid"/i);
  assert.match(html,/Do not send funds before receiving and accepting a written proposal/);
- assert.doesNotMatch(html,/noindex|id="pay"|Test checkout only/i);assert.match(html,/Continue to checkout — sign in \/ create account/);assert.match(html,/Online payment is not active yet/);assert.match(html,/tracked purchase enquiry/);
+ assert.doesNotMatch(html,/noindex|id="pay"|Test checkout only/i);assert.match(html,/Continue to account — sign in \/ create account/);assert.match(html,/Online payment is not active yet/);assert.match(html,/tracked purchase enquiry/);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);
  assert.doesNotMatch(html,/<iframe\b/i);
  assert.match(html,/href="\.\.\/supplier-preflight\/pilot\//);
@@ -86,4 +86,4 @@ test('freelance page offers both guest email enquiry and tracked account request
  assert.doesNotMatch(info,/customer ticket submission.*disabled/i);
 });
 
-test("checkout buttons remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Continue to checkout/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});
+test("checkout buttons remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Continue to account/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});
