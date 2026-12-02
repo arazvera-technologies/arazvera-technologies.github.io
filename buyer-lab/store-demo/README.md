@@ -4,6 +4,16 @@ URL: https://arazvera-technologies.github.io/buyer-lab/store-demo/
 
 Current mode: public catalogue and account sign-in handoff. This is **not yet an operational paid store**.
 
+## Current readiness snapshot — 2 December 2026
+
+- 44 public historical product families are listed.
+- 42 have internally recorded technical-verification status; 2 have laboratory-evidence status.
+- 0 are approved for direct sale or production delivery.
+- The per-product archived test counts remain explicitly dated to the 18 November 2026 evidence snapshot.
+- Every historical-44 listing is enquiry-only while commercial/IP licensing review remains open.
+
+This snapshot deliberately separates technical evidence from intellectual-property ownership, commercial licensing, production approval and customer acceptance. The public page does not offer a fixed price, create an order, request funds or unlock source downloads.
+
 ## What works
 - Loads exactly 44 public-safe catalogue entries and related public evidence metadata.
 - Search, level filters, featured sorting, product details and local product artwork.
