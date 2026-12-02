@@ -1,7 +1,6 @@
 import { buildCheckoutUrl } from "./checkout-routing.mjs";
 
 const $ = id => document.getElementById(id);
-const PRICE_API_BASE = "https://arazvera-store.onrender.com";
 const featuredIds = [
  "ARAZVERA-L2-DATA-RECONCILIATION-LAB-001",
  "ARAZVERA-L2-RESILIENT-WEBHOOK-PIPELINE-001",
