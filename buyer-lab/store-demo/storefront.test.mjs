@@ -42,6 +42,20 @@ test('44 unique public metadata items remain separate from sale-cleared products
 });
 
 
+test('current licensing gate is explicit for all 44 historical product families',()=>{
+ assert.equal(catalog.version,'2026-12-02');
+ assert.deepEqual(catalog.readinessSummary,{
+  catalogueEntries:44,
+  internallyTechnicallyVerified:42,
+  laboratoryEvidenceRecords:2,
+  approvedForDirectSale:0,
+  approvedForProductionDelivery:0
+ });
+ assert.ok(official.every(p=>p.readiness.includes('commercial/IP licensing review required')));
+ assert.ok(official.every(p=>p.readiness.includes('not production or sale cleared')));
+ assert.ok(official.every(p=>p.evidenceSnapshot==='2026-11-18'));
+});
+
 test('checkout sends the guest to account sign-in and preserves selected products',()=>{
  const sku1='ARAZVERA-L2-AI-EVALUATION-001';
  const sku2='ARAZVERA-L2-DATA-RECONCILIATION-LAB-001';
@@ -130,7 +144,7 @@ test('saved cart survives reload and account handoff remains test-only',async()=
 
 test('product action adds the selected SKU to the cart for account checkout',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Add to cart & review'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartAlternatives .quoteLink'));dom.window.close()});
 
-test("checkout and optional freelance links are separated",async()=>{const{document:d,dom}=await session();d.querySelector(".buy").click();assert.equal(d.querySelector("#cartItems a[href*=freelance]"),null);assert.ok(d.querySelector("#cartAlternatives a[href*=freelance]"));assert.match(d.getElementById("continueCart").textContent,/checkout/);dom.window.close()});
+test("checkout and optional freelance links are separated",async()=>{const{document:d,dom}=await session();d.querySelector(".buy").click();assert.equal(d.querySelector("#cartItems a[href*=freelance]"),null);assert.ok(d.querySelector("#cartAlternatives a[href*=freelance]"));assert.match(d.getElementById("continueCart").textContent,/account/);dom.window.close()});
 
 test('returning customer sees My account and it opens the profile instead of looping to the catalogue',async()=>{
  const{document:d,dom}=await session(catalog,[],'https://arazvera-technologies.github.io/buyer-lab/store-demo/?account=1');
