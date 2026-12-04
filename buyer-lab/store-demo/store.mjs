@@ -122,6 +122,14 @@ function quoteLink(items,label){
 }
 function setState(message){$("message").textContent=message;}
 const usd = minor => "USD "+(minor/100).toFixed(2);
+const plannedRegularMinor=Object.freeze({"ARAZVERA-L2-AI-EVALUATION-001":19800,"ARAZVERA-L2-API-INTEGRATION-STARTER-001":13800,"ARAZVERA-L2-BACKEND-HARDENING-001":19800,"ARAZVERA-L2-CONSENT-LEAD-ROUTING-001":11800,"ARAZVERA-L2-CRM-ERP-CONNECTORS-001":23800,"ARAZVERA-L2-DATA-RECONCILIATION-LAB-001":9800,"ARAZVERA-L2-DOCKER-DELIVERY-TOOLKIT-001":11800,"ARAZVERA-L2-DOCUMENT-REPORTING-001":13800,"ARAZVERA-L2-INCIDENT-RECOVERY-001":19800,"ARAZVERA-L2-INTERNAL-REPORTING-001":13800,"ARAZVERA-L2-IOT-EVENT-GATEWAY-001":21800,"ARAZVERA-L2-MULTI-TENANT-API-PLATFORM-001":34800,"ARAZVERA-L2-N8N-WORKFLOW-AUDIT-001":11800,"ARAZVERA-L2-NOTIFICATION-OUTBOX-001":13800,"ARAZVERA-L2-OIDC-JWKS-BOUNDARY-001":19800,"ARAZVERA-L2-OPERATIONS-MONITORING-001":13800,"ARAZVERA-L2-OPERATOR-REVIEW-001":11800,"ARAZVERA-L2-POSTGRESQL-TENANT-BACKEND-001":29800,"ARAZVERA-L2-PRIVATE-RETRIEVAL-LAB-001":19800,"ARAZVERA-L2-PROVIDER-NEUTRAL-AI-001":23800,"ARAZVERA-L2-RELIABLE-LEAD-AUTOMATION-001":13800,"ARAZVERA-L2-RESILIENT-WEBHOOK-PIPELINE-001":19800,"ARAZVERA-L2-SCAFFOLD-VERIFIER-001":7800,"ARAZVERA-L2-SCHEDULED-ETL-001":15800,"ARAZVERA-L2-SECURE-AI-INTAKE-ASSISTANT-001":29800,"ARAZVERA-L3-B2B-INTEGRATION-HUB-001":44800,"ARAZVERA-L3-DATA-QUALITY-ETL-001":29800,"ARAZVERA-L3-OUTBOX-RECOVERY-001":24800,"ARAZVERA-L3-POSTGRES-CDC-RECON-001":39800,"ARAZVERA-L3-RELEASE-SLO-001":29800,"ARAZVERA-L3-SAGA-COMPENSATION-001":34800,"ARAZVERA-L3-TENANT-RECOVERY-001":39800,"ARAZVERA-L3-ZERO-DOWNTIME-MIGRATION-001":44800,"ARAZVERA-L4-DEVELOPER-PLATFORM-001":69800,"ARAZVERA-L4-K8S-GITOPS-001":49800,"ARAZVERA-L4-OTEL-SLO-OPERATIONS-001":44800,"ARAZVERA-L4-POSTGRES-PITR-DR-001":49800,"ARAZVERA-L4-RESILIENCE-LAB-001":39800,"ARAZVERA-L4-SOFTWARE-SUPPLY-CHAIN-001":59800,"ARAZVERA-BUNDLE-OFFLINE-OPS-001":39800,"ARAZVERA-BUNDLE-TENANT-RLS-001":49800,"ARAZVERA-BUNDLE-WEBHOOK-API-001":29800,"ARAZVERA-BUNDLE-WEBHOOK-APPROVAL-RECOVERY-001":39800,"ARAZVERA-BUNDLE-WEBHOOK-REVIEW-001":34800});
+function appendPlannedPrice(node,sku){
+ const regular=plannedRegularMinor[sku];
+ if(!Number.isSafeInteger(regular)||regular<1)return;
+ node.append(el("small","planned-price","Planned regular price: "+usd(regular)));
+ node.append(el("small","planned-launch","Planned opening price: "+usd(regular/2)));
+ node.append(el("small","planned-note","Indicative only; not yet available to buy."));
+}
 const liveCopy = {
  livePaymentStatus:"ACCOUNT CHECKOUT AVAILABLE FOR MARKED ITEMS",
  liveIntro:"Explore 44 ARAZVERA engineering foundations. Marked products have current USD offers. Other products remain available for written scope and quotation requests.",
@@ -156,6 +164,7 @@ function applyOffers(data){
  if(detailId&&$("detail").open){
   const offer=offers.get(detailId);
   $("dLivePrice").textContent=offer?usd(offer.price_minor)+" · version "+offer.version+" · confirm in account":"Written quote required";
+  if(!offer)appendPlannedPrice($("dLivePrice"),detailId);
   const product=products.find(p=>p.id===detailId);
   if(product)$("dReadiness").textContent=offer?"Current offer available; check exact release and terms in your account. No production certification is implied.":product.readiness;
  }
@@ -217,6 +226,7 @@ function draw(){
   const quote=el("div","price");
   quote.append(el("strong","",offer?usd(offer.price_minor):"Quote required"));
   quote.append(el("small","",offer?"Version "+offer.version+" · confirm in account":"Final USD price confirmed in writing"));
+  if(!offer)appendPlannedPrice(quote,product.id);
   const add=el("button","buy"+(selected.has(product.id)?" active":""),selected.has(product.id)?"In cart ✓":"+ Add to cart");
   add.type="button";add.addEventListener("click",()=>toggle(product.id));
   bottom.append(quote,add);item.append(bottom);
@@ -289,6 +299,7 @@ function details(id){
  const offer=offers.get(id);
  $("dReadiness").textContent=offer?"Current offer available; check exact release and terms in your account.":product.readiness||"Readiness and sale eligibility must be confirmed in writing.";
  $("dLivePrice").textContent=offer?usd(offer.price_minor)+" · version "+offer.version+" · confirm in account":"Written quote required";
+  if(!offer)appendPlannedPrice($("dLivePrice"),detailId);
  const url=typeof product.proofUrl==="string"?product.proofUrl:"";
  const safe=/^https:\/\/(github\.com\/arazvera-technologies\/|arazvera-technologies\.github\.io\/)/.test(url);
  $("dProof").hidden=!safe;

@@ -189,3 +189,26 @@ test("invalid or duplicate live prices fail closed",async()=>{
   dom.window.close();
  }
 });
+
+test("all 44 unapproved products have transparent proposed pricing, not fabricated former prices",async()=>{
+ const{document:d,dom}=await session();
+ const prices=[...d.querySelectorAll(".price")];
+ assert.equal(prices.length,44);
+ for(const p of prices){
+  assert.match(p.querySelector(".planned-price").textContent,/Planned regular price: USD/);
+  assert.match(p.querySelector(".planned-launch").textContent,/Planned opening price: USD/);
+  assert.match(p.querySelector(".planned-note").textContent,/not yet available to buy/);
+  const a=Number(p.querySelector(".planned-price").textContent.split("USD ")[1]);
+  const b=Number(p.querySelector(".planned-launch").textContent.split("USD ")[1]);
+  assert.equal(a,b*2);assert.equal(p.querySelectorAll("s,del").length,0);
+ }
+ dom.window.close();
+});
+test("approved live price takes precedence over planned pricing",async()=>{
+ const sku=official[0].id;
+ const{document:d,dom}=await session(catalog,[],undefined,{checkout_available:true,currency:"USD",offers:[{sku,version:"1.0.1",price_minor:1999,currency:"USD"}]});
+ const p=d.getElementById(sku).querySelector(".price");
+ assert.equal(p.querySelector(".planned-price"),null);
+ assert.match(p.textContent,/USD 19.99/);
+ dom.window.close();
+});
