@@ -182,7 +182,7 @@ function validCampaign(o){
 function appendCampaignPrice(node,offer){
  if(!offer||!validCampaign(offer)||!["launch","black_friday"].includes(offer.campaign))return;
  const black=offer.campaign==="black_friday";
- const regularLabel=offer.launch_active?"Planned regular price after opening":"Regular price";
+ const regularLabel="Regular price";
  node.append(el("del","campaign-old",regularLabel+": "+usd(offer.regular_minor)));
  if(black&&offer.launch_active)node.append(el("del","campaign-old","Opening price: "+usd(offer.launch_minor)));
  node.append(el("span","campaign-label "+(black?"black-friday-active":"opening-active"),black?"BLACK FRIDAY · 65% OFF REGULAR":"OPENING OFFER · 50% OFF PLANNED REGULAR"));

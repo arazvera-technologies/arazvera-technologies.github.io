@@ -226,6 +226,7 @@ test("server campaign amounts show one or two real comparison prices, never clie
   const{document:d,dom}=await session(catalog,[sku],undefined,{checkout_available:true,currency:"USD",offers:[row]});
   const p=d.getElementById(sku).querySelector(".price");
   assert.equal(p.querySelectorAll("del").length,count);assert.ok(p.querySelector(css));
+  assert.match(p.querySelector("del").textContent,/Regular price: USD/);
   assert.equal(p.querySelector(".campaign-final").textContent,final);
   assert.ok(d.getElementById("cartItems").textContent.includes("Indicative total: "+final));
   dom.window.close();
