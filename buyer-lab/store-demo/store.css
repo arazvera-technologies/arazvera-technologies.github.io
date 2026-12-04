@@ -23,3 +23,5 @@
 /* Nonbinding estimates, never styled as previous selling prices. */
 .planned-price,.planned-launch,.planned-note{display:block;line-height:1.45;margin-top:.25rem;overflow-wrap:anywhere}.planned-launch{color:#8fe3d1;font-weight:650}.planned-note{font-size:.77rem;opacity:.85}
 @media (prefers-reduced-motion:reduce){.planned-launch{animation:none}}
+
+.campaign-old{display:block;color:#b5c3cd;font-size:.85rem;line-height:1.45}.campaign-label{display:block;border-radius:5px;padding:4px 7px;margin:6px 0;font-weight:750;font-size:.74rem;line-height:1.4}.opening-active{background:#123d32;color:#9cf4c5}.black-friday-active{background:#4b265b;color:#f7d6ff;animation:bf-glow 2.8s ease-in-out infinite}.campaign-final{display:block;color:#9cf4c5;font-size:1.25rem}@keyframes bf-glow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 10px 1px #a855c780}}@media(prefers-reduced-motion:reduce){.black-friday-active{animation:none}}

@@ -212,3 +212,25 @@ test("approved live price takes precedence over planned pricing",async()=>{
  assert.match(p.textContent,/USD 19.99/);
  dom.window.close();
 });
+
+test("server campaign amounts show one or two real comparison prices, never client-calculated checkout",async()=>{
+ const sku=official[0].id,common={sku,version:"1.0.1",currency:"USD",regular_minor:10000,launch_minor:5000,black_friday_minor:3500};
+ for(const [row,count,final,css] of [
+  [{...common,price_minor:5000,campaign:"launch",launch_active:true,black_friday_active:false},1,"USD 50.00",".opening-active"],
+  [{...common,price_minor:3500,campaign:"black_friday",launch_active:true,black_friday_active:true},2,"USD 35.00",".black-friday-active"],
+  [{...common,price_minor:3500,campaign:"black_friday",launch_active:false,black_friday_active:true},1,"USD 35.00",".black-friday-active"]
+ ]){
+  const{document:d,dom}=await session(catalog,[sku],undefined,{checkout_available:true,currency:"USD",offers:[row]});
+  const p=d.getElementById(sku).querySelector(".price");
+  assert.equal(p.querySelectorAll("del").length,count);assert.ok(p.querySelector(css));
+  assert.equal(p.querySelector(".campaign-final").textContent,final);
+  assert.ok(d.getElementById("cartItems").textContent.includes("Indicative total: "+final));
+  dom.window.close();
+ }
+});
+test("inconsistent promotion metadata cannot show an offer",async()=>{
+ const sku=official[0].id,row={sku,version:"1.0.1",currency:"USD",price_minor:100,regular_minor:10000,launch_minor:5000,black_friday_minor:3500,campaign:"black_friday",launch_active:true,black_friday_active:true};
+ const{document:d,dom}=await session(catalog,[],undefined,{checkout_available:true,currency:"USD",offers:[row]});
+ assert.equal(d.getElementById("liveCount").textContent,"0");
+ assert.equal(d.querySelectorAll(".campaign-label").length,0);dom.window.close();
+});

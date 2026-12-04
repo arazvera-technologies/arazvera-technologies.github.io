@@ -151,7 +151,7 @@ function applyOffers(data){
   for(const item of data.offers){
    if(!item||!validIds.has(item.sku)||seen.has(item.sku)||item.currency!=="USD"||
     !Number.isSafeInteger(item.price_minor)||item.price_minor<1||item.price_minor>100000000||
-    typeof item.version!=="string"||!/^[A-Za-z0-9][A-Za-z0-9.+_-]{0,79}$/.test(item.version)){
+    typeof item.version!=="string"||!/^[A-Za-z0-9][A-Za-z0-9.+_-]{0,79}$/.test(item.version)||!validCampaign(item)){
     next.clear();break;
    }
    seen.add(item.sku);next.set(item.sku,item);
@@ -168,6 +168,23 @@ function applyOffers(data){
   const product=products.find(p=>p.id===detailId);
   if(product)$("dReadiness").textContent=offer?"Current offer available; check exact release and terms in your account. No production certification is implied.":product.readiness;
  }
+}
+function validCampaign(o){
+ const keys=["regular_minor","launch_minor","black_friday_minor","campaign","launch_active","black_friday_active"];
+ if(keys.every(k=>!(k in o)))return true; // Rolling-deployment compatibility.
+ if(!keys.every(k=>k in o))return false;
+ const r=o.regular_minor;
+ if(!Number.isSafeInteger(r)||r<1||r>100000000||o.launch_minor!==Math.max(1,Math.floor(r/2))||o.black_friday_minor!==Math.max(1,Math.floor(r*35/100))||typeof o.launch_active!=="boolean"||typeof o.black_friday_active!=="boolean")return false;
+ const mode=o.black_friday_active?"black_friday":o.launch_active?"launch":"regular";
+ return o.campaign===mode&&o.price_minor===(o.black_friday_active?o.black_friday_minor:o.launch_active?o.launch_minor:r);
+}
+function appendCampaignPrice(node,offer){
+ if(!offer||!validCampaign(offer)||!["launch","black_friday"].includes(offer.campaign))return;
+ const black=offer.campaign==="black_friday";
+ const regularLabel=offer.launch_active?"Planned regular price after opening":"Regular price";
+ node.append(el("del","campaign-old",regularLabel+": "+usd(offer.regular_minor)));
+ if(black&&offer.launch_active)node.append(el("del","campaign-old","Opening price: "+usd(offer.launch_minor)));
+ node.append(el("span","campaign-label "+(black?"black-friday-active":"opening-active"),black?"BLACK FRIDAY · 65% OFF REGULAR":"OPENING OFFER · 50% OFF PLANNED REGULAR"));
 }
 let offersLoading=false;
 async function refreshOffers(){
@@ -224,7 +241,8 @@ function draw(){
   item.append(el("p","readiness",offer?"Current offer · confirm exact release and terms in your account. No production certification is implied.":product.readiness||"Readiness and sale eligibility must be confirmed in writing."));
   const bottom=el("div","itemBottom");
   const quote=el("div","price");
-  quote.append(el("strong","",offer?usd(offer.price_minor):"Quote required"));
+  appendCampaignPrice(quote,offer);
+  quote.append(el("strong",offer&&offer.campaign&&offer.campaign!=="regular"?"campaign-final":"",offer?usd(offer.price_minor):"Quote required"));
   quote.append(el("small","",offer?"Version "+offer.version+" · confirm in account":"Final USD price confirmed in writing"));
   if(!offer)appendPlannedPrice(quote,product.id);
   const add=el("button","buy"+(selected.has(product.id)?" active":""),selected.has(product.id)?"In cart ✓":"+ Add to cart");
