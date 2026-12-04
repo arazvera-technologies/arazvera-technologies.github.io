@@ -100,7 +100,7 @@ test('quote list selects products and opens a product-specific email enquiry',as
  assert.equal(d.querySelectorAll('#cartItems .cartLine').length,1);
  const link=d.querySelector('#cartAlternatives .quoteLink');assert.ok(link);
  assert.match(link.getAttribute('href'),/^mailto:contact\.arazvera@gmail\.com/);
- const sku=d.querySelector('#cartItems .cartLine small').textContent.split(' · ')[1];
+ const sku=d.querySelector('#cartItems .cartLine small').textContent.split(' · ').pop();
  assert.ok(decodeURIComponent(link.getAttribute('href')).includes(sku));
  d.querySelector('#cartItems .remove').click();assert.equal(d.getElementById('cartCount').textContent,'0');
  d.querySelector('.buy').click();d.querySelector('.item:nth-child(2) .buy').click();assert.equal(d.getElementById('cartCount').textContent,'2');
@@ -197,10 +197,13 @@ test("all 44 unapproved products have transparent proposed pricing, not fabricat
  for(const p of prices){
   assert.match(p.querySelector(".planned-price").textContent,/Planned regular price: USD/);
   assert.match(p.querySelector(".planned-launch").textContent,/Planned opening price: USD/);
-  assert.match(p.querySelector(".planned-note").textContent,/not yet available to buy/);
+  assert.match(p.querySelector(".planned-note").textContent,/Not currently purchasable/);
   const a=Number(p.querySelector(".planned-price").textContent.split("USD ")[1]);
   const b=Number(p.querySelector(".planned-launch").textContent.split("USD ")[1]);
-  assert.equal(a,b*2);assert.equal(p.querySelectorAll("s,del").length,0);
+  assert.equal(a,b*2);assert.equal(p.querySelectorAll("s,del").length,1);
+  assert.ok(p.querySelector(".opening-planned"));
+  assert.match(p.querySelector(".opening-planned").textContent,/50% AT LAUNCH/);
+  assert.match(p.querySelector(".planned-note").textContent,/starts automatically/);
  }
  dom.window.close();
 });
@@ -232,5 +235,5 @@ test("inconsistent promotion metadata cannot show an offer",async()=>{
  const sku=official[0].id,row={sku,version:"1.0.1",currency:"USD",price_minor:100,regular_minor:10000,launch_minor:5000,black_friday_minor:3500,campaign:"black_friday",launch_active:true,black_friday_active:true};
  const{document:d,dom}=await session(catalog,[],undefined,{checkout_available:true,currency:"USD",offers:[row]});
  assert.equal(d.getElementById("liveCount").textContent,"0");
- assert.equal(d.querySelectorAll(".campaign-label").length,0);dom.window.close();
+ assert.equal(d.querySelectorAll(".opening-active,.black-friday-active").length,0);dom.window.close();
 });

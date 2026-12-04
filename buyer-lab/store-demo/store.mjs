@@ -126,9 +126,10 @@ const plannedRegularMinor=Object.freeze({"ARAZVERA-L2-AI-EVALUATION-001":19800,"
 function appendPlannedPrice(node,sku){
  const regular=plannedRegularMinor[sku];
  if(!Number.isSafeInteger(regular)||regular<1)return;
- node.append(el("small","planned-price","Planned regular price: "+usd(regular)));
- node.append(el("small","planned-launch","Planned opening price: "+usd(regular/2)));
- node.append(el("small","planned-note","Indicative only; not yet available to buy."));
+ node.append(el("del","planned-price","Planned regular price: "+usd(regular)));
+ node.append(el("strong","planned-launch","Planned opening price: "+usd(Math.max(1,Math.floor(regular/2)))));
+ node.append(el("span","campaign-label opening-planned","OPENING OFFER · 50% AT LAUNCH"));
+ node.append(el("small","planned-note","Transparent planned launch pricing. The 30-day offer starts automatically when the first approved product is released. Not currently purchasable."));
 }
 const liveCopy = {
  livePaymentStatus:"ACCOUNT CHECKOUT AVAILABLE FOR MARKED ITEMS",
