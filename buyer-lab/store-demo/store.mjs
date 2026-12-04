@@ -171,21 +171,29 @@ function applyOffers(data){
  }
 }
 function validCampaign(o){
- const keys=["regular_minor","launch_minor","black_friday_minor","campaign","launch_active","black_friday_active"];
- if(keys.every(k=>!(k in o)))return true; // Rolling-deployment compatibility.
+ const keys=["regular_minor","launch_minor","black_friday_minor","weekly_minor","campaign","launch_active","black_friday_active","weekly_active","weekly_discount_percent","weekly_featured_count"];
+ if(keys.every(k=>!(k in o)))return true; // Legacy response only; current API sends the complete set.
  if(!keys.every(k=>k in o))return false;
- const r=o.regular_minor;
- if(!Number.isSafeInteger(r)||r<1||r>100000000||o.launch_minor!==Math.max(1,Math.floor(r/2))||o.black_friday_minor!==Math.max(1,Math.floor(r*35/100))||typeof o.launch_active!=="boolean"||typeof o.black_friday_active!=="boolean")return false;
- const mode=o.black_friday_active?"black_friday":o.launch_active?"launch":"regular";
- return o.campaign===mode&&o.price_minor===(o.black_friday_active?o.black_friday_minor:o.launch_active?o.launch_minor:r);
+ const r=o.regular_minor,pct=o.weekly_discount_percent,count=o.weekly_featured_count;
+ if(!Number.isSafeInteger(r)||r<1||r>100000000
+  ||o.launch_minor!==Math.max(1,Math.floor(r/2))
+  ||o.black_friday_minor!==Math.max(1,Math.floor(r*35/100))
+  ||!Number.isSafeInteger(pct)||pct<5||pct>30
+  ||o.weekly_minor!==Math.max(1,Math.floor(r*(100-pct)/100))
+  ||!Number.isSafeInteger(count)||count<1||count>10
+  ||typeof o.launch_active!=="boolean"||typeof o.black_friday_active!=="boolean"||typeof o.weekly_active!=="boolean"
+  ||(o.weekly_active&&(o.launch_active||o.black_friday_active)))return false;
+ const mode=o.black_friday_active?"black_friday":o.launch_active?"launch":o.weekly_active?"weekly":"regular";
+ return o.campaign===mode&&o.price_minor===(o.black_friday_active?o.black_friday_minor:o.launch_active?o.launch_minor:o.weekly_active?o.weekly_minor:r);
 }
 function appendCampaignPrice(node,offer){
- if(!offer||!validCampaign(offer)||!["launch","black_friday"].includes(offer.campaign))return;
- const black=offer.campaign==="black_friday";
- const regularLabel="Regular price";
- node.append(el("del","campaign-old",regularLabel+": "+usd(offer.regular_minor)));
+ if(!offer||!validCampaign(offer)||!["weekly","launch","black_friday"].includes(offer.campaign))return;
+ const black=offer.campaign==="black_friday",weekly=offer.campaign==="weekly";
+ node.append(el("del","campaign-old","Regular price: "+usd(offer.regular_minor)));
  if(black&&offer.launch_active)node.append(el("del","campaign-old","Opening price: "+usd(offer.launch_minor)));
- node.append(el("span","campaign-label "+(black?"black-friday-active":"opening-active"),black?"BLACK FRIDAY · 65% OFF REGULAR":"OPENING OFFER · 50% OFF PLANNED REGULAR"));
+ const label=black?"BLACK FRIDAY · 65% OFF REGULAR":weekly?"WEEKLY FRIDAY DEAL · "+offer.weekly_discount_percent+"% OFF":"OPENING OFFER · 50% OFF";
+ const style=black?"black-friday-active":weekly?"weekly-active":"opening-active";
+ node.append(el("span","campaign-label "+style,label));
 }
 let offersLoading=false;
 async function refreshOffers(){
