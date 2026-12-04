@@ -60,7 +60,8 @@ const artworkQuadrants = Object.freeze({
  "ARAZVERA-L2-API-INTEGRATION-STARTER-001":"bl",
  "ARAZVERA-L2-BACKEND-HARDENING-001":"br"
 });
-let products=[],selected=new Map(),detailId="";
+let products=[],selected=new Map(),detailId="",offers=new Map();
+const OFFER_URL="https://arazvera-customer.onrender.com/api/public/catalog-offers";
 const CART_KEY="arazvera.cart.v1", FOCUS_KEY="arazvera.focus.v1", ACCOUNT_HINT="arazvera.accountHint.v1";
 const ACCOUNT_URL="https://arazvera-customer.onrender.com/account/";
 function readStorage(store,key){try{return window[store].getItem(key)||""}catch{return ""}}
@@ -120,6 +121,58 @@ function quoteLink(items,label){
  return link;
 }
 function setState(message){$("message").textContent=message;}
+const usd = minor => "USD "+(minor/100).toFixed(2);
+const liveCopy = {
+ livePaymentStatus:"ACCOUNT CHECKOUT AVAILABLE FOR MARKED ITEMS",
+ liveIntro:"Explore 44 ARAZVERA engineering foundations. Marked products have current USD offers. Other products remain available for written scope and quotation requests.",
+ livePaymentInfo:"Browse without an account. For marked products, sign in to review the exact price and terms before confirming payment. Private files remain protected.",
+ liveMode:"LIVE OFFERS",
+ liveSummary:"42 internally technically verified · 2 laboratory evidence records · current offers shown below",
+ liveWalletInfo:"Current crypto/USD estimates and available payment methods are shown in your customer account.",
+ livePricingInfo:"Only marked products have current USD offers. Final price, exact release, payment eligibility and terms must be confirmed in your customer account before you send any funds. Other products require a written proposal.",
+ liveFooter:"PUBLIC CATALOGUE · ACCOUNT CHECKOUT FOR MARKED ITEMS",
+ liveCartNote:"Sign in with Google or email to review your selection. Checkout is available only for currently offered products. Other products require a written quotation.",
+ liveCartHint:"Your cart is preserved through sign-in. The account verifies the exact release and current price before payment. Adding to the cart is not an order."
+};
+const defaultCopy = Object.fromEntries(Object.keys(liveCopy).map(id=>[id,$(id).textContent]));
+function applyOffers(data){
+ const next=new Map();
+ if(data?.checkout_available===true && data.currency==="USD" && Array.isArray(data.offers) && data.offers.length<=44){
+  const validIds=new Set(products.map(p=>p.id));
+  const seen=new Set();
+  for(const item of data.offers){
+   if(!item||!validIds.has(item.sku)||seen.has(item.sku)||item.currency!=="USD"||
+    !Number.isSafeInteger(item.price_minor)||item.price_minor<1||item.price_minor>100000000||
+    typeof item.version!=="string"||!/^[A-Za-z0-9][A-Za-z0-9.+_-]{0,79}$/.test(item.version)){
+    next.clear();break;
+   }
+   seen.add(item.sku);next.set(item.sku,item);
+  }
+ }
+ offers=next;
+ for(const id of Object.keys(liveCopy))$(id).textContent=offers.size?liveCopy[id]:defaultCopy[id];
+ $("liveCount").textContent=String(offers.size);
+ draw();drawQuoteList();
+ if(detailId&&$("detail").open){
+  const offer=offers.get(detailId);
+  $("dLivePrice").textContent=offer?usd(offer.price_minor)+" · version "+offer.version+" · confirm in account":"Written quote required";
+  const product=products.find(p=>p.id===detailId);
+  if(product)$("dReadiness").textContent=offer?"Current offer available; check exact release and terms in your account. No production certification is implied.":product.readiness;
+ }
+}
+let offersLoading=false;
+async function refreshOffers(){
+ if(offersLoading)return;
+ offersLoading=true;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  const response=await fetch(OFFER_URL,{cache:"no-store",credentials:"omit",signal:controller.signal});
+  if(!response.ok)throw new Error("Offer service unavailable");
+  applyOffers(await response.json());
+ }catch{applyOffers(null)}
+ finally{clearTimeout(timeout);offersLoading=false;}
+}
 
 function draw(){
  const term=$("query").value.toLowerCase().trim();
@@ -135,7 +188,7 @@ function draw(){
     (featuredIds.indexOf(b.id)===-1?99:featuredIds.indexOf(b.id))||a.title.localeCompare(b.title));
  $("count").textContent=String(visible.length);
  setState(visible.length
-  ? visible.length+" of "+products.length+" catalogue entries · request a written quote for scope and pricing."
+  ? visible.length+" of "+products.length+" catalogue entries · "+(offers.size?offers.size+" current USD offers; other entries require a written quote.":"request a written quote for scope and pricing.")
   : "No matching foundations. Try a different search.");
  const grid=$("grid");
  grid.replaceChildren();
@@ -158,11 +211,12 @@ function draw(){
   item.append(el("h3","",product.title));
   item.append(el("p","sku",product.id));
   item.append(el("p","evidence",product.evidence));
-  item.append(el("p","readiness",product.readiness||"Readiness and sale eligibility must be confirmed in writing."));
+  const offer=offers.get(product.id);
+  item.append(el("p","readiness",offer?"Current offer · confirm exact release and terms in your account. No production certification is implied.":product.readiness||"Readiness and sale eligibility must be confirmed in writing."));
   const bottom=el("div","itemBottom");
   const quote=el("div","price");
-  quote.append(el("strong","","Quote required"));
-  quote.append(el("small","","Final USD price confirmed in writing"));
+  quote.append(el("strong","",offer?usd(offer.price_minor):"Quote required"));
+  quote.append(el("small","",offer?"Version "+offer.version+" · confirm in account":"Final USD price confirmed in writing"));
   const add=el("button","buy"+(selected.has(product.id)?" active":""),selected.has(product.id)?"In cart ✓":"+ Add to cart");
   add.type="button";add.addEventListener("click",()=>toggle(product.id));
   bottom.append(quote,add);item.append(bottom);
@@ -200,10 +254,14 @@ function drawQuoteList(){
   const left=el("div","");
   left.append(el("b","",product.title));
   left.append(el("small","",product.level+" · "+product.id));
+  const offer=offers.get(product.id);left.append(el("small","",offer?usd(offer.price_minor):"Written quote required"));
   const remove=el("button","remove","Remove");
   remove.type="button";remove.addEventListener("click",()=>toggle(product.id));
   line.append(left,remove);root.append(line);
  }
+ const allOffered=[...selected.keys()].every(id=>offers.has(id));
+ if(allOffered)root.append(el("p","micro","Indicative total: "+usd([...selected.keys()].reduce((sum,id)=>sum+offers.get(id).price_minor,0))+" · confirm in account."));
+ else if(offers.size)root.append(el("p","micro","Some items require a written quote. Remove unoffered items to review an online purchase."));
  alternatives.append(el("p","micro","Optional: request a written quotation or custom engineering work."),quoteLink([...selected.values()],"Request a quote for selected items ↗"));
  const custom=el("a","secondary full","Freelance request / propose USD budget");custom.href=freelanceHref([...selected.values()]);alternatives.append(custom);
 }
@@ -228,7 +286,9 @@ function details(id){
  $("dTitle").textContent=product.title;
  $("dId").textContent=product.id;
  $("dEvidence").textContent=product.evidence;
- $("dReadiness").textContent=product.readiness||"Readiness and sale eligibility must be confirmed in writing.";
+ const offer=offers.get(id);
+ $("dReadiness").textContent=offer?"Current offer available; check exact release and terms in your account.":product.readiness||"Readiness and sale eligibility must be confirmed in writing.";
+ $("dLivePrice").textContent=offer?usd(offer.price_minor)+" · version "+offer.version+" · confirm in account":"Written quote required";
  const url=typeof product.proofUrl==="string"?product.proofUrl:"";
  const safe=/^https:\/\/(github\.com\/arazvera-technologies\/|arazvera-technologies\.github\.io\/)/.test(url);
  $("dProof").hidden=!safe;
@@ -261,6 +321,9 @@ window.addEventListener("keydown",event=>{
   if(products.length!==44)throw new Error("Expected 44 public metadata entries; got "+products.length);
   const saved=new Set(savedIds());for(const product of products)if(saved.has(product.id))selected.set(product.id,product);
   rememberCart();draw();drawQuoteList();
+  void refreshOffers();
+  window.addEventListener("focus",()=>void refreshOffers());
+  window.setInterval(()=>void refreshOffers(),60000);
   if(returnedFromAccount){const focus=readStorage("sessionStorage",FOCUS_KEY);const item=document.getElementById(focus);if(item&&typeof item.scrollIntoView==="function")item.scrollIntoView({block:"center"});}
  }catch(error){
   setState("Catalogue temporarily unavailable. Please contact contact.arazvera@gmail.com.");

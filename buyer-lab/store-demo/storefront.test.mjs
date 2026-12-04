@@ -14,7 +14,7 @@ const catalog=JSON.parse(fs.readFileSync(path.join(here,'../catalog.json'),'utf8
 const official=catalog.products.filter(p=>p.bank==='historical-44');
 const PRICE_API_BASE='https://arazvera-store.onrender.com';
 
-async function session(data=catalog,saved=[],url='https://arazvera-technologies.github.io/buyer-lab/store-demo/'){
+async function session(data=catalog,saved=[],url='https://arazvera-technologies.github.io/buyer-lab/store-demo/',offerData=null){
  const dom=new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,calls=[];w.localStorage.setItem("arazvera.cart.v1",JSON.stringify(saved));
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
@@ -22,6 +22,7 @@ async function session(data=catalog,saved=[],url='https://arazvera-technologies.
  w.fetch=async url=>{
   calls.push(url);
   if(url==='../catalog.json')return{ok:true,json:async()=>data};
+  if(url==='https://arazvera-customer.onrender.com/api/public/catalog-offers'&&offerData!==null)return{ok:true,json:async()=>offerData};
   throw new Error('Unexpected fetch: '+url);
  };
  w.buildCheckoutUrl=buildCheckoutUrl;
@@ -168,4 +169,23 @@ test('fresh sign-in and sign-up both stay on the customer profile after verifica
  }
  assert.equal(new URL(d.getElementById('signUp').href).searchParams.get('mode'),'up');
  dom.window.close();
+});
+
+test("live offer shows exact USD version only for a valid eligible SKU",async()=>{
+ const sku=official[0].id, data={checkout_available:true,currency:"USD",offers:[{sku,version:"1.0.1",price_minor:1999,currency:"USD"}]};
+ const{document:d,dom}=await session(catalog,[sku],undefined,data);
+ assert.equal(d.getElementById("liveCount").textContent,"1");
+ assert.match(d.getElementById(sku).querySelector(".price").textContent,/USD 19.99/);
+ assert.match(d.getElementById("cartItems").textContent,/Indicative total: USD 19.99/);
+ assert.equal([...d.querySelectorAll(".price strong")].filter(e=>e.textContent==="Quote required").length,43);
+ dom.window.close();
+});
+test("invalid or duplicate live prices fail closed",async()=>{
+ const sku=official[0].id, row={sku,version:"1.0.1",price_minor:1999,currency:"USD"};
+ for(const rows of [[row,row],[{...row,price_minor:"1999"}],[{...row,sku:"unknown"}]]){
+  const{document:d,dom}=await session(catalog,[],undefined,{checkout_available:true,currency:"USD",offers:rows});
+  assert.equal(d.getElementById("liveCount").textContent,"0");
+  assert.equal([...d.querySelectorAll(".price strong")].filter(e=>e.textContent==="Quote required").length,44);
+  dom.window.close();
+ }
 });
