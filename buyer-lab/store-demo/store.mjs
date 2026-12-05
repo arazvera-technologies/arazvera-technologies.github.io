@@ -60,7 +60,7 @@ const artworkQuadrants = Object.freeze({
  "ARAZVERA-L2-API-INTEGRATION-STARTER-001":"bl",
  "ARAZVERA-L2-BACKEND-HARDENING-001":"br"
 });
-let products=[],selected=new Map(),detailId="",offers=new Map();
+let products=[],selected=new Map(),detailId="",offers=new Map(),signInFocus="";
 const OFFER_URL="https://arazvera-customer.onrender.com/api/public/catalog-offers";
 const CART_KEY="arazvera.cart.v1", FOCUS_KEY="arazvera.focus.v1", ACCOUNT_HINT="arazvera.accountHint.v1";
 const ACCOUNT_URL="https://arazvera-customer.onrender.com/account/";
@@ -68,22 +68,23 @@ function readStorage(store,key){try{return window[store].getItem(key)||""}catch{
 function writeStorage(store,key,value){try{window[store].setItem(key,value)}catch{}}
 function savedIds(){try{const ids=JSON.parse(readStorage("localStorage",CART_KEY)||"[]");return Array.isArray(ids)?ids.filter(id=>typeof id==="string").slice(0,44):[]}catch{return []}}
 function rememberCart(){writeStorage("localStorage",CART_KEY,JSON.stringify([...selected.keys()]))}
-function rememberFocus(id){writeStorage("sessionStorage",FOCUS_KEY,id)}
+function rememberFocus(id){writeStorage("sessionStorage",FOCUS_KEY,id);signInFocus=id;updateSignInLinks()}
 function accountHref(destination="account",mode=""){
  const url=new URL(ACCOUNT_URL);url.searchParams.set("return",destination);
  if(mode)url.searchParams.set("mode",mode);
- const focus=readStorage("sessionStorage",FOCUS_KEY);if(focus&&destination==="store")url.searchParams.set("focus",focus);
+ if(destination==="store"&&/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(signInFocus))url.searchParams.set("focus",signInFocus);
  return url.href;
 }
 function freelanceHref(items){const url=new URL("../freelance.html",location.href);for(const product of items)url.searchParams.append("sku",product.id);url.hash="brief";return url.href}
+function updateSignInLinks(){$("signIn").href=accountHref("store");$("signUp").href=accountHref("store","up")}
 function accountNavigation(){
  const url=new URL(location.href), hint=url.searchParams.get("account"), focus=url.searchParams.get("focus");
- if(focus&&/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(focus))writeStorage("sessionStorage",FOCUS_KEY,focus);
+ if(hint==="1"&&focus&&/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(focus)){signInFocus=focus;writeStorage("sessionStorage",FOCUS_KEY,focus)}
  if(hint==="1"||hint==="0"){writeStorage("sessionStorage",ACCOUNT_HINT,hint);url.searchParams.delete("account");url.searchParams.delete("focus");history.replaceState(null,"",url.href)}
  const returned=readStorage("sessionStorage",ACCOUNT_HINT)==="1";
  $("signIn").hidden=returned;$("signUp").hidden=returned;$("myAccount").hidden=!returned;
  // A local navigation hint is NOT an authentication credential. The account server rechecks the session.
- $("signIn").href=accountHref("account");$("signUp").href=accountHref("account","up");$("myAccount").href=accountHref("account");
+ updateSignInLinks();$("myAccount").href=accountHref("account");
  return hint==="1";
 }
 function continueCart(){if(selected.size)location.assign(buildCheckoutUrl(ACCOUNT_URL,[...selected.values()],readStorage("sessionStorage",FOCUS_KEY)))}
@@ -362,7 +363,7 @@ window.addEventListener("keydown",event=>{
   void refreshOffers();
   window.addEventListener("focus",()=>void refreshOffers());
   window.setInterval(()=>void refreshOffers(),60000);
-  if(returnedFromAccount){const focus=readStorage("sessionStorage",FOCUS_KEY);const item=document.getElementById(focus);if(item&&typeof item.scrollIntoView==="function")item.scrollIntoView({block:"center"});}
+  if(returnedFromAccount&&signInFocus){const item=document.getElementById(signInFocus);if(item&&typeof item.scrollIntoView==="function")item.scrollIntoView({block:"center"});}
  }catch(error){
   setState("Catalogue temporarily unavailable. Please contact contact.arazvera@gmail.com.");
   $("count").textContent="0";

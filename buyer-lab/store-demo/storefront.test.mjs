@@ -141,7 +141,7 @@ test('all 44 product artworks remain present and local',async()=>{
  dom.window.close();
 });
 
-test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=account/);assert.match(d.getElementById("signUp").href,/return=account/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.match(d.getElementById("myAccount").href,/return=account/);assert.ok(d.querySelector('#cartAlternatives a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
+test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.match(d.getElementById("myAccount").href,/return=account/);assert.ok(d.querySelector('#cartAlternatives a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
 
 test('product action adds the selected SKU to the cart for account checkout',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Add to cart & review'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartAlternatives .quoteLink'));dom.window.close()});
 
@@ -159,13 +159,13 @@ test('returning customer sees My account and it opens the profile instead of loo
  dom.window.close();
 });
 
-test('fresh sign-in and sign-up both stay on the customer profile after verification',async()=>{
+test('fresh sign-in and sign-up both return to the storefront after verification',async()=>{
  const{document:d,dom}=await session();
  for(const id of ['signIn','signUp']){
   const target=new URL(d.getElementById(id).href);
   assert.equal(target.origin,'https://arazvera-customer.onrender.com');
   assert.equal(target.pathname,'/account/');
-  assert.equal(target.searchParams.get('return'),'account');
+  assert.equal(target.searchParams.get('return'),'store');
  }
  assert.equal(new URL(d.getElementById('signUp').href).searchParams.get('mode'),'up');
  dom.window.close();
@@ -253,4 +253,23 @@ test("weekly deal cannot stack with launch or Black Friday",async()=>{
   assert.equal(p.querySelector(".weekly-active"),null);
   dom.window.close();
  }
+});
+
+test('bank payment is visible but disabled',async()=>{
+ const {document:d,dom}=await session();
+ const btn=d.querySelector('button[aria-describedby="bank-payment-note"]');
+ assert.ok(btn);assert.equal(btn.disabled,true);
+ assert.match(d.getElementById('bank-payment-note').textContent,/in progress/);
+ dom.window.close();
+});
+test('returned product focus reaches the sign-in links and my account remains separate',async()=>{
+ const sku=official[0].id;
+ const {document:d,dom}=await session(catalog,[],'https://arazvera-technologies.github.io/buyer-lab/store-demo/?account=1&focus='+sku);
+ for(const id of ['signIn','signUp']){
+  const u=new URL(d.getElementById(id).href);
+  assert.equal(u.searchParams.get('return'),'store');
+  assert.equal(u.searchParams.get('focus'),sku);
+ }
+ assert.equal(new URL(d.getElementById('myAccount').href).searchParams.get('return'),'account');
+ dom.window.close();
 });
