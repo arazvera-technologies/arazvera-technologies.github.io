@@ -1,4 +1,5 @@
 import { buildCheckoutUrl } from "./checkout-routing.mjs";
+import { resolveCartAction } from "./cart-flow.mjs";
 
 const $ = id => document.getElementById(id);
 const featuredIds = [
@@ -87,7 +88,13 @@ function accountNavigation(){
  updateSignInLinks();$("myAccount").href=accountHref("account");
  return hint==="1";
 }
-function continueCart(){if(selected.size)location.assign(buildCheckoutUrl(ACCOUNT_URL,[...selected.values()],readStorage("sessionStorage",FOCUS_KEY)))}
+function continueCart(){
+ const items=[...selected.values()];
+ const action=resolveCartAction(items.map(item=>item.id),offers);
+ if(action==="empty")return;
+ if(action==="quote"){location.assign(quoteHref(items));return;}
+ location.assign(buildCheckoutUrl(ACCOUNT_URL,items,readStorage("sessionStorage",FOCUS_KEY)));
+}
 const returnedFromAccount=accountNavigation();
 function el(tag,cls,txt){
  const node=document.createElement(tag);
@@ -141,8 +148,8 @@ const liveCopy = {
  liveWalletInfo:"Current crypto/USD estimates and available payment methods are shown in your customer account.",
  livePricingInfo:"Only marked products have current USD offers. Final price, exact release, payment eligibility and terms must be confirmed in your customer account before you send any funds. Other products require a written proposal.",
  liveFooter:"PUBLIC CATALOGUE · ACCOUNT CHECKOUT FOR MARKED ITEMS",
- liveCartNote:"Sign in with Google or email to review your selection. Checkout is available only for currently offered products. Other products require a written quotation.",
- liveCartHint:"Your cart is preserved through sign-in. The account verifies the exact release and current price before payment. Adding to the cart is not an order."
+ liveCartNote:"Your cart is preserved. Continue to secure account checkout only when every selected item has an approved live offer; otherwise request a written quotation.",
+ liveCartHint:"When every selected item has a current offer, continue to the account to review exact releases and terms. If any item lacks an offer, request a written quote. Adding to cart is not an order."
 };
 const defaultCopy = Object.fromEntries(Object.keys(liveCopy).map(id=>[id,$(id).textContent]));
 function applyOffers(data){
@@ -282,7 +289,10 @@ function drawQuoteList(){
  $("cartCount").textContent=String(selected.size);
  const root=$("cartItems"), alternatives=$("cartAlternatives");
  root.replaceChildren();alternatives.replaceChildren();
- $("continueCart").disabled=!selected.size;
+ const action=resolveCartAction([...selected.keys()],offers);
+ const continueButton=$("continueCart");
+ continueButton.disabled=action==="empty";
+ continueButton.textContent=action==="checkout"?"Continue to secure account checkout":"Request written quote";
  if(!selected.size){
   root.append(el("p","micro","Your cart is empty. Add a product from the catalogue."));
   return;
@@ -297,9 +307,8 @@ function drawQuoteList(){
   remove.type="button";remove.addEventListener("click",()=>toggle(product.id));
   line.append(left,remove);root.append(line);
  }
- const allOffered=[...selected.keys()].every(id=>offers.has(id));
- if(allOffered)root.append(el("p","micro","Indicative total: "+usd([...selected.keys()].reduce((sum,id)=>sum+offers.get(id).price_minor,0))+" · confirm in account."));
- else if(offers.size)root.append(el("p","micro","Some items require a written quote. Remove unoffered items to review an online purchase."));
+ if(action==="checkout")root.append(el("p","micro","Indicative total: "+usd([...selected.keys()].reduce((sum,id)=>sum+offers.get(id).price_minor,0))+" · confirm exact releases and terms in your account."));
+ else if(offers.size)root.append(el("p","micro","At least one selected item has no active offer. Request a written quote for the complete selection."));
  alternatives.append(el("p","micro","Optional: request a written quotation or custom engineering work."),quoteLink([...selected.values()],"Request a quote for selected items ↗"));
  const custom=el("a","secondary full","Freelance request / propose USD budget");custom.href=freelanceHref([...selected.values()]);alternatives.append(custom);
 }

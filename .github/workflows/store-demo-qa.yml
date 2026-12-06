@@ -28,4 +28,4 @@ jobs:
       - name: Install DOM harness (CI only)
         run: npm install --no-save --no-package-lock --ignore-scripts jsdom@26.1.0
       - name: Check public catalogue, quote list and payment boundaries
-        run: node --test buyer-lab/store-demo/storefront.test.mjs tests/storefront_demo_guard.test.mjs
+        run: node --test buyer-lab/store-demo/cart-flow.test.mjs buyer-lab/store-demo/storefront.test.mjs tests/storefront_demo_guard.test.mjs

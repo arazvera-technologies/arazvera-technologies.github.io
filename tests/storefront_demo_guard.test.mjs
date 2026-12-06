@@ -33,16 +33,16 @@ test('public catalogue is indexable, canonical and quote-led',()=>{
  assert.match(html,/Final USD pricing is provided after scope review/);
  assert.doesNotMatch(html,/currency-preview|Indicative crypto conversion|id="rateGrid"/i);
  assert.match(html,/Do not send funds before receiving and accepting a written proposal/);
- assert.doesNotMatch(html,/noindex|id="pay"|Test checkout only/i);assert.match(html,/Continue to account — sign in \/ create account/);assert.match(html,/Online payment is not active yet/);assert.match(html,/tracked purchase enquiry/);
+ assert.doesNotMatch(html,/noindex|id="pay"|Test checkout only/i);assert.match(html,/id="continueCart"[^>]*>Request written quote/);assert.match(html,/Add products without an account/);assert.match(html,/written quotation email/);assert.match(html,/Online payment is not active yet/);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);
  assert.doesNotMatch(html,/<iframe\b/i);
  assert.match(html,/href="\.\.\/supplier-preflight\/pilot\//);
 });
 
-test('cart preserves selected items and hands off to account review without payment',()=>{
+test('cart preserves selected items and routes unoffered selections to written quotes',()=>{
  assert.match(js,/mailto:contact\.arazvera@gmail\.com/);
  assert.match(js,/Request a quote for selected items/);
- assert.match(js,/not an order or payment/);
+ assert.match(js,/not an order or payment/);assert.match(js,/resolveCartAction/);assert.match(js,/if\(action==="quote"\)\{location\.assign\(quoteHref\(items\)\);return;\}/);
  assert.match(html,/id="openCart"/);assert.match(html,/id="cartItems"/);
  assert.doesNotMatch(js,/startCheckout|cryptoInvoice|cart-invoice|payment_intent|api\/charge/i);
  assert.doesNotMatch(js,/\.innerHTML\s*=|eval\s*\(/);
@@ -82,8 +82,8 @@ test('freelance page offers both guest email enquiry and tracked account request
  assert.match(freelance,/this form prepares an email draft/i);
  assert.match(freelance,/It is saved to your account and can be followed through the support desk/);
  assert.match(info,/Freelance project request/);
- assert.match(info,/Support tickets, product purchase enquiries and freelance project requests can be submitted from the signed-in profile and tracked in the support desk/);assert.match(info,/tracked product purchase enquiry/);assert.ok(info.includes('Indicative live crypto/USD rates are available in the customer profile'));
+ assert.match(info,/Support tickets, product purchase enquiries and freelance project requests can be submitted from the signed-in profile and tracked in the support desk/);assert.match(info,/Request written quote/);assert.match(info,/only when every selected item has an approved live offer/i);assert.doesNotMatch(info,/tracked product purchase enquiry/);assert.ok(info.includes('Indicative live crypto/USD rates are available in the customer profile'));
  assert.doesNotMatch(info,/customer ticket submission.*disabled/i);
 });
 
-test("checkout buttons remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Continue to account/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});
+test("quote-first cart and secure checkout remain distinct from custom project links and unavailable funds stay disabled",()=>{const account=read("customer-auth-preview/index.html"),source=read("customer-auth-preview/src/main.js"),bundle=read("render-staging/customer_ui/assets/index-BZr6FaWM.js");assert.match(html,/id="cartAlternatives"/);assert.match(html,/id="continueCart"[^>]*>Request written quote/);assert.match(js,/Continue to secure account checkout/);assert.match(freelance,/This is the custom project enquiry, not the product checkout/);assert.match(account,/id="wallet-topup"[^>]*disabled/);assert.match(account,/id="checkout-pay-wallet"[^>]*disabled/);assert.ok(source.includes("button:not(:disabled)"));assert.ok(bundle.includes("button:not(:disabled)"));});
