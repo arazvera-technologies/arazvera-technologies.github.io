@@ -90,13 +90,13 @@ test("quote-first cart and secure checkout remain distinct from custom project l
 
 
 test("freelance services never publish fixed prices and source-code pricing stays separate",()=>{
- const forbidden=[/USD\\s*30[–-]90\\s*\\/\\s*hour/i,/USD\\s*100\\s*\\/\\s*hour/i,/USD\\s*75,000[–-]150,000/i,/USD\\s*100,000[–-]250,000/i,/service-rate/i,/name=["']budget["']/i];
+ const forbidden=[/USD\s*30[–-]90\s*\/\s*hour/i,/USD\s*100\s*\/\s*hour/i,/USD\s*75,000[–-]150,000/i,/USD\s*100,000[–-]250,000/i,/service-rate/i,/name=["']budget["']/i];
  for(const pattern of forbidden)assert.doesNotMatch(freelance,pattern);
  assert.match(freelance,/Freelance services have no published prices, hourly rates or fixed packages/i);
  assert.match(freelance,/written USD quotation is issued only after negotiation/i);
  assert.match(freelance,/scope and commercial terms are discussed individually/i);
  for(let level=1;level<=7;level++)assert.match(freelance,new RegExp('L'+level+' ·'));
- const planned=js.match(/const plannedRegularMinor=Object\\.freeze\\(\\{([\\s\\S]*?)\\}\\);/);
+ const planned=js.match(/const plannedRegularMinor=Object\.freeze\(\{([\s\S]*?)\}\);/);
  assert.ok(planned,'source-code price plan remains in the product store module');
- assert.equal((planned[1].match(/"ARAZVERA-[A-Z0-9-]+":\\d+/g)||[]).length,44);
+ assert.equal((planned[1].match(/"ARAZVERA-[A-Z0-9-]+":\d+/g)||[]).length,44);
 });
