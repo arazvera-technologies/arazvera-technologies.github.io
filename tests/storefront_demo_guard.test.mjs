@@ -58,7 +58,9 @@ test('private source and seller credentials stay out of public catalogue',()=>{
 test('account links target the active email-code portal and freelance remains open to guests',()=>{
  assert.ok(home.includes('href="https://arazvera-customer.onrender.com/account/?return=store">Sign in</a>'));
  assert.ok(home.includes('href="https://arazvera-customer.onrender.com/account/?return=store&amp;mode=up">Create account</a>'));
- assert.ok(html.includes('Google / Email sign-in'));
+ assert.ok(html.includes('Email / one-time code sign-in'));
+ assert.doesNotMatch(html,/Google \/ Email sign-in/);
+ assert.doesNotMatch(info,/Google sign-in|Sign in with Google/i);
  assert.ok(html.includes('https://arazvera-customer.onrender.com/account/'));
  assert.doesNotMatch(home+html+js,/customer-preview/i);
  assert.doesNotMatch(freelance,/customer-preview/i);
