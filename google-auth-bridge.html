@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://accounts.google.com/; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ARAZVERA — Google sign-in</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #10141c; color: #f4f6fa; }
+    main { width: min(100%, 420px); box-sizing: border-box; padding: 28px; border: 1px solid #394150; border-radius: 18px; background: #171e29; text-align: center; }
+    h1 { font-size: 1.35rem; margin: 0 0 12px; }
+    p { color: #c4ccd8; line-height: 1.5; }
+    #google-button { display: flex; justify-content: center; margin: 24px auto 14px; min-height: 44px; }
+    #status { min-height: 3em; font-size: .95rem; }
+  </style>
+  <script src="google-auth-config.js"></script>
+  <script src="google-auth-bridge.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Continue to ARAZVERA</h1>
+    <p>Sign in with Google. Your Google password is never shared with ARAZVERA.</p>
+    <div id="google-button"></div>
+    <p id="status" role="status" aria-live="polite">Preparing secure sign-in…</p>
+  </main>
+</body>
+</html>
