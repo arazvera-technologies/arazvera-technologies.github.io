@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const source = readFileSync(new URL("./google-auth-bridge.js", import.meta.url), "utf8");
+const html = readFileSync(new URL("./google-auth-bridge.html", import.meta.url), "utf8");
 const nonce = "a".repeat(64);
 const target = "https://arazvera-customer.onrender.com";
 const clientId = "123456789012-example.apps.googleusercontent.com";
@@ -67,6 +68,7 @@ test("loads GIS with the one-time nonce and returns a valid ID token to the exac
   assert.equal(init.client_id, clientId);
   assert.equal(init.nonce, nonce);
   assert.equal(init.auto_select, false);
+  assert.equal(init.use_fedcm_for_button, true);
   init.callback({ credential: jwt });
   assert.equal(h.posts.length, 1);
   assert.equal(h.posts[0][0].type, "ARAZVERA_GOOGLE_CREDENTIAL");
@@ -91,4 +93,12 @@ test("does not initialize Google when opened without an ARAZVERA opener", () => 
   assert.equal(h.script, null);
   assert.equal(h.posts.length, 0);
   assert.match(h.status.textContent, /must be opened/);
+});
+
+
+test("uses a restrictive CSP with the documented Google GIS style origin", () => {
+  assert.match(html, /script-src 'self' https:\/\/accounts\.google\.com\/gsi\/client/);
+  assert.match(html, /style-src 'self' https:\/\/accounts\.google\.com\/gsi\/style/);
+  assert.match(html, /frame-src https:\/\/accounts\.google\.com\/gsi\//);
+  assert.doesNotMatch(html, /unsafe-inline/);
 });

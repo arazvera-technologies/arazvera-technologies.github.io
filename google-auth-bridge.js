@@ -43,6 +43,7 @@
       client_id: clientId,
       nonce,
       auto_select: false,
+      use_fedcm_for_button: true,
       cancel_on_tap_outside: true,
       callback(response) {
         const credential = response && response.credential;
