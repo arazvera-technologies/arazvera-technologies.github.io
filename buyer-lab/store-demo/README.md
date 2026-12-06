@@ -4,7 +4,7 @@ URL: https://arazvera-technologies.github.io/buyer-lab/store-demo/
 
 Current mode: public catalogue and account sign-in handoff. This is **not yet an operational paid store**.
 
-## Current readiness snapshot — 2 December 2026
+## Current readiness snapshot — 7 December 2026
 
 - 44 public historical product families are listed.
 - 42 have internally recorded technical-verification status; 2 have laboratory-evidence status.
@@ -24,8 +24,13 @@ This snapshot deliberately separates technical evidence from intellectual-proper
 - The cart requests a written quotation when any selected SKU lacks an approved active offer. The email draft contains selected SKUs/titles and states that the enquiry is not an order or payment. Account checkout is available only when every selected SKU has an approved active offer.
 - Product-specific quote and customization enquiries remain available separately. Signed-in product purchase enquiries are saved to the customer support desk with a reference and status.
 
+## Pricing policy
+
+- Product-source prices are maintained per SKU. The proposed opening campaign is 50% off for the first 30 days after the first sale-cleared offer is activated. The proposed weekly Friday campaign is 15% off for up to three rotating products. Annual Black Friday is disabled. No current product is eligible for a live offer until its release is approved and its USD price is activated.
+- Freelance and custom services have no published prices, hourly rates, project ranges, fixed packages or preset budget. Scope and commercial terms are discussed individually; a written USD quotation is issued only after negotiation.
+
 ## Not active
-- No real product prices or sale offers are published.
+- The 44 source-code SKUs have a proposed USD price schedule. Any amounts shown in the catalogue are planned references only, not active offers or previously charged prices. Production currently has zero active product prices and zero approved releases.
 - No online card or crypto payment, no live FX conversion on the public catalogue, and no wallet funding.
 - No production order creation or automatic private source download.
 - The public freelance form prepares an email draft; it does not create a server-side ticket.

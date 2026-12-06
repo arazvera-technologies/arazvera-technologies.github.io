@@ -12,6 +12,7 @@ const css=read('buyer-lab/store-demo/store.css');
 const buyer=read('buyer-lab/index.html');
 const home=read('index.html');
 const freelance=read('buyer-lab/freelance.html');
+const storeReadme=read('buyer-lab/store-demo/README.md');
 const info=read('buyer-lab/info.html');
 const sitemap=read('sitemap.xml');
 const catalog=JSON.parse(read('buyer-lab/catalog.json'));
@@ -99,4 +100,12 @@ test("freelance services never publish fixed prices and source-code pricing stay
  const planned=js.match(/const plannedRegularMinor=Object\.freeze\(\{([\s\S]*?)\}\);/);
  assert.ok(planned,'source-code price plan remains in the product store module');
  assert.equal((planned[1].match(/"ARAZVERA-[A-Z0-9-]+":\d+/g)||[]).length,44);
+});
+
+
+test("README pricing policy separates products from custom services",()=>{
+ assert.match(storeReadme,/44 source-code SKUs have a proposed USD price schedule/i);
+ assert.match(storeReadme,/planned references only, not active offers/i);
+ assert.match(storeReadme,/Freelance and custom services have no published prices, hourly rates, project ranges, fixed packages or preset budget/i);
+ assert.match(storeReadme,/written USD quotation is issued only after negotiation/i);
 });
