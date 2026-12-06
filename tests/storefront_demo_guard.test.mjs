@@ -82,7 +82,7 @@ test('freelance page offers both guest email enquiry and tracked account request
  assert.match(freelance,/this form prepares an email draft/i);
  assert.match(freelance,/It is saved to your account and can be followed through the support desk/);
  assert.match(info,/Freelance project request/);
- assert.match(info,/Support tickets, product purchase enquiries and freelance project requests can be submitted from the signed-in profile and tracked in the support desk/);assert.match(info,/tracked product purchase enquiry/);assert.ok(info.includes('Indicative live crypto/USD rates are available in the customer profile'));
+ assert.match(info,/Support tickets, product purchase enquiries and freelance project requests can be submitted from the signed-in profile and tracked in the support desk/);assert.match(info,/Request written quote/);assert.match(info,/only when every selected item has an approved live offer/);assert.doesNotMatch(info,/tracked product purchase enquiry/);assert.ok(info.includes('Indicative live crypto/USD rates are available in the customer profile'));
  assert.doesNotMatch(info,/customer ticket submission.*disabled/i);
 });
 
