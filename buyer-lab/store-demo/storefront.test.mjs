@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { buildCheckoutUrl } from './checkout-routing.mjs';
+import { resolveCartAction } from './cart-flow.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const html=fs.readFileSync(path.join(here,'index.html'),'utf8');
@@ -26,7 +27,8 @@ async function session(data=catalog,saved=[],url='https://arazvera-technologies.
   throw new Error('Unexpected fetch: '+url);
  };
  w.buildCheckoutUrl=buildCheckoutUrl;
- w.eval(code.replace('import { buildCheckoutUrl } from "./checkout-routing.mjs";',''));
+ w.resolveCartAction=resolveCartAction;
+ w.eval(code.replace('import { buildCheckoutUrl } from "./checkout-routing.mjs";','').replace('import { resolveCartAction } from "./cart-flow.mjs";',''));
  await new Promise(resolve=>setTimeout(resolve,20));
  return{dom,document:w.document,calls};
 }
@@ -39,7 +41,7 @@ test('44 unique public metadata items remain separate from sale-cleared products
  for(const text of [html,code,css])assert.doesNotMatch(text,/av-delivery-l2-|arazvera-source-bank-private-44|RELEASE_MANIFEST_PRIVATE|Trezor|walletAddress|privateKey|BEGIN PRIVATE KEY/i);
  assert.match(html,/NO ONLINE CHECKOUT/);
  assert.match(html,/name="robots" content="index,follow/);
- assert.match(html,/Sign in/);assert.match(html,/Sign up/);assert.match(html,/Your cart is preserved through sign-in/);assert.match(html,/tracked purchase enquiry/);assert.ok(html.includes('Indicative crypto/USD rates and estimates'));assert.match(html,/no order is created/);assert.doesNotMatch(html,/id="pay"/i);
+ assert.match(html,/Sign in/);assert.match(html,/Sign up/);assert.match(html,/Add products without an account/);assert.match(html,/written quotation email/);assert.ok(html.includes('Indicative crypto/USD rates and estimates'));assert.match(html,/no order is created/);assert.doesNotMatch(html,/id="pay"/i);
 });
 
 
@@ -141,11 +143,11 @@ test('all 44 product artworks remain present and local',async()=>{
  dom.window.close();
 });
 
-test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.match(d.getElementById("myAccount").href,/return=account/);assert.ok(d.querySelector('#cartAlternatives a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
+test('saved cart survives reload and account handoff remains test-only',async()=>{const id=official[0].id;const{document:d,dom}=await session(catalog,[id,id,"FAKE"]);assert.equal(d.getElementById("cartCount").textContent,"1");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[id]);assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("continueCart").textContent,/Request written quote/);assert.match(d.getElementById("signIn").href,/return=store/);assert.match(d.getElementById("signUp").href,/return=store/);assert.match(d.getElementById("signUp").href,/mode=up/);assert.match(d.getElementById("myAccount").href,/return=account/);assert.ok(d.querySelector('#cartAlternatives a[href*="freelance.html"]').href.includes(id));click(d,"clear");assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.cart.v1")),[]);dom.window.close()});
 
-test('product action adds the selected SKU to the cart for account checkout',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Add to cart & review'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.ok(d.querySelector('#cartAlternatives .quoteLink'));dom.window.close()});
+test('product action adds the selected SKU to the cart for written quotation when no offer exists',async()=>{const{document:d,dom}=await session();const btn=[...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('Add to cart & review'));btn.click();assert.equal(d.getElementById("cartCount").textContent,"1");assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");assert.equal(d.getElementById("continueCart").disabled,false);assert.match(d.getElementById("continueCart").textContent,/Request written quote/);assert.ok(d.querySelector('#cartAlternatives .quoteLink'));dom.window.close()});
 
-test("checkout and optional freelance links are separated",async()=>{const{document:d,dom}=await session();d.querySelector(".buy").click();assert.equal(d.querySelector("#cartItems a[href*=freelance]"),null);assert.ok(d.querySelector("#cartAlternatives a[href*=freelance]"));assert.match(d.getElementById("continueCart").textContent,/account/);dom.window.close()});
+test("checkout and optional freelance links are separated",async()=>{const{document:d,dom}=await session();d.querySelector(".buy").click();assert.equal(d.querySelector("#cartItems a[href*=freelance]"),null);assert.ok(d.querySelector("#cartAlternatives a[href*=freelance]"));assert.match(d.getElementById("continueCart").textContent,/Request written quote/);dom.window.close()});
 
 test('returning customer sees My account and it opens the profile instead of looping to the catalogue',async()=>{
  const{document:d,dom}=await session(catalog,[],'https://arazvera-technologies.github.io/buyer-lab/store-demo/?account=1');
@@ -180,6 +182,24 @@ test("live offer shows exact USD version only for a valid eligible SKU",async()=
  assert.equal([...d.querySelectorAll(".price strong")].filter(e=>e.textContent==="Quote required").length,43);
  dom.window.close();
 });
+test('cart only offers account checkout when every selected SKU has a live offer',async()=>{
+ const [first,second]=official.slice(0,2);
+ const mixed={checkout_available:true,currency:"USD",offers:[{sku:first.id,version:"1.0.1",price_minor:1999,currency:"USD"}]};
+ const{document:d,dom}=await session(catalog,[first.id,second.id],undefined,mixed);
+ assert.match(d.getElementById("continueCart").textContent,/Request written quote/);
+ assert.match(d.querySelector("#cartAlternatives .quoteLink").getAttribute("href"),/^mailto:/);
+ dom.window.close();
+
+ const all={checkout_available:true,currency:"USD",offers:[
+  {sku:first.id,version:"1.0.1",price_minor:1999,currency:"USD"},
+  {sku:second.id,version:"1.0.1",price_minor:2999,currency:"USD"}
+ ]};
+ const{document:complete,dom:completeDom}=await session(catalog,[first.id,second.id],undefined,all);
+ assert.match(complete.getElementById("continueCart").textContent,/Continue to secure account checkout/);
+ assert.match(complete.getElementById("cartItems").textContent,/Indicative total: USD 49.98/);
+ completeDom.window.close();
+});
+
 test("invalid or duplicate live prices fail closed",async()=>{
  const sku=official[0].id, row={sku,version:"1.0.1",price_minor:1999,currency:"USD"};
  for(const rows of [[row,row],[{...row,price_minor:"1999"}],[{...row,sku:"unknown"}]]){
