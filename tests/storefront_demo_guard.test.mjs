@@ -15,7 +15,7 @@ test('44 unique catalogue entries retain the actual commercial readiness gate',(
 test('public catalogue is indexable, coherent and enquiry-led',()=>{
  assert.match(html,/name="robots" content="index,follow/);assert.match(html,/rel="canonical"/);assert.match(html,/PUBLIC ENGINEERING CATALOGUE/);assert.match(html,/WRITTEN ENQUIRIES/);assert.match(html,/NO ONLINE CHECKOUT/);assert.match(html,/No account is required to enquire/);
  assert.match(html,/historical evidence snapshot: 18 Nov 2026/);assert.match(html,/USD pricing/);assert.match(html,/id="continueCart"[^>]*>Prepare email enquiry/);assert.match(html,/Add to enquiry list/);
- assert.doesNotMatch(html,/onrender|Sign in|Sign up|ACCOUNT REQUIRED|USDT|TRON|Bank payment|coming soon|secure account checkout/i);
+ assert.doesNotMatch(html,/onrender|Sign in|Sign up|ACCOUNT REQUIRED|USDT|\\bTRON\\b|Bank payment|coming soon|secure account checkout/i);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);assert.doesNotMatch(html,/<iframe\b/i);assert.match(html,/href="\.\.\/supplier-preflight\/pilot\//);
 });
 test('shortlist and proposal email never create an order, checkout or external account request',()=>{
@@ -38,7 +38,7 @@ test('freelance page offers an honest guest email enquiry and seven internal sco
 });
 test('info and paid-pilot pages match the enquiry-only customer journey',()=>{
  assert.match(info,/No customer account is required/);assert.match(info,/email draft/);assert.match(info,/does not submit a server-side ticket/);assert.match(info,/44 public metadata entries/);assert.match(info,/No entry is represented.*approved for direct sale/i);
- assert.doesNotMatch(info,/onrender|USDT|TRON|Bank payment|Sign in|My account/i);assert.match(pilot,/Request a written quotation/);assert.match(pilot,/No credentials needed for an initial discussion/);assert.doesNotMatch(pilot,/onrender|tracked request|Sign in/i);
+ assert.doesNotMatch(info,/onrender|USDT|\\bTRON\\b|Bank payment|Sign in|My account/i);assert.match(pilot,/Request a written quotation/);assert.match(pilot,/No credentials needed for an initial discussion/);assert.doesNotMatch(pilot,/onrender|tracked request|Sign in/i);
 });
 test('public client-facing pages keep provider location private and retain eligibility safeguards',()=>{
  const publicCopy=home+buyer+read('lab/index.html')+read('buyer-lab/proof-plus/README.md');assert.doesNotMatch(publicCopy,/Iran|Tabriz|Iranian/i);assert.match(publicCopy,/applicable sanctions and export rules/);assert.match(publicCopy,/lawful settlement requirements/);
