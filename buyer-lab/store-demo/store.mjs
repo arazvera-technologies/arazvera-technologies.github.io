@@ -1,3 +1,4 @@
+const $ = id => document.getElementById(id);
 const featuredIds = [
  "ARAZVERA-L2-DATA-RECONCILIATION-LAB-001",
  "ARAZVERA-L2-RESILIENT-WEBHOOK-PIPELINE-001",
