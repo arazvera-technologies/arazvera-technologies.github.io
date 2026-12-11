@@ -85,26 +85,10 @@ function clean(product){
   /^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]+$/.test(product.id) &&
   typeof product.title==="string" && typeof product.evidence==="string";
 }
-function quoteHref(items){
- const safeItems=items.filter(p=>clean(p)).slice(0,44);
- let subject;
- if(safeItems.length===1)subject="ARAZVERA written quotation - "+safeItems[0].title;
- else subject="ARAZVERA written quotation - "+safeItems.length+" selected foundations";
- const body=[
-  "Hello ARAZVERA,","",
-  "Please send a written proposal and USD quotation for:",
-  ...safeItems.map(p=>"- "+p.id+" / "+p.title),
-  "","Business problem / intended use:",
-  "Required deliverables:","Preferred timeframe:",
-  "Budget range (optional):","",
-  "Please confirm scope, availability, licensing, payment and delivery terms in writing.",
-  "I understand this is an enquiry only, not an order or payment."
- ].join(String.fromCharCode(13,10));
- return "mailto:contact.arazvera@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-}
 function quoteLink(items,label){
- const link=el("a","quoteLink",label||"Request written quotation");
- link.href=quoteHref(items);
+ const safeItems=items.filter(clean).slice(0,44);
+ const link=el("a","quoteLink",label||"Complete project brief");
+ link.href=freelanceHref(safeItems);
  return link;
 }
 function freelanceHref(items){
@@ -174,7 +158,7 @@ function drawQuoteList(){
  root.replaceChildren();alternatives.replaceChildren();
  const continueButton=$("continueCart");
  continueButton.disabled=selected.size===0;
- continueButton.textContent="Prepare quotation email";
+ continueButton.textContent="Complete project brief";
  if(!selected.size){
   root.append(el("p","micro","Your quote list is empty. Add one or more catalogue entries to request a proposal."));
   return;
@@ -190,8 +174,8 @@ function drawQuoteList(){
  }
  root.append(el("p","micro","Your selection is an enquiry only. No order is created and no payment is collected here."));
  alternatives.append(
-  el("p","micro","The email draft includes your selected product names and SKUs. Add your intended use, deliverables and timeframe before sending."),
-  quoteLink([...selected.values()],"Request a quote for selected items")
+  el("p","micro","Continue to the project brief with your selected SKUs prefilled. Add your reply email, intended use, deliverables and timeframe before preparing the email draft."),
+  quoteLink([...selected.values()],"Complete quote request")
  );
  const custom=el("a","secondary full","Custom engineering project enquiry");
  custom.href=freelanceHref([...selected.values()]);
@@ -208,7 +192,7 @@ function closeQuoteList(){
 }
 function continueQuote(){
  const items=[...selected.values()];
- if(items.length)location.assign(quoteHref(items));
+ if(items.length)location.assign(freelanceHref(items));
 }
 function details(id){
  const product=products.find(item=>item.id===id);if(!product)return;
@@ -220,7 +204,7 @@ function details(id){
  const url=typeof product.proofUrl==="string"?product.proofUrl:"";
  let safe=false;try{const proof=new URL(url);safe=proof.protocol==="https:"&&((proof.hostname==="github.com"&&proof.pathname.startsWith("/arazvera-technologies/"))||proof.hostname==="arazvera-technologies.github.io")}catch{}
  $("dProof").hidden=!safe;if(safe)$("dProof").href=url;
- $("dQuote").href=quoteHref([product]);
+ $("dQuote").href=freelanceHref([product]);
  $("dAdd").textContent=selected.has(id)?"Remove from quote list":"Add to quote list";
  $("detail").showModal();
 }
