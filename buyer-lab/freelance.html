@@ -101,8 +101,19 @@ footer{border-top:1px solid #35424c;margin-top:50px;padding:25px 0;color:#9eabb4
 const form=document.getElementById("brief-form"),status=document.getElementById("status");
 const download=document.getElementById("download"),copy=document.getElementById("copy");
 let draft=null;
+const params=new URLSearchParams(location.search);
+const allowedCategories=new Set(["Automation / AI","Backend / API integration","Data engineering","Security / reliability","Product customization","Other"]);
+const allowedLevels=new Set(["Not sure","L1","L2","L3","L4","L5","L6","L7"]);
+const requestedCategory=params.get("category");
+if(allowedCategories.has(requestedCategory))form.elements.category.value=requestedCategory;
+const requestedLevel=params.get("level");
+if(allowedLevels.has(requestedLevel))form.elements.level.value=requestedLevel;
+const requestedTitle=params.get("title");
+if(requestedTitle)form.elements.title.value=requestedTitle.slice(0,120);
+const requestedRequirements=params.get("requirements");
+if(requestedRequirements)form.elements.requirements.value=requestedRequirements.slice(0,1800);
 const skuPattern=/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/;
-const selectedSkus=[...new Set(new URLSearchParams(location.search).getAll("sku").filter(s=>skuPattern.test(s)))].slice(0,44);
+const selectedSkus=[...new Set(params.getAll("sku").filter(s=>skuPattern.test(s)))].slice(0,44);
 if(selectedSkus.length){
  form.elements.sku.value=selectedSkus.join(", ");
  form.elements.category.value="Product customization";

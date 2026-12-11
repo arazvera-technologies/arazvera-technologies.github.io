@@ -164,5 +164,9 @@ test("freelance and pilot pages offer clear email-based proposals without obsole
  assert.match(freelance,/does not upload or store the form contents/i);
  assert.match(info,/does not provide online checkout/i);
  assert.match(pilot,/Request a written quotation/);
+  assert.doesNotMatch(pilot,/<\/a>><a/);
+ assert.match(pilot,/href="\/buyer-lab\/freelance\.html\?category=Data%20engineering&amp;level=L2/);
+ assert.match(freelance,/const allowedCategories=new Set/);
+ assert.match(freelance,/requestedRequirements\.slice\(0,1800\)/);
 });
 test('public JavaScript makes no account, payment or external-offer requests',async()=>{const{dom,calls}=await session();assert.deepEqual(calls,['../catalog.json']);assert.doesNotMatch(code,/https?:\/\//);dom.window.close()});
