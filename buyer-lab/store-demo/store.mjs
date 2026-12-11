@@ -210,8 +210,6 @@ function continueQuote(){
  const items=[...selected.values()];
  if(items.length)location.assign(quoteHref(items));
 }
-function openQuoteList(){$("veil").hidden=false;$("drawer").classList.add("open");$("drawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("closeCart").focus()}
-function closeQuoteList(){$("drawer").classList.remove("open");$("drawer").setAttribute("aria-hidden","true");$("veil").hidden=true;document.body.style.overflow=""}
 function details(id){
  const product=products.find(item=>item.id===id);if(!product)return;
  detailId=id;
