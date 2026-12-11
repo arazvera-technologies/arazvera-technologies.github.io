@@ -116,6 +116,7 @@ test("freelance services provide a guest email enquiry and transparent seven-lev
   assert.ok(card.includes(sale),level+" sale");
  }
  assert.ok(freelance.includes("30-day opening offer"));
+ assert.ok(freelance.includes("valid through 10 January 2027"));
  assert.ok(freelance.includes("written USD proposal"));
 });
 
