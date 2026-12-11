@@ -105,7 +105,7 @@ function appendPrice(parent,product){
  parent.append(el("del","priceOriginal",formatUsd(product.regularPriceUsd)));
  parent.append(el("span","discountBadge","50% OFF"));
  parent.append(el("strong","priceCurrent",formatUsd(product.launchPriceUsd)));
- parent.append(el("small","priceNote","30-day launch offer · one-time source-code licence"));
+ parent.append(el("small","priceNote","50% launch-price preview · one-time source-code licence"));
  return true;
 }
 function priceBlock(product){const block=el("div","price");appendPrice(block,product);return block;}
