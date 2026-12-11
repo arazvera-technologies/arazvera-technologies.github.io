@@ -1,3 +1,135 @@
-<!doctype html><html lang="en"><head><link rel="icon" type="image/png" href="/assets/favicon-64.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request a project | ARAZVERA</title><link rel="stylesheet" href="styles.css?v=artwork-all-20261124"><style>body{background:#0b1016;color:#e8edf3;font-family:system-ui,sans-serif;margin:0}main{max-width:750px;margin:auto;padding:24px}a{color:#9be3e8}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header img{width:44px;height:44px}form{display:grid;gap:14px;padding:20px;border:1px solid #46525d;border-radius:12px}label{display:grid;gap:6px;font-weight:600}input,select,textarea{box-sizing:border-box;width:100%;background:#17222b;color:#f4f7fa;border:1px solid #657581;border-radius:7px;padding:11px;font:inherit}textarea{min-height:130px}button{background:#1a6370;border:1px solid #7ecad4;color:white;padding:12px;border-radius:8px;cursor:pointer;font:inherit}button:disabled{opacity:.5}small{color:#c2cbd2}#status{white-space:pre-wrap}h1{font-size:clamp(28px,6vw,44px)}.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:18px 0}.levels article{padding:14px;border:1px solid #46525d;border-radius:10px;background:#131d26}.levels p{margin:8px 0;color:#c6d4de}.steps{padding-left:24px;line-height:1.6}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions a{display:inline-block;padding:10px;border:1px solid #698590;border-radius:8px}</style></head><body><main><header><img src="../assets/logo-128.webp" alt="ARAZVERA"><b>ARAZVERA TECHNOLOGIES</b><a href="./#catalog">Catalog</a><a href="store-demo/">Store</a><a href="info.html">Info</a><a href="supplier-preflight/pilot/">Paid engineering pilot</a></header><h1>Request a freelance project</h1><p><strong>This page is for custom engineering work.</strong> If your enquiry relates to a listed foundation, return to the catalogue and add it to your enquiry list.</p><div class="actions"><a href="#brief">Start project request ↓</a><a href="store-demo/" id="return-to-cart">Return to engineering catalogue / enquiry list</a></div><p>Tell us what you need. We negotiate scope, USD quote and acceptance criteria in writing. No account or payment is required for this email enquiry.</p><p><strong>Current submission method:</strong> this form prepares an email draft. You must send it in your email app. It does not create a server-side ticket, and a reply confirms receipt. Do not send credentials or sensitive files.</p><details open><summary>Engineering levels and how we work</summary><section aria-label="Engineering services"><h2>Find the right level</h2><p>Our seven internal engineering levels describe scope, not independent certifications. Freelance services have no published prices, hourly rates or fixed packages. Scope and commercial terms are discussed individually; a written USD quotation is issued only after negotiation and agreement on deliverables, rights, timeline and acceptance criteria. Product discounts never apply to custom services.</p><div class="levels"><article><strong>L1 · Starter implementation</strong><p>Small endpoints, workflow starters and text-assistant integration.</p></article><article><strong>L2 · Application engineering</strong><p>APIs, automation, reporting, data pipelines and secure integration.</p></article><article><strong>L3 · Specialist engineering</strong><p>Recovery, transaction reliability, change-data capture and migration.</p></article><article><strong>L4 · Platform & resilience</strong><p>GitOps, observability, disaster recovery and delivery controls.</p></article><article><strong>L5 · Agent governance</strong><p>Policy, evidence, model evaluation, budgets and security boundaries.</p></article><article><strong>L6 · Enterprise evidence workflows</strong><p>Supplier data, ICT records and regulatory evidence readiness.</p></article><article><strong>L7 · Advanced system engineering</strong><p>Supplier evidence networks, agent security and recovery orchestration.</p></article></div><div class="actions"><a href="./#catalog">Explore the public engineering catalogue and product demonstrations</a><a href="./#playground">Run public technical checks</a><a href="store-demo/">Explore engineering catalogue</a></div><h2>How we work</h2><ol class="steps"><li>Send a short brief without an account.</li><li>Discuss requirements in writing; no meeting required.</li><li>Review a written USD proposal, deliverables and acceptance criteria.</li><li>Confirm contract and payment terms before work begins.</li><li>Receive agreed files, tests and documentation privately.</li></ol><p>A proposal is not an order. Contract, payment instructions and delivery conditions are confirmed in writing after scope and rights review.</p></section></details><p>No customer account is required to enquire. Complete the brief below to prepare an email draft; the request is sent only when you send it from your email application.</p><h2>Send your project brief</h2><form id="brief"><label>Name<input name="name" maxlength="100" required autocomplete="name"></label><label>Reply email<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Project type<select name="category" required><option>Automation / AI</option><option>Backend / API integration</option><option>Data engineering</option><option>Security / reliability</option><option>Product customization</option><option>Other</option></select></label><label>Engineering level<select name="level"><option value="Not sure">Not sure — recommend a level</option><option value="L1">L1 — Starter implementation</option><option value="L2">L2 — Application engineering</option><option value="L3">L3 — Specialist engineering</option><option value="L4">L4 — Platform & resilience</option><option value="L5">L5 — Agent governance</option><option value="L6">L6 — Enterprise evidence workflows</option><option value="L7">L7 — Advanced system engineering</option></select></label><label>Related product SKU (optional)<input name="sku" maxlength="120" placeholder="From the public catalog"></label><label>Project title<input name="title" required maxlength="120"></label><label>Desired deadline (optional)<input name="deadline" maxlength="80"></label><label>Requirements and expected deliverables<textarea name="requirements" required minlength="10" maxlength="1800"></textarea></label><label>Non-sensitive reference link (optional)<input name="reference" type="url" maxlength="300"></label><small>Attachments can be added in your email application after opening the draft. Prefer non-confidential specifications. Never include secrets.</small><button type="submit">Prepare email request</button><button id="save" type="button" disabled>Download request copy</button><button id="copy" type="button" disabled>Copy prepared brief</button></form><p id="status" role="status"></p><p><a href="mailto:contact.arazvera@gmail.com">Email ARAZVERA directly</a></p></main><script type="module">
-const form=document.getElementById("brief"),status=document.getElementById("status"),save=document.getElementById("save");const copy=document.getElementById("copy");let draft=null;const selectedSkus=[...new Set(new URLSearchParams(location.search).getAll("sku").filter(s=>/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/.test(s)))].slice(0,44);if(selectedSkus.length){form.elements.sku.value=selectedSkus[0];form.elements.category.value="Product customization";form.elements.title.value="Customization / quote for "+selectedSkus[0];form.elements.requirements.value=("Selected products:\n"+selectedSkus.join("\n")).slice(0,1400)+"\n\nRequested changes / deliverables:\n";}form.addEventListener("input",()=>{draft=null;save.disabled=true;copy.disabled=true;status.textContent=""});form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form),id="REQ-"+crypto.randomUUID().slice(0,12).toUpperCase();const fields=[["Name","name"],["Reply email","email"],["Category","category"],["Engineering level","level"],["Related SKU","sku"],["Title","title"],["Deadline","deadline"],["Requirements","requirements"],["Reference","reference"]];const body=["ARAZVERA freelance enquiry","Client reference: "+id,...fields.map(([label,key])=>label+": "+String(d.get(key)||"").trim()),"Please reply by email. This is an enquiry, not a binding order."].join("\n");draft={id,body};save.disabled=false;copy.disabled=false;status.textContent="Draft reference: "+id+". Send the draft in your email app. This is not yet a received ticket.";location.href="mailto:contact.arazvera@gmail.com?subject="+encodeURIComponent("Freelance enquiry "+id)+"&body="+encodeURIComponent(body)});save.addEventListener("click",()=>{if(!draft)return;const u=URL.createObjectURL(new Blob([draft.body],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=draft.id+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
-copy.addEventListener("click",async()=>{if(!draft)return;try{await navigator.clipboard.writeText(draft.body);status.textContent="Brief copied. Paste it into an email to contact.arazvera@gmail.com and send it."}catch{status.textContent="Clipboard unavailable. Use Download request copy instead."}});</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1016">
+<meta name="description" content="Request custom software engineering from ARAZVERA TECHNOLOGIES. Submit a written project brief and receive a scoped USD proposal.">
+<meta property="og:title" content="Custom Engineering Enquiry | ARAZVERA TECHNOLOGIES">
+<meta property="og:description" content="Seven engineering scope levels, clear deliverables and written project proposals.">
+<link rel="icon" href="../assets/favicon-64.png">
+<title>Custom Engineering Enquiry | ARAZVERA TECHNOLOGIES</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#0b1016;color:#e8edf3}
+*{box-sizing:border-box}body{margin:0;line-height:1.65}a{color:#e7c783}a:hover{color:#fff}
+.wrap{width:min(1050px,calc(100% - 36px));margin:auto}
+header{border-bottom:1px solid #35424c;background:#0b1016;position:sticky;top:0}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#e9d7ad;text-decoration:none;font-weight:800;letter-spacing:.12em}
+.brand img{width:42px;height:42px}.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.hero{padding:58px 0 28px}.eyebrow{color:#d9b978;letter-spacing:.16em;font-size:11px;font-weight:800}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-.045em;margin:12px 0 18px}
+h1 em{font-family:Georgia,serif;color:#e6c27f;font-weight:400}
+.lead{font-size:17px;color:#bac7d0;max-width:850px}
+.panel{border:1px solid #3c4a55;background:#131d27;border-radius:12px;padding:24px;margin:20px 0}
+h2{font-size:24px;margin:0 0 12px}h3{font-size:17px;margin:8px 0}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.level{border:1px solid #354653;background:#101923;border-radius:9px;padding:15px}
+.level p{color:#b7c5ce;font-size:13px;margin:7px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.step{border-top:1px solid #927b50;padding-top:12px}.step b{color:#e6c27f}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:650}
+input,select,textarea{width:100%;min-height:46px;padding:11px;border:1px solid #52616c;border-radius:7px;background:#0c141c;color:#f4f7fa;font:inherit}
+textarea{min-height:145px;resize:vertical}.wide{grid-column:1/-1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+button,.button{display:inline-flex;justify-content:center;align-items:center;min-height:45px;padding:10px 16px;border:1px solid #dfbd7b;border-radius:7px;background:#dfbd7b;color:#121820;font-weight:800;text-decoration:none;cursor:pointer}
+button.secondary,.button.secondary{background:transparent;color:#e7c783}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{color:#aebdc7;font-size:13px}.status{white-space:pre-wrap;color:#b8d8c7;min-height:24px}
+footer{border-top:1px solid #35424c;margin-top:50px;padding:25px 0;color:#9eabb4;font-size:12px}
+@media(max-width:650px){.hero{padding-top:36px}form{grid-template-columns:1fr}.wide{grid-column:auto}.links{gap:11px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="/"><img src="../assets/logo-128.webp" alt="">ARAZVERA TECHNOLOGIES</a>
+<div class="links"><a href="./#catalog">Catalogue</a><a href="store-demo/">Product enquiries</a><a href="supplier-preflight/pilot/">Supplier data pilot</a><a href="info.html">How to enquire</a></div>
+</nav></header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">CUSTOM SOFTWARE ENGINEERING &middot; WRITTEN PROPOSALS</p>
+<h1>Bring us the problem.<br><em>We'll scope the work clearly.</em></h1>
+<p class="lead">Request a custom engineering proposal across APIs, automation, data engineering, reliability, security boundaries and governed AI systems. No account, phone call or online payment is required to submit an initial enquiry.</p>
+<div class="actions"><a class="button" href="#brief">Prepare a project enquiry</a><a class="button secondary" href="store-demo/">Browse the 44-entry catalogue</a></div>
+</section>
+<section class="panel">
+<h2>Seven engineering scope levels</h2>
+<p class="note">Levels describe the expected complexity and scope of work. They are internal service categories, not third-party certifications, guaranteed delivery packages or published prices.</p>
+<div class="levels">
+<article class="level"><h3>L1 &middot; Starter implementation</h3><p>Small endpoints, workflow starters and text-assistant integration.</p></article>
+<article class="level"><h3>L2 &middot; Application engineering</h3><p>APIs, automation, reporting, data pipelines and secure integration.</p></article>
+<article class="level"><h3>L3 &middot; Specialist engineering</h3><p>Recovery, transaction reliability, change-data capture and migration.</p></article>
+<article class="level"><h3>L4 &middot; Platform &amp; resilience</h3><p>GitOps, observability, disaster recovery and delivery controls.</p></article>
+<article class="level"><h3>L5 &middot; Agent governance</h3><p>Policy, evidence, model evaluation, budgets and security boundaries.</p></article>
+<article class="level"><h3>L6 &middot; Enterprise evidence workflows</h3><p>Supplier data, ICT records and regulatory evidence readiness.</p></article>
+<article class="level"><h3>L7 &middot; Advanced system engineering</h3><p>Supplier evidence networks, agent security and recovery orchestration.</p></article>
+</div>
+</section>
+<section class="panel">
+<h2>How an engagement works</h2>
+<div class="steps">
+<div class="step"><b>01 &middot; Enquire</b><p class="note">Send a short problem statement, expected outcome and preferred timeframe.</p></div>
+<div class="step"><b>02 &middot; Scope</b><p class="note">We review technical fit, source ownership, dependencies and exclusions.</p></div>
+<div class="step"><b>03 &middot; Agree</b><p class="note">You receive a written USD proposal with deliverables, milestones and acceptance criteria.</p></div>
+<div class="step"><b>04 &middot; Deliver</b><p class="note">Work begins only after written agreement and verified payment arrangements. Agreed files and evidence are delivered privately.</p></div>
+</div>
+</section>
+<section class="panel" id="brief">
+<h2>Project enquiry</h2>
+<p class="note">Complete the brief below. Your browser prepares an email draft addressed to ARAZVERA. The enquiry is sent only after you press Send in your own email application; this public form does not create a server-side ticket or an order.</p>
+<form id="brief-form">
+<label>Name<input name="name" maxlength="100" required autocomplete="name"></label>
+<label>Reply email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label>Project category<select name="category" required><option>Automation / AI</option><option>Backend / API integration</option><option>Data engineering</option><option>Security / reliability</option><option>Product customization</option><option>Other</option></select></label>
+<label>Engineering level<select name="level"><option value="Not sure">Not sure - recommend a level</option><option value="L1">L1 &middot; Starter implementation</option><option value="L2">L2 &middot; Application engineering</option><option value="L3">L3 &middot; Specialist engineering</option><option value="L4">L4 &middot; Platform &amp; resilience</option><option value="L5">L5 &middot; Agent governance</option><option value="L6">L6 &middot; Enterprise evidence workflows</option><option value="L7">L7 &middot; Advanced system engineering</option></select></label>
+<label>Related catalogue SKU (optional)<input name="sku" maxlength="120" placeholder="Paste a SKU from the catalogue"></label>
+<label>Project title<input name="title" required maxlength="120"></label>
+<label>Desired timeframe (optional)<input name="deadline" maxlength="80" placeholder="e.g. 3 to 4 weeks"></label>
+<label>Non-sensitive reference link (optional)<input name="reference" type="url" maxlength="300" placeholder="https://..."></label>
+<label class="wide">Problem, requirements and expected deliverables<textarea name="requirements" required minlength="10" maxlength="1800" placeholder="Describe the current problem, expected result, relevant technology and how success should be accepted."></textarea></label>
+<div class="wide note">Do not include passwords, API keys, private keys, confidential customer data or sensitive files. Attachments can be added separately in your email application after you review the draft.</div>
+<div class="wide actions"><button type="submit">Prepare project enquiry email</button><button class="secondary" id="download" type="button" disabled>Download enquiry copy</button><button class="secondary" id="copy" type="button" disabled>Copy enquiry text</button></div>
+</form>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p class="note">Direct contact: <a href="mailto:contact.arazvera@gmail.com">contact.arazvera@gmail.com</a></p>
+</section>
+</main>
+<footer><div class="wrap">ARAZVERA TECHNOLOGIES &middot; Written correspondence preferred &middot; Enquiries are non-binding until a separate written agreement is accepted.</div></footer>
+<script type="module">
+const form=document.getElementById("brief-form"),status=document.getElementById("status");
+const download=document.getElementById("download"),copy=document.getElementById("copy");
+let draft=null;
+const skuPattern=/^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]{1,85}$/;
+const selectedSkus=[...new Set(new URLSearchParams(location.search).getAll("sku").filter(s=>skuPattern.test(s)))].slice(0,44);
+if(selectedSkus.length){
+ form.elements.sku.value=selectedSkus.join(", ");
+ form.elements.category.value="Product customization";
+ form.elements.title.value="Product customization / quotation request";
+ form.elements.requirements.value=["Selected catalogue SKUs:",...selectedSkus,"","Requested changes and deliverables:"].join(String.fromCharCode(10));
+}
+form.addEventListener("input",()=>{draft=null;download.disabled=true;copy.disabled=true;status.textContent=""});
+form.addEventListener("submit",event=>{
+ event.preventDefault();
+ const data=new FormData(form);
+ const id="REQ-"+(crypto.randomUUID?crypto.randomUUID().slice(0,12):Date.now().toString(36)).toUpperCase();
+ const fields=[["Name","name"],["Reply email","email"],["Category","category"],["Engineering level","level"],["Related catalogue SKU","sku"],["Project title","title"],["Desired timeframe","deadline"],["Requirements and deliverables","requirements"],["Reference link","reference"]];
+ const body=["ARAZVERA custom engineering enquiry","Client reference: "+id,"",...fields.map(([label,key])=>label+": "+String(data.get(key)||"").trim()),"","Please reply by email with any clarifying questions and a written USD proposal.","This is an enquiry only, not an order, contract or payment."].join(String.fromCharCode(10));
+ draft={id,body};download.disabled=false;copy.disabled=false;
+ status.textContent="Draft "+id+" prepared. Review it in your email application and press Send. A draft is not yet a submitted request.";
+ location.href="mailto:contact.arazvera@gmail.com?subject="+encodeURIComponent("Custom engineering enquiry "+id)+"&body="+encodeURIComponent(body);
+});
+download.addEventListener("click",()=>{
+ if(!draft)return;
+ const url=URL.createObjectURL(new Blob([draft.body],{type:"text/plain;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download=draft.id+".txt";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+copy.addEventListener("click",async()=>{
+ if(!draft)return;
+ try{await navigator.clipboard.writeText(draft.body);status.textContent="Enquiry copied. Paste it into an email to contact.arazvera@gmail.com and send it."}
+ catch{status.textContent="Clipboard unavailable. Use Download enquiry copy instead."}
+});
+</script>
+</body>
+</html>
