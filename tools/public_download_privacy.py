@@ -12,7 +12,7 @@ REPORT = DOWNLOADS / "public-download-privacy-audit.json"
 
 LOCATION_RE = re.compile(r"(?i)\b(?:iran|iranian|tabriz|east\s+azerbaijan(?:\s+province)?|iran[- ]resident|iran[- ]based|resident\s+in\s+iran|based\s+in\s+iran)\b")
 PAYMENT_RE = re.compile(r"(?i)\b(?:USDT|Tether|TronLink)\b|\bTRON\s+(?:TRC20|network|wallet)\b|\bcrypto(?:currency)?\s+(?:payment|settlement|asset)\b")
-RATE_RE = re.compile(r"(?i)(?:\b(?:USD|US\$)\s*\$?\s*\d[\d,]*(?:\s*(?:-|–|—|to)\s*\$?\d[\d,]*)?\s*(?:/\s*h|per\s+hour|hourly)\b|\$\s?\d[\d,]*(?:\s*(?:-|–|—|to)\s*\$?\d[\d,]*)?\s*(?:/\s*h|per\s+hour|hourly)\b|\bUSD\s*\$?\s*\d[\d,]*\s*(?:-|–|—|to)\s*\$?\d[\d,]*\b|\$\s?\d[\d,]*\s*(?:-|–|—|to)\s*\$?\d[\d,]*\b")
+RATE_RE = re.compile(r"(?i)(?:\bUSD\s*\$?\s*\d[\d,]*(?:\s*(?:-|–|—|to)\s*\$?\d[\d,]*)?(?:\s*(?:/\s*h|per\s+hour|hourly))?|\$\s?\d[\d,]*(?:\s*(?:-|–|—|to)\s*\$?\d[\d,]*)?(?:\s*(?:/\s*h|per\s+hour|hourly))?)")
 def has_sensitive(s):
     return bool(LOCATION_RE.search(s) or PAYMENT_RE.search(s) or RATE_RE.search(s))
 def replacement(s):
