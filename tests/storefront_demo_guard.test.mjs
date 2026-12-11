@@ -52,7 +52,7 @@ test("quote list is local, SKU-specific and never creates checkout",()=>{
  assert.ok(js.includes("Complete quote request"));
  assert.ok(js.includes("location.assign(freelanceHref(items))"));
  assert.equal(js.includes("mailto:contact.arazvera@gmail.com"),false);
- assert.ok(js.includes("not an order or payment"));
+ assert.ok(js.includes("No order is created and no payment is collected here"));
  assert.ok(js.includes("arazvera.quoteList.v1"));
  assert.ok(js.includes("Complete project brief"));
  for(const term of ["onrender.com","ACCOUNT_URL","OFFER_URL","buildCheckoutUrl","resolveCartAction","checkout_available","Continue to secure account checkout","api/charge","payment_intent"])assert.equal(js.toLowerCase().includes(term.toLowerCase()),false,term);
