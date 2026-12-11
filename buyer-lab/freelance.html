@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1016">
-<meta name="description" content="Request custom software engineering from ARAZVERA TECHNOLOGIES. Submit a written project brief and receive a scoped USD proposal.">
+<meta name="description" content="Seven ARAZVERA engineering levels with transparent USD pricing and a 50% 30-day opening offer.">
 <meta property="og:title" content="Custom Engineering Enquiry | ARAZVERA TECHNOLOGIES">
 <meta property="og:description" content="Seven engineering scope levels, clear deliverables and written project proposals.">
 <link rel="icon" href="../assets/favicon-64.png">
@@ -26,6 +26,15 @@ h2{font-size:24px;margin:0 0 12px}h3{font-size:17px;margin:8px 0}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
 .level{border:1px solid #354653;background:#101923;border-radius:9px;padding:15px}
 .level p{color:#b7c5ce;font-size:13px;margin:7px 0 0}
+.levelPricing{margin-top:14px;padding-top:12px;border-top:1px solid #3c4a55}
+.regularLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#cbd4dc;font-size:12px}
+.regularLine del{color:#e1e6ed;text-decoration-color:#e98f8f;text-decoration-thickness:2px;font-weight:800;opacity:1}
+.saleLine{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:5px}
+.salePrice{color:#f1c66f;font-size:21px;font-weight:900;line-height:1.25}
+.saleUnit{color:#d7e0e7;font-size:12px;font-weight:650}
+.saleBadge{display:inline-flex;align-items:center;padding:3px 7px;background:#8e3030;border:1px solid #d77a7a;border-radius:4px;color:#fff;font-size:10px;font-weight:900}
+.pricingNote{margin-top:16px;padding:13px 15px;border-left:3px solid #d9b978;background:#1a222b;color:#d3dce3;font-size:13px}
+.pricingNote strong{color:#f1c66f}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .step{border-top:1px solid #927b50;padding-top:12px}.step b{color:#e6c27f}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -57,14 +66,57 @@ footer{border-top:1px solid #35424c;margin-top:50px;padding:25px 0;color:#9eabb4
 <h2>Seven engineering scope levels</h2>
 <p class="note">Levels describe the expected complexity and scope of work. They are internal service categories, not third-party certifications, guaranteed delivery packages or published prices.</p>
 <div class="levels">
-<article class="level"><h3>L1 &middot; Starter implementation</h3><p>Small endpoints, workflow starters and text-assistant integration.</p></article>
-<article class="level"><h3>L2 &middot; Application engineering</h3><p>APIs, automation, reporting, data pipelines and secure integration.</p></article>
-<article class="level"><h3>L3 &middot; Specialist engineering</h3><p>Recovery, transaction reliability, change-data capture and migration.</p></article>
-<article class="level"><h3>L4 &middot; Platform &amp; resilience</h3><p>GitOps, observability, disaster recovery and delivery controls.</p></article>
-<article class="level"><h3>L5 &middot; Agent governance</h3><p>Policy, evidence, model evaluation, budgets and security boundaries.</p></article>
-<article class="level"><h3>L6 &middot; Enterprise evidence workflows</h3><p>Supplier data, ICT records and regulatory evidence readiness.</p></article>
-<article class="level"><h3>L7 &middot; Advanced system engineering</h3><p>Supplier evidence networks, agent security and recovery orchestration.</p></article>
+<article class="level" data-level-price="L1">
+ <h3>L1 &middot; Starter implementation</h3><p>Small endpoints, workflow starters and text-assistant integration.</p>
+ <div class="levelPricing" aria-label="L1 regular and launch pricing">
+  <div class="regularLine"><span>Regular price</span><del>$30–$90 / hour</del></div>
+  <div class="saleLine"><strong class="salePrice">$15–$45</strong><span class="saleUnit">/ hour</span><span class="saleBadge">50% OFF</span></div>
+ </div>
+</article>
+<article class="level" data-level-price="L2">
+ <h3>L2 &middot; Application engineering</h3><p>APIs, automation, reporting, data pipelines and secure integration.</p>
+ <div class="levelPricing" aria-label="L2 regular and launch pricing">
+  <div class="regularLine"><span>Regular price</span><del>$100+ / hour</del></div>
+  <div class="saleLine"><strong class="salePrice">$50+</strong><span class="saleUnit">/ hour</span><span class="saleBadge">50% OFF</span></div>
+ </div>
+</article>
+<article class="level" data-level-price="L3">
+ <h3>L3 &middot; Specialist engineering</h3><p>Recovery, transaction reliability, change-data capture and migration.</p>
+ <div class="levelPricing" aria-label="L3 regular and launch pricing">
+  <div class="regularLine"><span>Regular price</span><del>$125–$175 / hour</del></div>
+  <div class="saleLine"><strong class="salePrice">$62.50–$87.50</strong><span class="saleUnit">/ hour</span><span class="saleBadge">50% OFF</span></div>
+ </div>
+</article>
+<article class="level" data-level-price="L4">
+ <h3>L4 &middot; Platform & resilience</h3><p>GitOps, observability, disaster recovery and delivery controls.</p>
+ <div class="levelPricing" aria-label="L4 regular and launch pricing">
+  <div class="regularLine"><span>Regular price</span><del>$150–$200 / hour</del></div>
+  <div class="saleLine"><strong class="salePrice">$75–$100</strong><span class="saleUnit">/ hour</span><span class="saleBadge">50% OFF</span></div>
+ </div>
+</article>
+<article class="level" data-level-price="L5">
+ <h3>L5 &middot; Agent governance</h3><p>Policy, evidence, model evaluation, budgets and security boundaries.</p>
+ <div class="levelPricing" aria-label="L5 regular and launch pricing">
+  <div class="regularLine"><span>Regular price</span><del>$175–$250 / hour</del></div>
+  <div class="saleLine"><strong class="salePrice">$87.50–$125</strong><span class="saleUnit">/ hour</span><span class="saleBadge">50% OFF</span></div>
+ </div>
+</article>
+<article class="level" data-level-price="L6">
+ <h3>L6 &middot; Enterprise evidence workflows</h3><p>Supplier data, ICT records and regulatory evidence readiness.</p>
+ <div class="levelPricing" aria-label="L6 regular and launch pricing">
+  <div class="regularLine"><span>Regular price</span><del>$75,000–$150,000 / project</del></div>
+  <div class="saleLine"><strong class="salePrice">$37,500–$75,000</strong><span class="saleUnit">/ project</span><span class="saleBadge">50% OFF</span></div>
+ </div>
+</article>
+<article class="level" data-level-price="L7">
+ <h3>L7 &middot; Advanced system engineering</h3><p>Supplier evidence networks, agent security and recovery orchestration.</p>
+ <div class="levelPricing" aria-label="L7 regular and launch pricing">
+  <div class="regularLine"><span>Regular price</span><del>$100,000–$250,000 / project</del></div>
+  <div class="saleLine"><strong class="salePrice">$50,000–$125,000</strong><span class="saleUnit">/ project</span><span class="saleBadge">50% OFF</span></div>
+ </div>
+</article>
 </div>
+<p class="pricingNote"><strong>30-day opening offer:</strong> the launch price is 50% below the regular rate. L1–L5 are hourly guide rates; L6–L7 are project ranges. Final fixed pricing depends on scope, deliverables, integrations, acceptance criteria and customer infrastructure. The offer is not stackable with other discounts.</p>
 </section>
 <section class="panel">
 <h2>How an engagement works</h2>
