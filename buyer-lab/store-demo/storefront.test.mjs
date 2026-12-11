@@ -187,6 +187,7 @@ test("freelance and pilot pages offer clear email-based proposals without obsole
  assert.match(js,/50% launch-price preview/);
  assert.match(freelance,/30-day opening offer/);
  assert.match(freelance,/valid through 10 January 2027/);
+ assert.match(freelance,/30-day opening offer — valid through 10 January 2027/);
  for(const level of ["L1","L2","L3","L4","L5","L6","L7"]){
   assert.ok(freelance.includes('data-level-price="'+level+'"'),"missing "+level+" price");
  }
