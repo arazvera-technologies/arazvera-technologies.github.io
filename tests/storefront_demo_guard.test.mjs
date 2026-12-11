@@ -68,6 +68,12 @@ test("private source and seller credentials stay out of public catalogue",()=>{
  assert.equal(text.includes("github.com/arazvera-technologies/av-delivery-"),false);
 });
 
+test("how-to-enquire page explains the 50% preview and first-sale gate",()=>{
+ assert.ok(info.includes("50% launch-price preview"));
+ assert.ok(info.includes("30-day opening campaign starts only when the first approved release"));
+ assert.ok(info.includes("does not provide online checkout"));
+ assert.ok(info.includes("50% opening-offer guide rates"));
+});
 test("customer-facing pages do not send visitors to the retired account host or mention bank gateways",()=>{
  for(const page of [html,js,freelance,info,pilot]){
   assert.equal(page.toLowerCase().includes("onrender.com"),false);
