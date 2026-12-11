@@ -35,7 +35,7 @@ test('public catalogue is indexable, quote-only and has no misleading checkout c
  assert.match(html,/No account is required to enquire/);
  assert.match(html,/does not accept orders or funds/);
  assert.match(html,/0 sale-cleared releases/);
- assert.doesNotMatch(html,/onrender\.com|ACCOUNT REQUIRED|PAYMENT ACTIVATION PENDING|Sign in|Sign up|\\bUSDT\\b|\\bTRON\\b|bank payment|crypto\/usd rates|id="pay"/i);
+ assert.doesNotMatch(html,/onrender\.com|ACCOUNT REQUIRED|PAYMENT ACTIVATION PENDING|Sign in|Sign up|\bUSDT\b|\bTRON\b|bank payment|crypto\/usd rates|id="pay"/i);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);
  assert.doesNotMatch(html,/<iframe\b/i);
 });
