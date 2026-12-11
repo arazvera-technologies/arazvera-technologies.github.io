@@ -43,6 +43,7 @@ test('search and level filters work',async()=>{
   const s=d.getElementById('level');s.value=level;s.dispatchEvent(new dom.window.Event('change'));
   assert.equal(d.querySelectorAll('.item').length,count);
  }
+ const all=d.getElementById('level');all.value='all';all.dispatchEvent(new dom.window.Event('change'));
  const q=d.getElementById('query');q.value='reconciliation';q.dispatchEvent(new dom.window.Event('input'));
  assert.ok(d.querySelectorAll('.item').length>0&&d.querySelectorAll('.item').length<44);
  dom.window.close();
@@ -67,7 +68,7 @@ test('detail modal safely displays scope, readiness and a product-specific quota
  const hostile=JSON.parse(JSON.stringify(catalog)),product=hostile.products[0];product.title='<img src=x onerror=alert(1)>';
  const{dom,document:d}=await session(hostile);
  assert.equal(d.querySelector('.item img[onerror]'),null);
- [...d.querySelectorAll('.item button.detailLink')].find(b=>b.textContent.includes('View scope')).click();
+ d.getElementById(product.id).querySelector('button.detailLink').click();
  assert.equal(d.getElementById('detail').open,true);
  assert.equal(d.getElementById('dTitle').textContent,product.title);
  assert.match(d.getElementById('dReadiness').textContent,/not production or sale cleared/);
