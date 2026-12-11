@@ -33,7 +33,7 @@ The visitor must send the email draft from their own email application. The publ
 - No production order creation or automatic private source download.
 - No private source archive, credentials, wallet keys or internal repository paths.
 
-The public catalogue does not link to the previous hosted account service. Its only data request is the same-origin public metadata file ../catalog.json.
+The catalogue's only data request is the same-origin public metadata file ../catalog.json.
 
 ## Enquiry and commercial process
 
@@ -47,4 +47,4 @@ Never send funds based on this static catalogue or a public demonstration. Do no
 
 ## Hosting and privacy
 
-This is a static GitHub Pages presentation frontend. It does not expose the local-PC store, AFM, owner treasury, customer database or private source files. Keep private paid checkout and delivery on the separately secured local-PC store deployment; do not publish private source archives or secrets.
+This is a static GitHub Pages presentation frontend. It does not expose the local-PC store, AFM, owner treasury, customer database or private source files. Keep paid checkout and delivery on the separately secured private store environment; do not publish private source archives or secrets.
