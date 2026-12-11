@@ -40,6 +40,15 @@ test("44 unique public metadata entries remain distinct from sale-cleared produc
  assert.ok(official.every(p=>p.evidenceSnapshot==="2026-11-18"));
 });
 
+test("all 44 product prices are positive and launch prices are exactly half of regular prices",()=>{
+ assert.equal(official.length,44);
+ for(const product of official){
+  assert.ok(Number.isFinite(product.regularPriceUsd)&&product.regularPriceUsd>0,product.id);
+  assert.equal(product.launchDiscountPercent,50,product.id);
+  assert.equal(product.launchPriceUsd,Math.round(product.regularPriceUsd*50)/100,product.id);
+  assert.equal(product.priceModel,"one_time_source_code_license",product.id);
+ }
+});
 test("public catalogue contains no obsolete account, Render, bank or crypto checkout messaging",()=>{
  for(const text of [html,code,css]){
   assert.doesNotMatch(text,/onrender\.com|ACCOUNT_URL|OFFER_URL|Bank payment|bank payment integration|USDT|TRON TRC-20|Sign in|Sign up|secure account checkout|checkout_available/i);
@@ -48,7 +57,10 @@ test("public catalogue contains no obsolete account, Render, bank or crypto chec
  assert.match(html,/WRITTEN PROPOSALS/);
  assert.match(html,/no account required/i);
  assert.doesNotMatch(html,/id="pay"/i);
- assert.doesNotMatch(css,/planned-price|planned-launch|opening-planned/);
+ assert.match(css,/\.priceOriginal/);
+ assert.match(css,/text-decoration-color:#e98f8f/);
+ assert.match(css,/\.priceCurrent/);
+ assert.match(css,/\.discountBadge/);
 });
 
 test("catalogue loads only the static catalogue file and renders 44 entries",async()=>{
@@ -56,6 +68,9 @@ test("catalogue loads only the static catalogue file and renders 44 entries",asy
  assert.deepEqual(calls,["../catalog.json"]);
  assert.equal(d.getElementById("grid").children.length,44);
  assert.equal(d.getElementById("count").textContent,"44");
+ assert.equal(d.querySelectorAll(".priceOriginal").length,44);
+ assert.equal(d.querySelectorAll(".priceCurrent").length,44);
+ assert.equal(d.querySelectorAll(".discountBadge").length,44);
  assert.equal(d.querySelectorAll(".productArtwork").length,44);
  for(const img of d.querySelectorAll(".productArtwork")){
   assert.ok(img.alt);
@@ -139,7 +154,9 @@ test("detail modal uses safe text and links only to related public proof and a w
   assert.equal(quoteUrl.pathname,"/buyer-lab/freelance.html");
   assert.equal(quoteUrl.hash,"#brief");
   assert.ok(quoteUrl.searchParams.getAll("sku").includes(id));
- assert.match(d.getElementById("dLivePrice").textContent,/Written USD quotation required/);
+ assert.ok(d.getElementById("dLivePrice").querySelector(".priceOriginal"));
+ assert.ok(d.getElementById("dLivePrice").querySelector(".priceCurrent"));
+ assert.match(d.getElementById("dLivePrice").textContent,/direct checkout is not yet enabled/i);
  click(d,"hideDetail");assert.equal(d.getElementById("detail").open,false);
  dom.window.close();
 });
@@ -167,6 +184,11 @@ test("freelance and pilot pages offer clear email-based proposals without obsole
   assert.doesNotMatch(pilot,/<\/a>><a/);
  assert.match(pilot,/href="\/buyer-lab\/freelance\.html\?category=Data%20engineering&amp;level=L2/);
  assert.match(freelance,/const allowedCategories=new Set/);
+ assert.match(freelance,/30-day opening offer/);
+ for(const level of ["L1","L2","L3","L4","L5","L6","L7"]){
+  assert.ok(freelance.includes('data-level-price="'+level+'"'),"missing "+level+" price");
+ }
+ assert.equal((freelance.match(/50% OFF/g)||[]).length,7);
  assert.match(freelance,/requestedRequirements\.slice\(0,1800\)/);
 });
 test('public JavaScript makes no account, payment or external-offer requests',async()=>{const{dom,calls}=await session();assert.deepEqual(calls,['../catalog.json']);assert.doesNotMatch(code,/https?:\/\//);dom.window.close()});

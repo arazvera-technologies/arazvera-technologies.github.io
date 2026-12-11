@@ -12,7 +12,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 198,
+      "launchPriceUsd": 99,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-API-INTEGRATION-STARTER-001",
@@ -24,7 +29,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 138,
+      "launchPriceUsd": 69,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-BACKEND-HARDENING-001",
@@ -36,7 +46,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 198,
+      "launchPriceUsd": 99,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-CONSENT-LEAD-ROUTING-001",
@@ -48,7 +63,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 118,
+      "launchPriceUsd": 59,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-CRM-ERP-CONNECTORS-001",
@@ -60,7 +80,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 238,
+      "launchPriceUsd": 119,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-DATA-RECONCILIATION-LAB-001",
@@ -72,7 +97,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 98,
+      "launchPriceUsd": 49,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-DOCKER-DELIVERY-TOOLKIT-001",
@@ -84,7 +114,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 118,
+      "launchPriceUsd": 59,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-DOCUMENT-REPORTING-001",
@@ -96,7 +131,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 138,
+      "launchPriceUsd": 69,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-INCIDENT-RECOVERY-001",
@@ -108,7 +148,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 198,
+      "launchPriceUsd": 99,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-INTERNAL-REPORTING-001",
@@ -120,7 +165,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 138,
+      "launchPriceUsd": 69,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-IOT-EVENT-GATEWAY-001",
@@ -132,7 +182,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 218,
+      "launchPriceUsd": 109,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-MULTI-TENANT-API-PLATFORM-001",
@@ -144,7 +199,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 348,
+      "launchPriceUsd": 174,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-N8N-WORKFLOW-AUDIT-001",
@@ -156,7 +216,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 118,
+      "launchPriceUsd": 59,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-NOTIFICATION-OUTBOX-001",
@@ -168,7 +233,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 138,
+      "launchPriceUsd": 69,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-OIDC-JWKS-BOUNDARY-001",
@@ -180,7 +250,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 198,
+      "launchPriceUsd": 99,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-OPERATIONS-MONITORING-001",
@@ -192,7 +267,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 138,
+      "launchPriceUsd": 69,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-OPERATOR-REVIEW-001",
@@ -204,7 +284,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 118,
+      "launchPriceUsd": 59,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-POSTGRESQL-TENANT-BACKEND-001",
@@ -216,7 +301,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 298,
+      "launchPriceUsd": 149,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-PRIVATE-RETRIEVAL-LAB-001",
@@ -228,7 +318,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 198,
+      "launchPriceUsd": 99,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-PROVIDER-NEUTRAL-AI-001",
@@ -240,7 +335,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 238,
+      "launchPriceUsd": 119,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-RELIABLE-LEAD-AUTOMATION-001",
@@ -252,7 +352,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 138,
+      "launchPriceUsd": 69,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-RESILIENT-WEBHOOK-PIPELINE-001",
@@ -264,7 +369,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 198,
+      "launchPriceUsd": 99,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-SCAFFOLD-VERIFIER-001",
@@ -276,7 +386,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 78,
+      "launchPriceUsd": 39,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-SCHEDULED-ETL-001",
@@ -288,7 +403,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 158,
+      "launchPriceUsd": 79,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L2-SECURE-AI-INTAKE-ASSISTANT-001",
@@ -300,7 +420,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 298,
+      "launchPriceUsd": 149,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-B2B-INTEGRATION-HUB-001",
@@ -312,7 +437,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 448,
+      "launchPriceUsd": 224,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-DATA-QUALITY-ETL-001",
@@ -324,7 +454,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 298,
+      "launchPriceUsd": 149,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-OUTBOX-RECOVERY-001",
@@ -336,7 +471,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 248,
+      "launchPriceUsd": 124,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-POSTGRES-CDC-RECON-001",
@@ -348,7 +488,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 398,
+      "launchPriceUsd": 199,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-RELEASE-SLO-001",
@@ -360,7 +505,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 298,
+      "launchPriceUsd": 149,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-SAGA-COMPENSATION-001",
@@ -372,7 +522,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 348,
+      "launchPriceUsd": 174,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-TENANT-RECOVERY-001",
@@ -384,7 +539,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 398,
+      "launchPriceUsd": 199,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L3-ZERO-DOWNTIME-MIGRATION-001",
@@ -396,7 +556,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 448,
+      "launchPriceUsd": 224,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L4-DEVELOPER-PLATFORM-001",
@@ -408,7 +573,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 698,
+      "launchPriceUsd": 349,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L4-K8S-GITOPS-001",
@@ -420,7 +590,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 498,
+      "launchPriceUsd": 249,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L4-OTEL-SLO-OPERATIONS-001",
@@ -432,7 +607,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 448,
+      "launchPriceUsd": 224,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L4-POSTGRES-PITR-DR-001",
@@ -444,7 +624,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 498,
+      "launchPriceUsd": 249,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L4-RESILIENCE-LAB-001",
@@ -456,7 +641,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 398,
+      "launchPriceUsd": 199,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L4-SOFTWARE-SUPPLY-CHAIN-001",
@@ -468,7 +658,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 598,
+      "launchPriceUsd": 299,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-BUNDLE-OFFLINE-OPS-001",
@@ -480,7 +675,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 398,
+      "launchPriceUsd": 199,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-BUNDLE-TENANT-RLS-001",
@@ -492,7 +692,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 498,
+      "launchPriceUsd": 249,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-BUNDLE-WEBHOOK-API-001",
@@ -504,7 +709,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 298,
+      "launchPriceUsd": 149,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-BUNDLE-WEBHOOK-APPROVAL-RECOVERY-001",
@@ -516,7 +726,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 398,
+      "launchPriceUsd": 199,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-BUNDLE-WEBHOOK-REVIEW-001",
@@ -528,7 +743,12 @@
       "readiness": "Enquiry only; internal technical/laboratory evidence recorded; commercial/IP licensing review required; not production or sale cleared.",
       "proofRelation": "related illustration, not the private module",
       "bank": "historical-44",
-      "evidenceSnapshot": "2026-11-18"
+      "evidenceSnapshot": "2026-11-18",
+      "regularPriceUsd": 348,
+      "launchPriceUsd": 174,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     },
     {
       "id": "ARAZVERA-L1-FASTAPI-KIT",

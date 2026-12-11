@@ -68,6 +68,12 @@ test("private source and seller credentials stay out of public catalogue",()=>{
  assert.equal(text.includes("github.com/arazvera-technologies/av-delivery-"),false);
 });
 
+test("how-to-enquire page explains the 50% preview and first-sale gate",()=>{
+ assert.ok(info.includes("50% launch-price preview"));
+ assert.ok(info.includes("30-day opening campaign starts only when the first approved release"));
+ assert.ok(info.includes("does not provide online checkout"));
+ assert.ok(info.includes("50% opening-offer guide rates"));
+});
 test("customer-facing pages do not send visitors to the retired account host or mention bank gateways",()=>{
  for(const page of [html,js,freelance,info,pilot]){
   assert.equal(page.toLowerCase().includes("onrender.com"),false);
@@ -93,12 +99,23 @@ test("public client-facing pages keep provider location private and retain eligi
  assert.ok(publicCopy.includes("lawful settlement requirements"));
 });
 
-test("freelance services provide a guest email enquiry without publishing fixed prices",()=>{
+test("freelance services provide a guest email enquiry and transparent seven-level launch prices",()=>{
  assert.ok(freelance.includes("No account, phone call or online payment is required"));
  assert.ok(freelance.includes("this public form does not create a server-side ticket"));
  assert.ok(freelance.includes("contact.arazvera@gmail.com"));
  assert.ok(freelance.includes("Seven engineering scope levels"));
- for(const term of ["USD 30-90 / hour","USD 100 / hour","USD 75,000-150,000"])assert.equal(freelance.includes(term),false,term);
+ const expectedPrices=[
+  ["L1","$30–$90","$15–$45"],["L2","$100+","$50+"],
+  ["L3","$125–$175","$62.50–$87.50"],["L4","$150–$200","$75–$100"],
+  ["L5","$175–$250","$87.50–$125"],["L6","$75,000–$150,000","$37,500–$75,000"],
+  ["L7","$100,000–$250,000","$50,000–$125,000"]
+ ];
+ for(const [level,regular,sale] of expectedPrices){
+  const card=freelance.slice(freelance.indexOf('data-level-price="'+level+'"'));
+  assert.ok(card.includes(regular),level+" regular");
+  assert.ok(card.includes(sale),level+" sale");
+ }
+ assert.ok(freelance.includes("30-day opening offer"));
  assert.ok(freelance.includes("written USD proposal"));
 });
 

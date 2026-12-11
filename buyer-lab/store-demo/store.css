@@ -22,3 +22,13 @@
 
 
 .commercial-note{padding:12px 0 22px}.commercial-note p{max-width:1000px}
+
+/* High-contrast original and 50% launch prices. */
+.price{min-width:0}.priceCompare{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.priceOriginal{display:inline-block!important;color:#dfe5ec!important;opacity:1!important;text-decoration-line:line-through;text-decoration-color:#e98f8f;text-decoration-thickness:2px;font-size:14px;font-weight:750;line-height:1.25}
+.discountBadge{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:4px;background:#8e3030;border:1px solid #d77a7a;color:#fff!important;font-size:10px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.priceCurrent{display:block!important;color:#f1c66f!important;font-size:29px!important;font-weight:950!important;line-height:1.12;margin:3px 0}
+.priceNote{display:block!important;color:#c2cbd4!important;font-size:10px!important;line-height:1.35}
+.quotePrice{display:block!important;color:#f1d08b!important;font-size:11px!important;font-weight:750;line-height:1.4;margin-top:3px}
+.priceAvailability{display:block;color:#e0bb83;font-size:11px;margin-top:8px}
+#dLivePrice .priceOriginal{margin-right:8px}#dLivePrice .priceCurrent{display:inline-block!important;vertical-align:middle;margin:5px 8px 5px 0}#dLivePrice .priceNote{margin-top:3px}

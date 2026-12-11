@@ -98,6 +98,18 @@ function freelanceHref(items){
  return url.href;
 }
 function setState(message){$("message").textContent=message;}
+function formatUsd(value){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:0,maximumFractionDigits:2}).format(value);}
+function hasPrice(product){const regular=Number(product?.regularPriceUsd),sale=Number(product?.launchPriceUsd);return Number.isFinite(regular)&&Number.isFinite(sale)&&regular>0&&sale===Math.round(regular*50)/100&&product.launchDiscountPercent===50;}
+function appendPrice(parent,product){
+ if(!hasPrice(product)){parent.append(el("strong","","Written quotation"),el("small","","USD price confirmed after scope review"));return false;}
+ parent.append(el("del","priceOriginal",formatUsd(product.regularPriceUsd)));
+ parent.append(el("span","discountBadge","50% OFF"));
+ parent.append(el("strong","priceCurrent",formatUsd(product.launchPriceUsd)));
+ parent.append(el("small","priceNote","30-day launch offer · one-time source-code licence"));
+ return true;
+}
+function priceBlock(product){const block=el("div","price");appendPrice(block,product);return block;}
+function appendQuotePrice(parent,product){if(hasPrice(product))parent.append(el("small","quotePrice",formatUsd(product.launchPriceUsd)+" launch · "+formatUsd(product.regularPriceUsd)+" regular"));else parent.append(el("small","","Written USD quotation required"));}
 function draw(){
  const term=$("query").value.toLowerCase().trim();
  const level=$("level").value,sort=$("sort").value;
@@ -108,7 +120,7 @@ function draw(){
  if(sort==="alpha")visible.sort((a,b)=>a.title.localeCompare(b.title));
  else visible.sort((a,b)=>(featuredIds.indexOf(a.id)===-1?99:featuredIds.indexOf(a.id))-(featuredIds.indexOf(b.id)===-1?99:featuredIds.indexOf(b.id))||a.title.localeCompare(b.title));
  $("count").textContent=String(visible.length);
- if(visible.length)setState(visible.length+" of "+products.length+" catalogue entries - request a written USD quotation for scope and pricing.");
+ if(visible.length)setState(visible.length+" of "+products.length+" catalogue entries · USD launch pricing preview shown; checkout remains limited to approved releases.");
  else setState("No matching foundations. Try a different search.");
  const grid=$("grid");grid.replaceChildren();
  for(const product of visible){
@@ -127,9 +139,7 @@ function draw(){
   item.append(el("p","sku",product.id));
   item.append(el("p","evidence",product.evidence));
   item.append(el("p","readiness",product.readiness||"Readiness and sale eligibility are confirmed during written scope review."));
-  const bottom=el("div","itemBottom"),price=el("div","price");
-  price.append(el("strong","","Written quotation"));
-  price.append(el("small","","USD price confirmed after scope review"));
+  const bottom=el("div","itemBottom"),price=priceBlock(product);
   const add=el("button","buy"+(selected.has(product.id)?" active":""),selected.has(product.id)?"In quote list":"+ Add to quote list");
   add.type="button";add.addEventListener("click",()=>toggle(product.id));
   bottom.append(price,add);item.append(bottom);
@@ -167,7 +177,7 @@ function drawQuoteList(){
   const line=el("div","cartLine"),left=el("div","");
   left.append(el("b","",product.title));
   left.append(el("small","",product.level+" "+product.id));
-  left.append(el("small","","Written USD quotation required"));
+  appendQuotePrice(left,product);
   const remove=el("button","remove","Remove");
   remove.type="button";remove.addEventListener("click",()=>toggle(product.id));
   line.append(left,remove);root.append(line);
@@ -200,7 +210,7 @@ function details(id){
  $("dLevel").textContent=product.level;$("dTitle").textContent=product.title;
  $("dId").textContent=product.id;$("dEvidence").textContent=product.evidence;
  $("dReadiness").textContent=product.readiness||"Readiness and sale eligibility are confirmed during written scope review.";
- $("dLivePrice").textContent="Written USD quotation required after scope and licensing review.";
+ const livePrice=$("dLivePrice");livePrice.replaceChildren();appendPrice(livePrice,product);livePrice.append(el("small","priceAvailability","Price preview only; direct checkout is not yet enabled for this SKU."));
  const url=typeof product.proofUrl==="string"?product.proofUrl:"";
  let safe=false;try{const proof=new URL(url);safe=proof.protocol==="https:"&&((proof.hostname==="github.com"&&proof.pathname.startsWith("/arazvera-technologies/"))||proof.hostname==="arazvera-technologies.github.io")}catch{}
  $("dProof").hidden=!safe;if(safe)$("dProof").href=url;
@@ -228,6 +238,7 @@ window.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("drawer").c
   if(!Array.isArray(data.products))throw new Error("Invalid public catalogue");
   products=data.products.filter(clean);
   if(products.length!==44||new Set(products.map(p=>p.id)).size!==44)throw new Error("Expected 44 unique public metadata entries; got "+products.length);
+  if(!products.every(hasPrice))throw new Error("Every historical product must have a valid regular price and exact 50% launch preview.");
   const saved=new Set(savedIds());
   for(const product of products)if(saved.has(product.id))selected.set(product.id,product);
   rememberQuoteList();draw();drawQuoteList();
