@@ -62,7 +62,7 @@ let products=[],selected=new Map(),detailId="";
 const CART_KEY="arazvera.quote-list.v1";
 function readSelection(){
  try{
-  const ids=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+  const ids=JSON.parse(localStorage.getItem(CART_KEY)||localStorage.getItem("arazvera.cart.v1")||"[]");
   return new Set(Array.isArray(ids)?ids.filter(id=>typeof id==="string").slice(0,44):[]);
  }catch{return new Set();}
 }
