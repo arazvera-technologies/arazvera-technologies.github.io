@@ -18,12 +18,12 @@ Technical evidence is not the same as source ownership, commercial licensing, pr
 ## What customers can do
 
 - Browse 44 public-safe entries; search by title, SKU or evidence; filter by level; inspect product scope and related public proof.
-- Add entries to a local quote list. The list persists in the same browser and can prepare a product-specific email draft containing the selected SKUs and titles.
+- Add entries to a local quote list. The list persists in the same browser and continues to the structured project enquiry form with selected SKUs prefilled. The visitor adds contact and scope details, then prepares an email draft to send from their own email application.
 - Request a custom engineering proposal using the seven-level project enquiry form.
 - Review the synthetic supplier-data/API pilot and request a written fixed-scope proposal.
 - Contact ARAZVERA directly at contact.arazvera@gmail.com.
 
-Email drafts are not submitted until the visitor sends them from their own email application. The public pages do not create server-side tickets.
+Email drafts are not submitted until the visitor sends them from their own email application. The static pages do not upload or store form contents and do not create server-side tickets.
 
 ## What is not active on this public site
 

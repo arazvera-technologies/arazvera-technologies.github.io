@@ -83,12 +83,13 @@ footer{border-top:1px solid #35424c;margin-top:50px;padding:25px 0;color:#9eabb4
 <label>Reply email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
 <label>Project category<select name="category" required><option>Automation / AI</option><option>Backend / API integration</option><option>Data engineering</option><option>Security / reliability</option><option>Product customization</option><option>Other</option></select></label>
 <label>Engineering level<select name="level"><option value="Not sure">Not sure - recommend a level</option><option value="L1">L1 &middot; Starter implementation</option><option value="L2">L2 &middot; Application engineering</option><option value="L3">L3 &middot; Specialist engineering</option><option value="L4">L4 &middot; Platform &amp; resilience</option><option value="L5">L5 &middot; Agent governance</option><option value="L6">L6 &middot; Enterprise evidence workflows</option><option value="L7">L7 &middot; Advanced system engineering</option></select></label>
-<label>Related catalogue SKU (optional)<input name="sku" maxlength="120" placeholder="Paste a SKU from the catalogue"></label>
+<label class="wide">Selected catalogue SKUs (optional)<textarea name="sku" rows="3" maxlength="1800" placeholder="Selected catalogue SKUs will appear here. You can edit the selection."></textarea></label>
 <label>Project title<input name="title" required maxlength="120"></label>
 <label>Desired timeframe (optional)<input name="deadline" maxlength="80" placeholder="e.g. 3 to 4 weeks"></label>
 <label>Non-sensitive reference link (optional)<input name="reference" type="url" maxlength="300" placeholder="https://..."></label>
 <label class="wide">Problem, requirements and expected deliverables<textarea name="requirements" required minlength="10" maxlength="1800" placeholder="Describe the current problem, expected result, relevant technology and how success should be accepted."></textarea></label>
 <div class="wide note">Do not include passwords, API keys, private keys, confidential customer data or sensitive files. Attachments can be added separately in your email application after you review the draft.</div>
+ <div class="wide note">This static page does not upload or store the form contents. Your details remain in the page until you prepare the email; the enquiry is sent only if you choose Send in your own email application.</div>
 <div class="wide actions"><button type="submit">Prepare project enquiry email</button><button class="secondary" id="download" type="button" disabled>Download enquiry copy</button><button class="secondary" id="copy" type="button" disabled>Copy enquiry text</button></div>
 </form>
 <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -113,7 +114,7 @@ form.addEventListener("submit",event=>{
  event.preventDefault();
  const data=new FormData(form);
  const id="REQ-"+(crypto.randomUUID?crypto.randomUUID().slice(0,12):Date.now().toString(36)).toUpperCase();
- const fields=[["Name","name"],["Reply email","email"],["Category","category"],["Engineering level","level"],["Related catalogue SKU","sku"],["Project title","title"],["Desired timeframe","deadline"],["Requirements and deliverables","requirements"],["Reference link","reference"]];
+ const fields=[["Name","name"],["Reply email","email"],["Category","category"],["Engineering level","level"],["Related catalogue SKUs","sku"],["Project title","title"],["Desired timeframe","deadline"],["Requirements and deliverables","requirements"],["Reference link","reference"]];
  const body=["ARAZVERA custom engineering enquiry","Client reference: "+id,"",...fields.map(([label,key])=>label+": "+String(data.get(key)||"").trim()),"","Please reply by email with any clarifying questions and a written USD proposal.","This is an enquiry only, not an order, contract or payment."].join(String.fromCharCode(10));
  draft={id,body};download.disabled=false;copy.disabled=false;
  status.textContent="Draft "+id+" prepared. Review it in your email application and press Send. A draft is not yet a submitted request.";

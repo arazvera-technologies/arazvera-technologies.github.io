@@ -81,24 +81,26 @@ test("level filters and search operate on the full catalogue",async()=>{
  dom.window.close();
 });
 
-test("quote list selects products, persists locally and prepares a SKU-specific email",async()=>{
- const{document:d,dom}=await session();
- d.querySelector(".buy").click();
- assert.equal(d.getElementById("cartCount").textContent,"1");
- click(d,"openCart");
- assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");
- assert.equal(d.querySelectorAll("#cartItems .cartLine").length,1);
- assert.match(d.getElementById("continueCart").textContent,/Prepare quotation email/);
- const link=d.querySelector("#cartAlternatives .quoteLink");
- assert.ok(link);
- assert.match(link.getAttribute("href"),/^mailto:contact\.arazvera@gmail\.com/);
- const sku=official.find(product=>decodeURIComponent(link.getAttribute("href")).includes(product.id)).id;
- assert.ok(decodeURIComponent(link.getAttribute("href")).includes(sku));
- assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.quoteList.v1")),[sku]);
- assert.equal(dom.window.localStorage.getItem("arazvera.cart.v1"),null);
- d.querySelector("#cartItems .remove").click();
- assert.equal(d.getElementById("cartCount").textContent,"0");
- dom.window.close();
+test("quote list selects products, persists locally and routes to a structured project brief",async()=>{
+  const{document:d,dom}=await session();
+  d.querySelector(".buy").click();
+  assert.equal(d.getElementById("cartCount").textContent,"1");
+  click(d,"openCart");
+  assert.equal(d.getElementById("drawer").getAttribute("aria-hidden"),"false");
+  assert.equal(d.querySelectorAll("#cartItems .cartLine").length,1);
+  assert.match(d.getElementById("continueCart").textContent,/Complete project brief/);
+  const link=d.querySelector("#cartAlternatives .quoteLink");
+  assert.ok(link);
+  const linkUrl=new URL(link.href);
+  assert.equal(linkUrl.pathname,"/buyer-lab/freelance.html");
+  assert.equal(linkUrl.hash,"#brief");
+  const sku=linkUrl.searchParams.get("sku");
+  assert.ok(official.some(product=>product.id===sku));
+  assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("arazvera.quoteList.v1")),[sku]);
+  assert.equal(dom.window.localStorage.getItem("arazvera.cart.v1"),null);
+  d.querySelector("#cartItems .remove").click();
+  assert.equal(d.getElementById("cartCount").textContent,"0");
+  dom.window.close();
 });
 
 test("legacy saved cart migrates to the quote list without account handoff",async()=>{
@@ -133,7 +135,10 @@ test("detail modal uses safe text and links only to related public proof and a w
  assert.equal(d.getElementById("dTitle").textContent,product.title);
  assert.equal(d.getElementById("dId").textContent,id);
  assert.ok(/^https:\/\//.test(d.getElementById("dProof").href));
- assert.ok(decodeURIComponent(d.getElementById("dQuote").href).includes(id));
+ const quoteUrl=new URL(d.getElementById("dQuote").href);
+  assert.equal(quoteUrl.pathname,"/buyer-lab/freelance.html");
+  assert.equal(quoteUrl.hash,"#brief");
+  assert.ok(quoteUrl.searchParams.getAll("sku").includes(id));
  assert.match(d.getElementById("dLivePrice").textContent,/Written USD quotation required/);
  click(d,"hideDetail");assert.equal(d.getElementById("detail").open,false);
  dom.window.close();
@@ -155,6 +160,8 @@ test("freelance and pilot pages offer clear email-based proposals without obsole
  assert.match(freelance,/id="brief-form"/);
  assert.match(freelance,/contact\.arazvera@gmail\.com/);
  assert.match(freelance,/does not create a server-side ticket/i);
+ assert.match(freelance,/name="sku" rows="3" maxlength="1800"/);
+ assert.match(freelance,/does not upload or store the form contents/i);
  assert.match(info,/does not provide online checkout/i);
  assert.match(pilot,/Request a written quotation/);
 });

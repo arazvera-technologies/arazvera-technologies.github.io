@@ -48,11 +48,13 @@ test("public catalogue is canonical, indexable and clearly enquiry-only",()=>{
 });
 
 test("quote list is local, SKU-specific and never creates checkout",()=>{
- assert.ok(js.includes("mailto:contact.arazvera@gmail.com"));
- assert.ok(js.includes("Request a quote for selected items"));
- assert.ok(js.includes("not an order or payment"));
+ assert.ok(js.includes("freelanceHref(safeItems)"));
+ assert.ok(js.includes("Complete quote request"));
+ assert.ok(js.includes("location.assign(freelanceHref(items))"));
+ assert.equal(js.includes("mailto:contact.arazvera@gmail.com"),false);
+ assert.ok(js.includes("No order is created and no payment is collected here"));
  assert.ok(js.includes("arazvera.quoteList.v1"));
- assert.ok(js.includes("Prepare quotation email"));
+ assert.ok(js.includes("Complete project brief"));
  for(const term of ["onrender.com","ACCOUNT_URL","OFFER_URL","buildCheckoutUrl","resolveCartAction","checkout_available","Continue to secure account checkout","api/charge","payment_intent"])assert.equal(js.toLowerCase().includes(term.toLowerCase()),false,term);
  assert.ok(!js.includes(".innerHTML ="));
  assert.ok(html.includes('id="openCart"'));
@@ -74,6 +76,8 @@ test("customer-facing pages do not send visitors to the retired account host or 
  }
  assert.ok(freelance.includes('id="brief-form"'));
  assert.ok(freelance.includes("does not create a server-side ticket"));
+ assert.ok(freelance.includes("does not upload or store the form contents"));
+ assert.ok(freelance.includes('maxlength="1800"'));
  assert.ok(freelance.includes("Prepare project enquiry email"));
  assert.ok(info.includes("does not provide online checkout"));
  assert.ok(pilot.includes("Request a written quotation"));
