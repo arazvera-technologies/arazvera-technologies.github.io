@@ -184,7 +184,7 @@ test("freelance and pilot pages offer clear email-based proposals without obsole
   assert.doesNotMatch(pilot,/<\/a>><a/);
  assert.match(pilot,/href="\/buyer-lab\/freelance\.html\?category=Data%20engineering&amp;level=L2/);
  assert.match(freelance,/const allowedCategories=new Set/);
- assert.match(js,/50% launch-price preview/);
+ assert.match(code,/50% launch-price preview/);
  assert.match(freelance,/30-day opening offer/);
  assert.match(freelance,/valid through 10 January 2027/);
  assert.match(freelance,/30-day opening offer — valid through 10 January 2027/);
