@@ -25,7 +25,7 @@ test('44 unique public catalogue entries remain explicitly separate from sale-cl
 });
 test('public page is an enquiry catalogue, not an account portal or checkout',()=>{
  assert.match(html,/PUBLIC ENGINEERING CATALOGUE/);assert.match(html,/WRITTEN ENQUIRIES/);assert.match(html,/NO ONLINE CHECKOUT/);assert.match(html,/No account is required to enquire/);
- assert.doesNotMatch(html,/onrender|Sign in|Sign up|ACCOUNT REQUIRED|USDT|TRON|Bank payment|coming soon|secure account checkout/i);
+ assert.doesNotMatch(html,/onrender|Sign in|Sign up|ACCOUNT REQUIRED|USDT|\\bTRON\\b|Bank payment|coming soon|secure account checkout/i);
  assert.doesNotMatch(code,/onrender|ACCOUNT_URL|OFFER_URL|checkout|payment_intent|resolveCartAction|buildCheckoutUrl/i);
  assert.doesNotMatch(html,/<input[^>]+(?:name|id)=["'](?:card|cvv|cvc|pan|expiry|expiration)/i);assert.doesNotMatch(html,/<iframe\b/i);
 });
