@@ -80,7 +80,9 @@ test("customer-facing pages do not send visitors to the retired account host or 
  assert.ok(freelance.includes('maxlength="1800"'));
  assert.ok(freelance.includes("Prepare project enquiry email"));
  assert.ok(info.includes("does not provide online checkout"));
- assert.ok(pilot.includes("Request a written quotation"));\n assert.ok(pilot.includes("/buyer-lab/freelance.html?category=Data%20engineering&amp;level=L2"));\n assert.ok(freelance.includes("const allowedCategories=new Set"));
+ assert.ok(pilot.includes("Request a written quotation"));
+ assert.ok(pilot.includes("/buyer-lab/freelance.html?category=Data%20engineering&amp;level=L2"));
+ assert.ok(freelance.includes("const allowedCategories=new Set"));
 });
 
 test("public client-facing pages keep provider location private and retain eligibility safeguards",()=>{
