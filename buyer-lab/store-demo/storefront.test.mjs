@@ -184,7 +184,9 @@ test("freelance and pilot pages offer clear email-based proposals without obsole
   assert.doesNotMatch(pilot,/<\/a>><a/);
  assert.match(pilot,/href="\/buyer-lab\/freelance\.html\?category=Data%20engineering&amp;level=L2/);
  assert.match(freelance,/const allowedCategories=new Set/);
+ assert.match(js,/50% launch-price preview/);
  assert.match(freelance,/30-day opening offer/);
+ assert.match(freelance,/valid through 10 January 2027/);
  for(const level of ["L1","L2","L3","L4","L5","L6","L7"]){
   assert.ok(freelance.includes('data-level-price="'+level+'"'),"missing "+level+" price");
  }
