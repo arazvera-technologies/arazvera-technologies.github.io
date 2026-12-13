@@ -2,7 +2,7 @@
 
 The static public company and engineering portfolio website of ARAZVERA TECHNOLOGIES.
 
-Website: https://arazvera-technologies.github.io/
+Website: https://arazvera.com/
 
 ## Architecture
 - Dependency-free 3D visual rendered with native WebGL (with CSS fallback)
