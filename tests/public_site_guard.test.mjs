@@ -10,7 +10,7 @@ const base={
  'index.html':'<html lang="en"><head><title>Home</title></head><body><a href="/lab/">Lab</a></body></html>',
  'lab/index.html':'<html lang="en"><head><title>Lab</title></head><body><img src="../assets/logo.png"></body></html>',
  'assets/logo.png':'',
- 'sitemap.xml':'<urlset><loc>https://arazvera-technologies.github.io/</loc><loc>https://arazvera-technologies.github.io/lab/</loc></urlset>'
+ 'sitemap.xml':'<urlset><loc>https://arazvera.com/</loc><loc>https://arazvera.com/lab/</loc></urlset>'
 };
 function fixture(files,t){
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'arazvera-public-'));
@@ -33,7 +33,7 @@ test('broken download is rejected',t=>{
  assert.match(auditSite(fixture(files,t),{requireSalesMetadata:false}).errors.join('\n'),/missing\.pdf/);
 });
 test('duplicate sitemap entries and missing pages fail',t=>{
- const files={...base,'sitemap.xml':'<urlset><loc>https://arazvera-technologies.github.io/missing/</loc><loc>https://arazvera-technologies.github.io/missing/</loc></urlset>'};
+ const files={...base,'sitemap.xml':'<urlset><loc>https://arazvera.com/missing/</loc><loc>https://arazvera.com/missing/</loc></urlset>'};
  const errors=auditSite(fixture(files,t),{requireSalesMetadata:false}).errors.join('\n');
  assert.match(errors,/duplicate sitemap URL/);assert.match(errors,/sitemap missing page/);
 });
