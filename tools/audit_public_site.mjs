@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const ORIGIN = 'https://arazvera-technologies.github.io';
+const ORIGIN = 'https://arazvera.com';
 export const SALES_PAGES = [
   'index.html', 'buyer-lab/index.html',
   'buyer-lab/battery-data-pilot/index.html',
