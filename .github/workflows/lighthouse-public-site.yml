@@ -25,19 +25,19 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p lighthouse-output
-          npx --yes lighthouse@13.6.0 https://arazvera-technologies.github.io/ \
+          npx --yes lighthouse@13.6.0 https://arazvera.com/ \
             --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
             --output=json --output-path=lighthouse-output/home-mobile.json
       - name: Audit mobile buyer landing
         continue-on-error: true
         run: |
-          npx --yes lighthouse@13.6.0 https://arazvera-technologies.github.io/buyer-lab/battery-data-pilot/ \
+          npx --yes lighthouse@13.6.0 https://arazvera.com/buyer-lab/battery-data-pilot/ \
             --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
             --output=json --output-path=lighthouse-output/battery-mobile.json
       - name: Audit desktop homepage
         continue-on-error: true
         run: |
-          npx --yes lighthouse@13.6.0 https://arazvera-technologies.github.io/ \
+          npx --yes lighthouse@13.6.0 https://arazvera.com/ \
             --preset=desktop --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
             --output=json --output-path=lighthouse-output/home-desktop.json
       - name: Summarize performance and SEO scores
