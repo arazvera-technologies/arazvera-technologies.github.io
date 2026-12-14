@@ -2,7 +2,11 @@
 
 The static public company and engineering portfolio website of ARAZVERA TECHNOLOGIES.
 
-Website: https://arazvera-technologies.github.io/
+Primary company website: https://arazvera.com/
+
+Independent GitHub Pages mirror: https://arazvera-technologies.github.io/
+
+This repository remains hosted independently on GitHub Pages. It does not configure a custom domain or change DNS for either site.
 
 ## Architecture
 - Dependency-free 3D visual rendered with native WebGL (with CSS fallback)
