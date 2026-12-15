@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02",
+  "version": "2026-12-15",
   "scope": "public-safe index only; no private source and no guarantee of customer readiness",
   "products": [
     {
@@ -1013,6 +1013,22 @@
       "readiness": "customer-adaptable lab only; not production accepted",
       "proofRelation": "related public illustration",
       "bank": "L7-private"
+    },
+    {
+      "id": "ARAZVERA-L1-GUMROAD-AIRTABLE-SYNC-001",
+      "title": "AERON Gumroad–Airtable Sync — Level 1",
+      "level": "L1",
+      "demo": "workflow",
+      "evidence": "R32 customer archive v0.1.8 integrity has been verified against the product-specific checksum record; the archive and LICENSE.txt hashes match. Licensing, seller eligibility and final release approval remain separate gates.",
+      "readiness": "Enquiry only; the included customer licence remains proposed and inactive. Seller eligibility, third-party/service terms and final release approval must be verified before sale. Not approved for direct sale or production delivery.",
+      "proofRelation": "Private source is not exposed; public listing contains metadata only.",
+      "bank": "owner-declared-45",
+      "evidenceSnapshot": "2026-12-15",
+      "regularPriceUsd": 1800,
+      "launchPriceUsd": 900,
+      "launchDiscountPercent": 50,
+      "priceModel": "one_time_source_code_license",
+      "priceStatus": "proposed_launch_preview"
     }
   ],
   "families": [
@@ -1066,5 +1082,6 @@
     "approvedForDirectSale": 0,
     "approvedForProductionDelivery": 0
   },
-  "commercialStatus": "All 44 historical product families are enquiry-only. Commercial/IP licensing, product-specific scope and release approval are required before any order, payment or private download."
+  "commercialStatus": "All 45 public catalogue entries remain enquiry-only. The original 44 archive entries retain their historical technical/laboratory evidence snapshot; the additional Level 1 AERON Gumroad–Airtable Sync entry is owner-declared, with exact release, licensing, seller eligibility and delivery checks still pending. No entry is approved for direct sale or production delivery.",
+  "publicCatalogueEntries": 45
 }

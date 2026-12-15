@@ -29,7 +29,7 @@ test("44 public catalogue records are unique and not represented as production-c
  assert.ok(rows.every(p=>p.readiness.includes("not production or sale cleared")));
  assert.ok(rows.every(p=>p.evidenceSnapshot==="2026-11-18"));
  assert.ok(js.includes('fetch("../catalog.json"'));
- assert.ok(js.includes("products.length!==44"));
+ assert.ok(js.includes("products.length!==45"));
 });
 
 test("public catalogue is canonical, indexable and clearly enquiry-only",()=>{

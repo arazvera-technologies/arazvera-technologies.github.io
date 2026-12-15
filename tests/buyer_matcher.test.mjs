@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const catalog=JSON.parse(readFileSync(new URL('../buyer-lab/catalog.json',import.meta.url),'utf8')).products;
 
 test('catalog is source-safe and contains every internal tier',()=>{
- assert.equal(catalog.length,68);
+ assert.equal(catalog.length,69);
  assert.deepEqual([...new Set(catalog.map(p=>p.level))].sort(),['BUNDLE','L1','L2','L3','L4','L5','L6','L7'].sort());
  assert.ok(catalog.every(p=>!Object.keys(p).some(k=>/privatePath|zipPath|secret|token|repoAccess/i.test(k))));
 });
