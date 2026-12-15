@@ -240,7 +240,7 @@ window.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("drawer").c
   const data=await response.json();
   if(!Array.isArray(data.products))throw new Error("Invalid public catalogue");
   products=data.products.filter(clean);
-  if(products.length!==45||new Set(products.map(p=>p.id)).size!==44)throw new Error("Expected 44 unique public metadata entries; got "+products.length);
+  if(products.length!==45||new Set(products.map(p=>p.id)).size!==45)throw new Error("Expected 45 unique public metadata entries; got "+products.length);
   if(!products.every(hasPrice))throw new Error("Every historical product must have a valid regular price and exact 50% launch preview.");
   const saved=new Set(savedIds());
   for(const product of products)if(saved.has(product.id))selected.set(product.id,product);
