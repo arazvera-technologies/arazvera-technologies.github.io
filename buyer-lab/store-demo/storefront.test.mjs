@@ -40,6 +40,17 @@ test("44 unique public metadata entries remain distinct from sale-cleared produc
  assert.ok(official.every(p=>p.evidenceSnapshot==="2026-11-18"));
 });
 
+test("the 45th L1 product uses only its owner-authorized one-time price and opening preview",()=>{
+ const product=catalog.products.find(p=>p.id==="ARAZVERA-L1-GUMROAD-AIRTABLE-SYNC-001");
+ assert.ok(product);
+ assert.equal(product.regularPriceUsd,1800);
+ assert.equal(product.launchPriceUsd,900);
+ assert.equal(product.launchDiscountPercent,50);
+ assert.equal(product.priceModel,"one_time_source_code_license");
+ assert.equal(product.priceStatus,"proposed_launch_preview");
+ assert.match(product.readiness,/Enquiry only/);
+ assert.equal([product.regularPriceUsd,product.launchPriceUsd].includes(29),false);
+});
 test("all 44 product prices are positive and launch prices are exactly half of regular prices",()=>{
  assert.equal(official.length,44);
  for(const product of official){
