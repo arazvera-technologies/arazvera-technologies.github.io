@@ -63,14 +63,18 @@ test("public catalogue contains no obsolete account, Render, bank or crypto chec
  assert.match(css,/\.discountBadge/);
 });
 
-test("catalogue loads only the static catalogue file and renders 44 entries",async()=>{
+test("catalogue loads only the static catalogue file and renders 45 entries",async()=>{
  const{document:d,calls,dom}=await session();
  assert.deepEqual(calls,["../catalog.json"]);
- assert.equal(d.getElementById("grid").children.length,44);
- assert.equal(d.getElementById("count").textContent,"44");
- assert.equal(d.querySelectorAll(".priceOriginal").length,44);
- assert.equal(d.querySelectorAll(".priceCurrent").length,44);
- assert.equal(d.querySelectorAll(".discountBadge").length,44);
+ assert.equal(d.getElementById("grid").children.length,45);
+ assert.equal(d.getElementById("count").textContent,"45");
+ assert.equal(d.querySelectorAll(".priceOriginal").length,45);
+ assert.equal(d.querySelectorAll(".priceCurrent").length,45);
+ assert.equal(d.querySelectorAll(".discountBadge").length,45);
+ const l1=d.getElementById("ARAZVERA-L1-GUMROAD-AIRTABLE-SYNC-001");
+ assert.ok(l1);
+ assert.equal(l1.querySelector(".priceOriginal").textContent,"$1,800");
+ assert.equal(l1.querySelector(".priceCurrent").textContent,"$900");
  assert.equal(d.querySelectorAll(".productArtwork").length,44);
  for(const img of d.querySelectorAll(".productArtwork")){
   assert.ok(img.alt);
@@ -82,7 +86,7 @@ test("catalogue loads only the static catalogue file and renders 44 entries",asy
 
 test("level filters and search operate on the full catalogue",async()=>{
  const{document:d,dom}=await session();
- const counts={L2:25,L3:8,L4:6,BUNDLE:5};
+ const counts={L1:1,L2:25,L3:8,L4:6,BUNDLE:5};
  for(const[level,count]of Object.entries(counts)){
   const select=d.getElementById("level");select.value=level;
   select.dispatchEvent(new dom.window.Event("change"));
@@ -90,7 +94,7 @@ test("level filters and search operate on the full catalogue",async()=>{
  }
  const select=d.getElementById("level");select.value="all";select.dispatchEvent(new dom.window.Event("change"));
  const q=d.getElementById("query");q.value="reconciliation";q.dispatchEvent(new dom.window.Event("input"));
- assert.ok(d.getElementById("grid").children.length>0&&d.getElementById("grid").children.length<44);
+ assert.ok(d.getElementById("grid").children.length>0&&d.getElementById("grid").children.length<45);
  q.value="not-a-real-sku";q.dispatchEvent(new dom.window.Event("input"));
  assert.equal(d.getElementById("grid").children.length,0);
  dom.window.close();
