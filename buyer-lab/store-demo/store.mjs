@@ -67,7 +67,7 @@ function savedIds(){
  try{
   const raw=readStorage(QUOTE_KEY)||readStorage(LEGACY_CART_KEY)||"[]";
   const ids=JSON.parse(raw);
-  return Array.isArray(ids)?[...new Set(ids.filter(id=>typeof id==="string"))].slice(0,44):[];
+  return Array.isArray(ids)?[...new Set(ids.filter(id=>typeof id==="string"))].slice(0,45):[];
  }catch{return []}
 }
 function rememberQuoteList(){
@@ -81,12 +81,15 @@ function el(tag,cls,txt){
  return node;
 }
 function clean(product){
- return product && product.bank==="historical-44" &&
-  /^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]+$/.test(product.id) &&
+ const historical=product?.bank==="historical-44" &&
+  /^ARAZVERA-(L2|L3|L4|BUNDLE)-[A-Z0-9-]+$/.test(product.id);
+ const declaredL1=product?.bank==="owner-declared-45" &&
+  product.id==="ARAZVERA-L1-GUMROAD-AIRTABLE-SYNC-001" && product.level==="L1";
+ return product && (historical || declaredL1) &&
   typeof product.title==="string" && typeof product.evidence==="string";
 }
 function quoteLink(items,label){
- const safeItems=items.filter(clean).slice(0,44);
+ const safeItems=items.filter(clean).slice(0,45);
  const link=el("a","quoteLink",label||"Complete project brief");
  link.href=freelanceHref(safeItems);
  return link;
@@ -159,7 +162,7 @@ function draw(){
 function toggle(id){
  const product=products.find(item=>item.id===id);
  if(!product)return;
- if(selected.has(id))selected.delete(id);else if(selected.size<44)selected.set(id,product);
+ if(selected.has(id))selected.delete(id);else if(selected.size<45)selected.set(id,product);
  rememberQuoteList();draw();drawQuoteList();
 }
 function drawQuoteList(){
@@ -237,7 +240,7 @@ window.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("drawer").c
   const data=await response.json();
   if(!Array.isArray(data.products))throw new Error("Invalid public catalogue");
   products=data.products.filter(clean);
-  if(products.length!==44||new Set(products.map(p=>p.id)).size!==44)throw new Error("Expected 44 unique public metadata entries; got "+products.length);
+  if(products.length!==45||new Set(products.map(p=>p.id)).size!==44)throw new Error("Expected 44 unique public metadata entries; got "+products.length);
   if(!products.every(hasPrice))throw new Error("Every historical product must have a valid regular price and exact 50% launch preview.");
   const saved=new Set(savedIds());
   for(const product of products)if(saved.has(product.id))selected.set(product.id,product);
