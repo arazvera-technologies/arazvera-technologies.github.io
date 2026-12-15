@@ -1076,12 +1076,12 @@
     }
   ],
   "readinessSummary": {
-    "catalogueEntries": 45,
+    "catalogueEntries": 44,
     "internallyTechnicallyVerified": 42,
     "laboratoryEvidenceRecords": 2,
     "approvedForDirectSale": 0,
-    "approvedForProductionDelivery": 0,
-    "ownerDeclaredAdditionalEntries": 1
+    "approvedForProductionDelivery": 0
   },
-  "commercialStatus": "All 45 public catalogue entries remain enquiry-only. The original 44 archive entries retain their historical technical/laboratory evidence snapshot; the additional Level 1 AERON Gumroad–Airtable Sync entry is owner-declared, with exact release, licensing, seller eligibility and delivery checks still pending. No entry is approved for direct sale or production delivery."
+  "commercialStatus": "All 45 public catalogue entries remain enquiry-only. The original 44 archive entries retain their historical technical/laboratory evidence snapshot; the additional Level 1 AERON Gumroad–Airtable Sync entry is owner-declared, with exact release, licensing, seller eligibility and delivery checks still pending. No entry is approved for direct sale or production delivery.",
+  "publicCatalogueEntries": 45
 }
