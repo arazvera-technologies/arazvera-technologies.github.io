@@ -81,8 +81,8 @@ jobs:
           root=Path("buyer-lab")
           j=json.loads((root/"catalog.json").read_text(encoding="utf-8"))
           records=j["products"]
-          assert len(records)==68
-          assert len({x["id"] for x in records})==68
+          assert len(records)==69
+          assert len({x["id"] for x in records})==69
           assert {f"L{i}" for i in range(1,8)}.issubset({x["level"] for x in records})
           prohibited=("release_sha256","release_zip","private_source","D:\\ARAZVERA")
           payload=(root/"catalog.json").read_text(encoding="utf-8")
